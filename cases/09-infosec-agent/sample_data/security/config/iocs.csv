@@ -1,0 +1,4 @@
+indicator,type,source,confidence
+203.0.113.50,ip,inteligencia-demo,alta
+pool.minexmr.example,domain,inteligencia-demo,alta
+192.0.2.66,ip,inteligencia-demo,media

@@ -12,7 +12,7 @@ Cada carpeta sigue la misma estructura: `src/`, `prompts/`, `evals/`, `tests/`, 
 | 06 | [Spreadsheet AI Assistant](06-spreadsheet-assistant/) | Finanzas | Completo |
 | 07 | [AI Staffing Assistant](07-staffing-assistant/) | Operaciones | Completo |
 | 08 | [Staff Training Assistant](08-training-assistant/) | Operaciones | Completo |
-| 09 | Infosec Agent | Operaciones | Pendiente |
+| 09 | [Infosec Agent](09-infosec-agent/) | Operaciones | Completo |
 | 10 | AI Slackbot | Operaciones | Pendiente |
 | 11 | Customer Support Chatbot | Operaciones | Pendiente |
 | 12 | RFP Response Assistant | Operaciones | Pendiente |

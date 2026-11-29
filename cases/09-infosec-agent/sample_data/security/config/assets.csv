@@ -1,0 +1,7 @@
+entity,owner,criticality,internet_facing
+i-0abc1,Pagos,alta,true
+vm-web-01,Canales digitales,alta,true
+10.0.5.20,Portal de clientes,media,true
+i-0zzz9,Laboratorio,baja,false
+fw-edge-01,Redes,alta,true
+srv-int-07,TI interna,media,false

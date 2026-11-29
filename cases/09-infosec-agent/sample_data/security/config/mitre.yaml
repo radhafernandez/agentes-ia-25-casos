@@ -1,0 +1,9 @@
+# Mapeo de tipos o títulos de alerta a tácticas MITRE ATT&CK (expresiones regulares, sin distinguir mayúsculas)
+rules:
+  - {pattern: "BruteForce|fuerza bruta", tactic: "TA0006 Credential Access"}
+  - {pattern: "Recon|PortProbe|sondeo", tactic: "TA0043 Reconnaissance"}
+  - {pattern: "CryptoCurrency|miner", tactic: "TA0040 Impact"}
+  - {pattern: "Backdoor|C&C|comando y control", tactic: "TA0011 Command and Control"}
+  - {pattern: "Persistence|IAM Anomalous Grant", tactic: "TA0003 Persistence"}
+  - {pattern: "Tor|SuspiciousLogin|inicio de sesión sospechoso", tactic: "TA0001 Initial Access"}
+  - {pattern: "Log4j|Remote\\.Code\\.Execution|\\bRCE\\b", tactic: "TA0002 Execution"}

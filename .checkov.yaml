@@ -8,6 +8,8 @@ framework:
   - terraform
   - bicep
 skip-check:
+  # Caso 09: el detector de GuardDuty es opcional (enable_guardduty) y la configuración por organización la administra la cuenta de seguridad delegada
+  - CKV2_AWS_3
   # Acceso de red público controlado por variable public_network_access (false en prod)
   - CKV_AZURE_109
   - CKV_AZURE_189
