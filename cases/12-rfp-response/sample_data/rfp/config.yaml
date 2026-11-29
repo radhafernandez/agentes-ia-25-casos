@@ -1,0 +1,13 @@
+company: "Nube Caribe Tecnología (ficticia)"
+owners:
+  tecnico: "Arquitecto de soluciones"
+  seguridad: "CISO"
+  servicio: "Gerente de servicios"
+  experiencia: "Dirección comercial"
+  legal: "Departamento legal"
+  comercial: "Dirección comercial"
+  default: "Gerente de licitaciones"
+decision:
+  pesos: {cobertura: 0.35, obligatorios_cumplidos: 0.35, tiempo: 0.1, ajuste_estrategico: 0.2}
+  umbral_si: 70
+  umbral_no: 45

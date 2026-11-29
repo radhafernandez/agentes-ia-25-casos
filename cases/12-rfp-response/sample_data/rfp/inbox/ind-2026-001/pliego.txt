@@ -1,0 +1,17 @@
+INSTITUTO NACIONAL DE DATOS (ENTIDAD FICTICIA)
+Proceso IND-CCC-LPN-2026-0001: Contratación de servicios de nube y respaldo de datos
+1. Fechas. La fecha límite para la presentación de ofertas es el 2027-01-15. Las consultas se recibirán hasta el 2026-12-18.
+2. Presentación. Las ofertas se presentan de forma electrónica en el portal transaccional de compras públicas.
+
+3. Requisitos técnicos.
+3.1 El oferente deberá garantizar una disponibilidad mínima de 99.9% mensual del servicio.
+3.2 Los datos deberán almacenarse cifrados en reposo y en tránsito.
+3.3 El oferente deberá contar con certificación ISO/IEC 27001 vigente.
+3.4 Se valorará que los datos se alojen en una región de América Latina.
+3.5 El servicio deberá incluir soporte técnico en español 24 horas los 7 días de la semana.
+
+4. Requisitos de experiencia y legales.
+4.1 El oferente deberá acreditar al menos tres contratos similares en los últimos cinco años.
+4.2 El oferente deberá estar inscrito y activo en el Registro de Proveedores del Estado.
+4.3 El oferente deberá ofrecer un tiempo de restauración de respaldos no mayor de 2 horas.
+5. Criterios de evaluación. Oferta técnica 70 puntos; oferta económica 30 puntos.
