@@ -1,0 +1,29 @@
+[
+ {
+  "order_id": "PD-10045",
+  "customer_id": "cli-001",
+  "status": "enviado",
+  "eta": "2026-12-09",
+  "carrier": "Mensajería Rápida",
+  "tracking": "MR77889900",
+  "total": "RD$4,850"
+ },
+ {
+  "order_id": "PD-10046",
+  "customer_id": "cli-001",
+  "status": "entregado",
+  "eta": "2026-12-02",
+  "carrier": "Mensajería Rápida",
+  "tracking": "MR77889911",
+  "total": "RD$1,200"
+ },
+ {
+  "order_id": "PD-20001",
+  "customer_id": "cli-002",
+  "status": "preparando",
+  "eta": "2026-12-10",
+  "carrier": "",
+  "tracking": "",
+  "total": "RD$9,990"
+ }
+]

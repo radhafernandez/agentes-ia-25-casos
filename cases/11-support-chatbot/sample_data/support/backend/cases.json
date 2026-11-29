@@ -1,0 +1,9 @@
+[
+ {
+  "case_id": "CS-1001",
+  "customer_id": "cli-001",
+  "status": "en_proceso",
+  "title": "Cobro duplicado en pedido PD-10012",
+  "category": "facturacion"
+ }
+]

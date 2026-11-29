@@ -1,0 +1,23 @@
+# Imagen para Amazon Bedrock AgentCore Runtime (ARM64, puerto 8080, /invocations y /ping).
+# Construir desde la raíz del repositorio:
+#   docker buildx build --platform linux/arm64 -f cases/11-support-chatbot/Dockerfile.aws -t <ecr>:<tag> .
+FROM --platform=linux/arm64 public.ecr.aws/docker/library/python:3.12-slim
+
+ENV PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1 PIP_NO_CACHE_DIR=1
+WORKDIR /app
+
+COPY cases/11-support-chatbot/requirements-aws.txt .
+RUN pip install -r requirements-aws.txt
+
+COPY platform/agentkit /opt/agentkit
+RUN pip install /opt/agentkit
+
+COPY cases/11-support-chatbot/src ./src
+COPY cases/11-support-chatbot/prompts ./prompts
+ENV PYTHONPATH=/app/src
+
+RUN useradd -u 10001 -m agent
+USER agent
+EXPOSE 8080
+# opentelemetry-instrument activa AgentCore Observability (ADOT)
+CMD ["opentelemetry-instrument", "python", "-m", "support_agent.runtimes.aws_agentcore"]
