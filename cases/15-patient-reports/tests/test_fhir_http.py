@@ -1,6 +1,7 @@
 import json
 
 import httpx
+import pytest
 
 from report_agent.fhir import HttpFhirClient, _SigV4
 
@@ -23,6 +24,7 @@ def test_pagination_and_patient_param():
 
 
 def test_sigv4_adds_aws_headers(monkeypatch):
+    pytest.importorskip("boto3")  # extra [aws]; en CI base se omite
     monkeypatch.setenv("AWS_ACCESS_KEY_ID", "AKIDEXAMPLE")
     monkeypatch.setenv("AWS_SECRET_ACCESS_KEY", "secreto-de-prueba")
     captured = {}
