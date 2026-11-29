@@ -1,0 +1,9 @@
+output "bucket_name" { value = aws_s3_bucket.data.bucket }
+output "bucket_arn" { value = aws_s3_bucket.data.arn }
+output "kms_key_arn" { value = aws_kms_key.this.arn }
+output "ecr_repository_url" { value = aws_ecr_repository.agent.repository_url }
+output "runtime_role_arn" { value = aws_iam_role.runtime.arn }
+output "runtime_role_name" { value = aws_iam_role.runtime.name }
+output "log_group_name" { value = aws_cloudwatch_log_group.agent.name }
+output "guardrail_id" { value = aws_bedrock_guardrail.this.guardrail_id }
+output "guardrail_version" { value = aws_bedrock_guardrail_version.this.version }

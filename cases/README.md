@@ -1,0 +1,31 @@
+# Casos
+
+Cada carpeta sigue la misma estructura: `src/`, `prompts/`, `evals/`, `tests/`, `sample_data/`, `infra/terraform/{aws,gcp,azure}`, `infra/cdk`, `infra/bicep`, `Dockerfile.aws`, `Dockerfile.azure`, `Makefile`, `.env.example` y `README.md` con los pasos de cero a producción.
+
+| # | Caso | Sector | Estado |
+| --- | --- | --- | --- |
+| 01 | [Investment Memo Generator](01-investment-memo/) | Finanzas | Completo |
+| 02 | Buy vs. Sell Side Agent | Finanzas | Pendiente |
+| 03 | Due Diligence Assistant | Finanzas | Pendiente |
+| 04 | 10-Q/10-K Documents Extraction | Finanzas | Pendiente |
+| 05 | Competitive Analysis Assistant | Finanzas | Pendiente |
+| 06 | Spreadsheet AI Assistant | Finanzas | Pendiente |
+| 07 | AI Staffing Assistant | Operaciones | Pendiente |
+| 08 | Staff Training Assistant | Operaciones | Pendiente |
+| 09 | Infosec Agent | Operaciones | Pendiente |
+| 10 | AI Slackbot | Operaciones | Pendiente |
+| 11 | Customer Support Chatbot | Operaciones | Pendiente |
+| 12 | RFP Response Assistant | Operaciones | Pendiente |
+| 13 | Tender Document Analysis | Operaciones | Pendiente |
+| 14 | Database Assistant for PostgreSQL | Operaciones | Pendiente |
+| 15 | Patient Reports | Salud | Pendiente |
+| 16 | Call Center QA Agent | Salud | Pendiente |
+| 17 | SOAP Notes Generator | Salud | Pendiente |
+| 18 | Protocol Summarizer | Salud | Pendiente |
+| 19 | Contract Redlining | Salud | Pendiente |
+| 20 | Lead Scoring Agent | Ventas y marketing | Pendiente |
+| 21 | AI Writing Assistant | Ventas y marketing | Pendiente |
+| 22 | Programmatic SEO Tool | Ventas y marketing | Pendiente |
+| 23 | Video to Blog Post Generator | Ventas y marketing | Pendiente |
+| 24 | Salesforce Assistant | Ventas y marketing | Pendiente |
+| 25 | AI Sales Assistant for Snowflake | Ventas y marketing | Pendiente |

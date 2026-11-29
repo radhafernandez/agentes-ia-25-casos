@@ -1,0 +1,61 @@
+# Agentes de IA: 25 casos de uso de cero a producción
+
+Repositorio de implementación que acompaña la *Guía técnica de implementación: 25 casos de uso de agentes de IA* de Radha Fernández. Cada caso incluye código, prompts listos, esquemas de datos, pruebas, golden set de evaluación, infraestructura como código para **AWS, Google Cloud y Microsoft Azure** y los pasos de consola desde el MVP hasta producción.
+
+## Estructura
+
+```
+platform/
+  agentkit/                 Librería común (Python): proveedores de modelo multinube, almacenamiento,
+                            extracción de documentos, búsqueda, citas, guardrails, telemetría, evaluación, HITL
+  infra/terraform/modules/  Módulos base por nube: aws-agent-base, gcp-agent-base, azure-agent-base
+  infra/cdk/                Construct AWS CDK común (AgentBase con AgentCore Runtime)
+  infra/bicep/              Módulo Bicep común (Foundry, almacenamiento, identidad, observabilidad)
+cases/
+  NN-nombre/                Un caso por carpeta, misma estructura (ver cases/README.md)
+docs/                       Despliegue con CI/CD, seguridad de infraestructura, convenciones
+.github/workflows/          CI (pruebas, evals, validación de IaC, seguridad) y despliegue por nube
+```
+
+## Principios de diseño
+
+1. **Núcleo único, adaptadores por nube.** La lógica del agente, los prompts, los esquemas y las pruebas se escriben una vez. Solo cambian el proveedor de modelo, el almacenamiento, la búsqueda y el runtime.
+2. **El LLM no calcula ni decide solo.** Los cálculos se hacen en código; las acciones de impacto requieren aprobación humana.
+3. **Todo es verificable.** Las salidas llevan citas a documento y página, y un verificador determinista marca lo que no tiene respaldo.
+4. **Evaluación como compuerta.** Ningún cambio de prompt, modelo o código se despliega si el golden set baja de umbral.
+5. **Mínimo privilegio y cifrado por defecto.** KMS o CMEK, almacenamiento privado, identidad propia del agente, guardrails gestionados.
+
+## Runtimes por nube
+
+| Nube | Framework | Runtime | Modelos | IaC |
+| --- | --- | --- | --- | --- |
+| AWS | Strands Agents | Amazon Bedrock AgentCore Runtime | Bedrock (perfiles de inferencia) | Terraform y CDK (Python) |
+| Google Cloud | Agent Development Kit (ADK) | Agent Engine (Agent Platform) | Gemini y modelos de Model Garden | Terraform (nativa recomendada) |
+| Azure | Microsoft Agent Framework | Foundry Agent Service (hosted agents) | Implementaciones de Foundry | Terraform y Bicep |
+
+## Inicio rápido (sin credenciales)
+
+```bash
+python -m venv .venv && source .venv/bin/activate
+pip install -e "platform/agentkit[dev]"
+cd cases/01-investment-memo && pip install -e . && make test && make eval
+```
+
+## Validación incluida en este repositorio
+
+| Verificación | Herramienta | Dónde corre |
+| --- | --- | --- |
+| Pruebas unitarias e integración con proveedor falso | pytest | Local y CI |
+| Golden set (replay sin credenciales, live con la nube) | `evals/run_eval.py` | CI (replay), despliegue (live) |
+| Sintaxis y validación de Terraform | `terraform validate`, `terraform fmt` | CI |
+| Seguridad de infraestructura | checkov con `.checkov.yaml` | CI |
+| Plantillas nativas | `cdk synth`, `az bicep build` | CI |
+| Imágenes de contenedor | Trivy | CI |
+
+## Modelos
+
+Los identificadores de modelo no están fijados en el código porque cambian con cada lanzamiento y por región. Cada caso los recibe por variables (`AGENT_MODEL_ID`, `AGENT_FAST_MODEL_ID`) y el README del caso indica dónde consultarlos. Antes de cambiar de modelo, ejecute `make eval-live` con ambos y compare.
+
+## Estado
+
+Ver `cases/README.md` para el avance por caso.

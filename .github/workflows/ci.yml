@@ -1,0 +1,104 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  discover:
+    runs-on: ubuntu-latest
+    outputs:
+      cases: ${{ steps.list.outputs.cases }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: list
+        run: echo "cases=$(ls -d cases/*/ | xargs -n1 basename | jq -R . | jq -cs .)" >> "$GITHUB_OUTPUT"
+
+  platform:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install -e "platform/agentkit[dev]"
+      - run: ruff check platform/agentkit
+      - run: pytest -q platform/agentkit
+
+  case:
+    needs: [discover, platform]
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        case: ${{ fromJson(needs.discover.outputs.cases) }}
+    defaults:
+      run:
+        working-directory: cases/${{ matrix.case }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - name: Instalar
+        run: pip install -e "../../platform/agentkit[dev]" -e . pytest
+      - name: Pruebas
+        run: pytest -q
+      - name: Golden set (replay)
+        run: python evals/run_eval.py --mode replay
+
+  iac:
+    needs: discover
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        case: ${{ fromJson(needs.discover.outputs.cases) }}
+        cloud: [aws, gcp, azure]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: hashicorp/setup-terraform@v3
+      - name: terraform fmt y validate
+        working-directory: cases/${{ matrix.case }}/infra/terraform/${{ matrix.cloud }}
+        run: |
+          terraform fmt -check -recursive
+          terraform init -backend=false
+          terraform validate
+
+  native-iac:
+    needs: discover
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        case: ${{ fromJson(needs.discover.outputs.cases) }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - uses: actions/setup-node@v4
+        with: { node-version: "22" }
+      - name: CDK synth
+        working-directory: cases/${{ matrix.case }}/infra/cdk
+        run: |
+          npm install -g aws-cdk
+          pip install aws-cdk-lib constructs
+          cdk synth -q -c env=dev
+      - name: Bicep build
+        run: az bicep build --file cases/${{ matrix.case }}/infra/bicep/main.bicep
+
+  security:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: checkov
+        uses: bridgecrewio/checkov-action@v12
+        with:
+          config_file: .checkov.yaml
+          directory: .
+      - name: Secretos
+        uses: gitleaks/gitleaks-action@v2
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

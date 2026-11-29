@@ -1,0 +1,27 @@
+[project]
+name = "agentkit"
+version = "1.0.0"
+description = "Librería común para los 25 casos de agentes de IA: proveedores de modelo multinube, almacenamiento, citas, guardrails, telemetría y evaluación."
+requires-python = ">=3.11"
+dependencies = [
+  "pydantic>=2.8",
+  "opentelemetry-sdk>=1.27",
+  "opentelemetry-exporter-otlp-proto-http>=1.27",
+  "pypdf>=5.0",
+]
+
+[project.optional-dependencies]
+aws = ["boto3>=1.40", "strands-agents>=1.60", "bedrock-agentcore>=1.20"]
+gcp = ["google-genai>=1.40", "google-cloud-storage>=2.18", "google-cloud-documentai>=3.0", "google-cloud-discoveryengine>=0.13", "google-adk>=2.0", "google-cloud-aiplatform[agent_engines,adk]>=1.120"]
+azure = ["azure-ai-projects>=2.0", "azure-identity>=1.19", "azure-storage-blob>=12.23", "azure-ai-documentintelligence>=1.0", "azure-search-documents>=11.6", "agent-framework>=1.20", "agent-framework-foundry>=1.10"]
+dev = ["pytest>=8", "pytest-asyncio>=0.24", "ruff>=0.6"]
+
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

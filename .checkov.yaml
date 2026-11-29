@@ -1,0 +1,46 @@
+# Configuración de checkov para todo el repositorio.
+# Las omisiones listadas dependen del ambiente: en dev se permite acceso público para
+# facilitar pruebas; en prod se activan con variables (public_network_access=false,
+# access_log_bucket, Private Endpoints). Ver docs/seguridad-iac.md.
+compact: true
+quiet: true
+framework:
+  - terraform
+  - bicep
+skip-check:
+  # Acceso de red público controlado por variable public_network_access (false en prod)
+  - CKV_AZURE_109
+  - CKV_AZURE_189
+  - CKV_AZURE_59
+  - CKV_AZURE_134
+  - CKV_AZURE_139
+  - CKV2_AZURE_32
+  - CKV2_AZURE_33
+  # Purga y replicación condicionadas a env == "prod" (checkov no evalúa condicionales)
+  - CKV_AZURE_110
+  - CKV_AZURE_42
+  - CKV_AZURE_206
+  # Logs de acceso a buckets: variable access_log_bucket (obligatoria en prod)
+  - CKV_AWS_18
+  - CKV_GCP_62
+  - CKV_AZURE_33
+  - CKV2_AZURE_21
+  # Replicación entre regiones y notificaciones S3: decisión de continuidad por caso
+  - CKV_AWS_144
+  - CKV2_AWS_62
+  # Llaves administradas por el cliente en Foundry y Storage: opcionales según política de datos
+  - CKV2_AZURE_22
+  - CKV2_AZURE_1
+  # Cuarentena de imágenes en ACR requiere SKU Premium; se escanea en CI con Trivy
+  - CKV_AZURE_166
+  # Nombre de cuenta de almacenamiento: se construye con minúsculas y dígitos, checkov no evalúa expresiones
+  - CKV_AZURE_43
+  # Acción de red por defecto ligada a public_network_access (Deny en prod)
+  - CKV_AZURE_35
+  # Funciones de ACR que requieren SKU Premium (zona redundante, endpoints dedicados, firma,
+  # georreplicación, retención): actívelas en prod cambiando sku a Premium
+  - CKV_AZURE_233
+  - CKV_AZURE_237
+  - CKV_AZURE_164
+  - CKV_AZURE_165
+  - CKV_AZURE_167
