@@ -18,7 +18,7 @@ Cada carpeta sigue la misma estructura: `src/`, `prompts/`, `evals/`, `tests/`, 
 | 12 | [RFP Response Assistant](12-rfp-response/) | Operaciones | Completo |
 | 13 | [Tender Document Analysis](13-tender-analysis/) | Operaciones | Completo |
 | 14 | [Database Assistant for PostgreSQL](14-database-assistant/) | Operaciones | Completo |
-| 15 | Patient Reports | Salud | Pendiente |
+| 15 | [Patient Reports](15-patient-reports/) | Salud | Completo |
 | 16 | Call Center QA Agent | Salud | Pendiente |
 | 17 | SOAP Notes Generator | Salud | Pendiente |
 | 18 | Protocol Summarizer | Salud | Pendiente |

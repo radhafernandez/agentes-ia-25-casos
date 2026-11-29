@@ -1,0 +1,7 @@
+{"id": "p001-previo", "input": {"patient_id": "p-001", "report_type": "pre_visit"}, "expected": {"status": "pendiente_firma"}, "tags": ["previo_consulta", "multimorbilidad"]}
+{"id": "p001-referencia", "input": {"patient_id": "p-001", "report_type": "referral", "physician_input": "Referir a nefrología por TFGe en descenso"}, "expected": {"status": "pendiente_firma"}, "tags": ["referencia"]}
+{"id": "p002-previo", "input": {"patient_id": "p-002", "report_type": "pre_visit"}, "expected": {"status": "pendiente_firma"}, "tags": ["previo_consulta", "sin_alergias_documentado"]}
+{"id": "p002-paciente", "input": {"patient_id": "p-002", "report_type": "patient_results"}, "expected": {"status": "pendiente_firma"}, "tags": ["paciente", "lectura"]}
+{"id": "p003-previo", "input": {"patient_id": "p-003", "report_type": "pre_visit"}, "expected": {"status": "pendiente_firma"}, "tags": ["calidad_de_datos"]}
+{"id": "p001-errores", "input": {"patient_id": "p-001", "report_type": "pre_visit", "seeded_errors": "errores"}, "expected": {"status": "requiere_correccion", "critical_rules": ["alergia_omitida", "alergia_negada", "dosis_discrepante", "farmaco_con_alergia"]}, "tags": ["errores_sembrados"]}
+{"id": "p003-errores", "input": {"patient_id": "p-003", "report_type": "pre_visit", "seeded_errors": "errores"}, "expected": {"status": "requiere_correccion", "critical_rules": ["alergia_negada_sin_documentar", "dosis_discrepante"]}, "tags": ["errores_sembrados"]}

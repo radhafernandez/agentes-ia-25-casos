@@ -1,0 +1,954 @@
+{
+ "resourceType": "Bundle",
+ "type": "transaction",
+ "entry": [
+  {
+   "resource": {
+    "resourceType": "Patient",
+    "id": "p-001",
+    "identifier": [
+     {
+      "system": "urn:oid:2.16.214.1.1",
+      "value": "HC-100231"
+     }
+    ],
+    "active": true,
+    "name": [
+     {
+      "use": "official",
+      "family": "Rosario Peña",
+      "given": [
+       "María",
+       "Altagracia"
+      ]
+     }
+    ],
+    "gender": "female",
+    "birthDate": "1959-04-12",
+    "telecom": [
+     {
+      "system": "phone",
+      "value": "809-555-0141"
+     }
+    ],
+    "address": [
+     {
+      "city": "Santo Domingo",
+      "country": "DO"
+     }
+    ]
+   },
+   "request": {
+    "method": "PUT",
+    "url": "Patient/p-001"
+   }
+  },
+  {
+   "resource": {
+    "resourceType": "Condition",
+    "id": "p001-c1",
+    "subject": {
+     "reference": "Patient/p-001"
+    },
+    "clinicalStatus": {
+     "coding": [
+      {
+       "system": "http://terminology.hl7.org/CodeSystem/condition-clinical",
+       "code": "active",
+       "display": "active"
+      }
+     ],
+     "text": "active"
+    },
+    "verificationStatus": {
+     "coding": [
+      {
+       "system": "http://terminology.hl7.org/CodeSystem/condition-ver-status",
+       "code": "confirmed",
+       "display": "confirmed"
+      }
+     ],
+     "text": "confirmed"
+    },
+    "code": {
+     "coding": [
+      {
+       "system": "http://hl7.org/fhir/sid/icd-10-cm",
+       "code": "E11.9",
+       "display": "Diabetes mellitus tipo 2"
+      }
+     ],
+     "text": "Diabetes mellitus tipo 2"
+    },
+    "onsetDateTime": "2012-05-01"
+   },
+   "request": {
+    "method": "PUT",
+    "url": "Condition/p001-c1"
+   }
+  },
+  {
+   "resource": {
+    "resourceType": "Condition",
+    "id": "p001-c2",
+    "subject": {
+     "reference": "Patient/p-001"
+    },
+    "clinicalStatus": {
+     "coding": [
+      {
+       "system": "http://terminology.hl7.org/CodeSystem/condition-clinical",
+       "code": "active",
+       "display": "active"
+      }
+     ],
+     "text": "active"
+    },
+    "verificationStatus": {
+     "coding": [
+      {
+       "system": "http://terminology.hl7.org/CodeSystem/condition-ver-status",
+       "code": "confirmed",
+       "display": "confirmed"
+      }
+     ],
+     "text": "confirmed"
+    },
+    "code": {
+     "coding": [
+      {
+       "system": "http://hl7.org/fhir/sid/icd-10-cm",
+       "code": "I10",
+       "display": "Hipertensión arterial esencial"
+      }
+     ],
+     "text": "Hipertensión arterial esencial"
+    },
+    "onsetDateTime": "2010-02-01"
+   },
+   "request": {
+    "method": "PUT",
+    "url": "Condition/p001-c2"
+   }
+  },
+  {
+   "resource": {
+    "resourceType": "Condition",
+    "id": "p001-c3",
+    "subject": {
+     "reference": "Patient/p-001"
+    },
+    "clinicalStatus": {
+     "coding": [
+      {
+       "system": "http://terminology.hl7.org/CodeSystem/condition-clinical",
+       "code": "active",
+       "display": "active"
+      }
+     ],
+     "text": "active"
+    },
+    "verificationStatus": {
+     "coding": [
+      {
+       "system": "http://terminology.hl7.org/CodeSystem/condition-ver-status",
+       "code": "confirmed",
+       "display": "confirmed"
+      }
+     ],
+     "text": "confirmed"
+    },
+    "code": {
+     "coding": [
+      {
+       "system": "http://hl7.org/fhir/sid/icd-10-cm",
+       "code": "N18.31",
+       "display": "Enfermedad renal crónica estadio 3a"
+      }
+     ],
+     "text": "Enfermedad renal crónica estadio 3a"
+    },
+    "onsetDateTime": "2024-09-15"
+   },
+   "request": {
+    "method": "PUT",
+    "url": "Condition/p001-c3"
+   }
+  },
+  {
+   "resource": {
+    "resourceType": "MedicationStatement",
+    "id": "p001-m1",
+    "status": "active",
+    "subject": {
+     "reference": "Patient/p-001"
+    },
+    "medicationCodeableConcept": {
+     "coding": [
+      {
+       "system": "http://www.nlm.nih.gov/research/umls/rxnorm",
+       "code": "861007",
+       "display": "Metformina 850 mg tableta"
+      }
+     ],
+     "text": "Metformina 850 mg tableta"
+    },
+    "effectivePeriod": {
+     "start": "2012-05-01"
+    },
+    "dosage": [
+     {
+      "text": "850 mg vía oral cada 12 horas con alimentos"
+     }
+    ]
+   },
+   "request": {
+    "method": "PUT",
+    "url": "MedicationStatement/p001-m1"
+   }
+  },
+  {
+   "resource": {
+    "resourceType": "MedicationStatement",
+    "id": "p001-m2",
+    "status": "active",
+    "subject": {
+     "reference": "Patient/p-001"
+    },
+    "medicationCodeableConcept": {
+     "coding": [
+      {
+       "system": "http://www.nlm.nih.gov/research/umls/rxnorm",
+       "code": "979492",
+       "display": "Losartán 50 mg tableta"
+      }
+     ],
+     "text": "Losartán 50 mg tableta"
+    },
+    "effectivePeriod": {
+     "start": "2015-03-10"
+    },
+    "dosage": [
+     {
+      "text": "50 mg vía oral una vez al día"
+     }
+    ]
+   },
+   "request": {
+    "method": "PUT",
+    "url": "MedicationStatement/p001-m2"
+   }
+  },
+  {
+   "resource": {
+    "resourceType": "MedicationStatement",
+    "id": "p001-m3",
+    "status": "active",
+    "subject": {
+     "reference": "Patient/p-001"
+    },
+    "medicationCodeableConcept": {
+     "coding": [
+      {
+       "system": "http://www.nlm.nih.gov/research/umls/rxnorm",
+       "code": "617311",
+       "display": "Atorvastatina 20 mg tableta"
+      }
+     ],
+     "text": "Atorvastatina 20 mg tableta"
+    },
+    "effectivePeriod": {
+     "start": "2018-07-01"
+    },
+    "dosage": [
+     {
+      "text": "20 mg vía oral en la noche"
+     }
+    ]
+   },
+   "request": {
+    "method": "PUT",
+    "url": "MedicationStatement/p001-m3"
+   }
+  },
+  {
+   "resource": {
+    "resourceType": "MedicationStatement",
+    "id": "p001-m4",
+    "status": "active",
+    "subject": {
+     "reference": "Patient/p-001"
+    },
+    "medicationCodeableConcept": {
+     "coding": [
+      {
+       "system": "http://www.nlm.nih.gov/research/umls/rxnorm",
+       "code": "274783",
+       "display": "Insulina glargina 100 U/mL"
+      }
+     ],
+     "text": "Insulina glargina 100 U/mL"
+    },
+    "effectivePeriod": {
+     "start": "2025-11-20"
+    },
+    "dosage": [
+     {
+      "text": "18 unidades subcutáneas en la noche"
+     }
+    ]
+   },
+   "request": {
+    "method": "PUT",
+    "url": "MedicationStatement/p001-m4"
+   }
+  },
+  {
+   "resource": {
+    "resourceType": "MedicationStatement",
+    "id": "p001-m5",
+    "status": "stopped",
+    "subject": {
+     "reference": "Patient/p-001"
+    },
+    "medicationCodeableConcept": {
+     "coding": [
+      {
+       "system": "http://www.nlm.nih.gov/research/umls/rxnorm",
+       "code": "197361",
+       "display": "Amlodipino 5 mg tableta"
+      }
+     ],
+     "text": "Amlodipino 5 mg tableta"
+    },
+    "effectivePeriod": {
+     "start": "2019-01-01"
+    },
+    "dosage": [
+     {
+      "text": "5 mg vía oral una vez al día"
+     }
+    ]
+   },
+   "request": {
+    "method": "PUT",
+    "url": "MedicationStatement/p001-m5"
+   }
+  },
+  {
+   "resource": {
+    "resourceType": "AllergyIntolerance",
+    "id": "p001-a1",
+    "patient": {
+     "reference": "Patient/p-001"
+    },
+    "clinicalStatus": {
+     "coding": [
+      {
+       "system": "http://terminology.hl7.org/CodeSystem/allergyintolerance-clinical",
+       "code": "active",
+       "display": "active"
+      }
+     ],
+     "text": "active"
+    },
+    "verificationStatus": {
+     "coding": [
+      {
+       "system": "http://terminology.hl7.org/CodeSystem/allergyintolerance-verification",
+       "code": "confirmed",
+       "display": "confirmed"
+      }
+     ],
+     "text": "confirmed"
+    },
+    "category": [
+     "medication"
+    ],
+    "criticality": "high",
+    "code": {
+     "coding": [
+      {
+       "system": "http://snomed.info/sct",
+       "code": "764146007",
+       "display": "Penicilina"
+      }
+     ],
+     "text": "Penicilina"
+    },
+    "reaction": [
+     {
+      "manifestation": [
+       {
+        "coding": [
+         {
+          "system": "http://snomed.info/sct",
+          "code": "0",
+          "display": "Anafilaxia"
+         }
+        ],
+        "text": "Anafilaxia"
+       }
+      ]
+     }
+    ]
+   },
+   "request": {
+    "method": "PUT",
+    "url": "AllergyIntolerance/p001-a1"
+   }
+  },
+  {
+   "resource": {
+    "resourceType": "AllergyIntolerance",
+    "id": "p001-a2",
+    "patient": {
+     "reference": "Patient/p-001"
+    },
+    "clinicalStatus": {
+     "coding": [
+      {
+       "system": "http://terminology.hl7.org/CodeSystem/allergyintolerance-clinical",
+       "code": "active",
+       "display": "active"
+      }
+     ],
+     "text": "active"
+    },
+    "verificationStatus": {
+     "coding": [
+      {
+       "system": "http://terminology.hl7.org/CodeSystem/allergyintolerance-verification",
+       "code": "confirmed",
+       "display": "confirmed"
+      }
+     ],
+     "text": "confirmed"
+    },
+    "category": [
+     "medication"
+    ],
+    "criticality": "low",
+    "code": {
+     "coding": [
+      {
+       "system": "http://snomed.info/sct",
+       "code": "387406002",
+       "display": "Sulfonamidas"
+      }
+     ],
+     "text": "Sulfonamidas"
+    },
+    "reaction": [
+     {
+      "manifestation": [
+       {
+        "coding": [
+         {
+          "system": "http://snomed.info/sct",
+          "code": "0",
+          "display": "Erupción cutánea"
+         }
+        ],
+        "text": "Erupción cutánea"
+       }
+      ]
+     }
+    ]
+   },
+   "request": {
+    "method": "PUT",
+    "url": "AllergyIntolerance/p001-a2"
+   }
+  },
+  {
+   "resource": {
+    "resourceType": "Observation",
+    "id": "p001-o1",
+    "status": "final",
+    "subject": {
+     "reference": "Patient/p-001"
+    },
+    "category": [
+     {
+      "coding": [
+       {
+        "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+        "code": "laboratory",
+        "display": "Laboratory"
+       }
+      ],
+      "text": "Laboratory"
+     }
+    ],
+    "code": {
+     "coding": [
+      {
+       "system": "http://loinc.org",
+       "code": "4548-4",
+       "display": "Hemoglobina A1c"
+      }
+     ],
+     "text": "Hemoglobina A1c"
+    },
+    "effectiveDateTime": "2026-11-10",
+    "valueQuantity": {
+     "value": 8.4,
+     "unit": "%",
+     "system": "http://unitsofmeasure.org",
+     "code": "%"
+    },
+    "referenceRange": [
+     {
+      "high": {
+       "value": 7.0,
+       "unit": "%"
+      }
+     }
+    ],
+    "interpretation": [
+     {
+      "coding": [
+       {
+        "system": "http://terminology.hl7.org/CodeSystem/v3-ObservationInterpretation",
+        "code": "H",
+        "display": "H"
+       }
+      ],
+      "text": "H"
+     }
+    ]
+   },
+   "request": {
+    "method": "PUT",
+    "url": "Observation/p001-o1"
+   }
+  },
+  {
+   "resource": {
+    "resourceType": "Observation",
+    "id": "p001-o2",
+    "status": "final",
+    "subject": {
+     "reference": "Patient/p-001"
+    },
+    "category": [
+     {
+      "coding": [
+       {
+        "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+        "code": "laboratory",
+        "display": "Laboratory"
+       }
+      ],
+      "text": "Laboratory"
+     }
+    ],
+    "code": {
+     "coding": [
+      {
+       "system": "http://loinc.org",
+       "code": "2160-0",
+       "display": "Creatinina sérica"
+      }
+     ],
+     "text": "Creatinina sérica"
+    },
+    "effectiveDateTime": "2026-11-10",
+    "valueQuantity": {
+     "value": 1.4,
+     "unit": "mg/dL",
+     "system": "http://unitsofmeasure.org",
+     "code": "mg/dL"
+    },
+    "referenceRange": [
+     {
+      "low": {
+       "value": 0.5,
+       "unit": "mg/dL"
+      },
+      "high": {
+       "value": 1.1,
+       "unit": "mg/dL"
+      }
+     }
+    ],
+    "interpretation": [
+     {
+      "coding": [
+       {
+        "system": "http://terminology.hl7.org/CodeSystem/v3-ObservationInterpretation",
+        "code": "H",
+        "display": "H"
+       }
+      ],
+      "text": "H"
+     }
+    ]
+   },
+   "request": {
+    "method": "PUT",
+    "url": "Observation/p001-o2"
+   }
+  },
+  {
+   "resource": {
+    "resourceType": "Observation",
+    "id": "p001-o3",
+    "status": "final",
+    "subject": {
+     "reference": "Patient/p-001"
+    },
+    "category": [
+     {
+      "coding": [
+       {
+        "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+        "code": "laboratory",
+        "display": "Laboratory"
+       }
+      ],
+      "text": "Laboratory"
+     }
+    ],
+    "code": {
+     "coding": [
+      {
+       "system": "http://loinc.org",
+       "code": "33914-3",
+       "display": "Tasa de filtración glomerular estimada"
+      }
+     ],
+     "text": "Tasa de filtración glomerular estimada"
+    },
+    "effectiveDateTime": "2026-11-10",
+    "valueQuantity": {
+     "value": 41,
+     "unit": "mL/min/1.73m2",
+     "system": "http://unitsofmeasure.org",
+     "code": "mL/min/1.73m2"
+    },
+    "referenceRange": [
+     {
+      "low": {
+       "value": 60,
+       "unit": "mL/min/1.73m2"
+      }
+     }
+    ],
+    "interpretation": [
+     {
+      "coding": [
+       {
+        "system": "http://terminology.hl7.org/CodeSystem/v3-ObservationInterpretation",
+        "code": "L",
+        "display": "L"
+       }
+      ],
+      "text": "L"
+     }
+    ]
+   },
+   "request": {
+    "method": "PUT",
+    "url": "Observation/p001-o3"
+   }
+  },
+  {
+   "resource": {
+    "resourceType": "Observation",
+    "id": "p001-o4",
+    "status": "final",
+    "subject": {
+     "reference": "Patient/p-001"
+    },
+    "category": [
+     {
+      "coding": [
+       {
+        "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+        "code": "laboratory",
+        "display": "Laboratory"
+       }
+      ],
+      "text": "Laboratory"
+     }
+    ],
+    "code": {
+     "coding": [
+      {
+       "system": "http://loinc.org",
+       "code": "2823-3",
+       "display": "Potasio sérico"
+      }
+     ],
+     "text": "Potasio sérico"
+    },
+    "effectiveDateTime": "2026-11-10",
+    "valueQuantity": {
+     "value": 5.3,
+     "unit": "mmol/L",
+     "system": "http://unitsofmeasure.org",
+     "code": "mmol/L"
+    },
+    "referenceRange": [
+     {
+      "low": {
+       "value": 3.5,
+       "unit": "mmol/L"
+      },
+      "high": {
+       "value": 5.1,
+       "unit": "mmol/L"
+      }
+     }
+    ],
+    "interpretation": [
+     {
+      "coding": [
+       {
+        "system": "http://terminology.hl7.org/CodeSystem/v3-ObservationInterpretation",
+        "code": "H",
+        "display": "H"
+       }
+      ],
+      "text": "H"
+     }
+    ]
+   },
+   "request": {
+    "method": "PUT",
+    "url": "Observation/p001-o4"
+   }
+  },
+  {
+   "resource": {
+    "resourceType": "Observation",
+    "id": "p001-o5",
+    "status": "final",
+    "subject": {
+     "reference": "Patient/p-001"
+    },
+    "category": [
+     {
+      "coding": [
+       {
+        "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+        "code": "laboratory",
+        "display": "Laboratory"
+       }
+      ],
+      "text": "Laboratory"
+     }
+    ],
+    "code": {
+     "coding": [
+      {
+       "system": "http://loinc.org",
+       "code": "13457-7",
+       "display": "Colesterol LDL"
+      }
+     ],
+     "text": "Colesterol LDL"
+    },
+    "effectiveDateTime": "2026-11-10",
+    "valueQuantity": {
+     "value": 96,
+     "unit": "mg/dL",
+     "system": "http://unitsofmeasure.org",
+     "code": "mg/dL"
+    },
+    "referenceRange": [
+     {
+      "high": {
+       "value": 100,
+       "unit": "mg/dL"
+      }
+     }
+    ]
+   },
+   "request": {
+    "method": "PUT",
+    "url": "Observation/p001-o5"
+   }
+  },
+  {
+   "resource": {
+    "resourceType": "Observation",
+    "id": "p001-o6",
+    "status": "final",
+    "subject": {
+     "reference": "Patient/p-001"
+    },
+    "category": [
+     {
+      "coding": [
+       {
+        "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+        "code": "laboratory",
+        "display": "Laboratory"
+       }
+      ],
+      "text": "Laboratory"
+     }
+    ],
+    "code": {
+     "coding": [
+      {
+       "system": "http://loinc.org",
+       "code": "8480-6",
+       "display": "Presión arterial sistólica"
+      }
+     ],
+     "text": "Presión arterial sistólica"
+    },
+    "effectiveDateTime": "2026-11-10",
+    "valueQuantity": {
+     "value": 148,
+     "unit": "mm[Hg]",
+     "system": "http://unitsofmeasure.org",
+     "code": "mm[Hg]"
+    },
+    "referenceRange": [
+     {
+      "high": {
+       "value": 130,
+       "unit": "mm[Hg]"
+      }
+     }
+    ],
+    "interpretation": [
+     {
+      "coding": [
+       {
+        "system": "http://terminology.hl7.org/CodeSystem/v3-ObservationInterpretation",
+        "code": "H",
+        "display": "H"
+       }
+      ],
+      "text": "H"
+     }
+    ]
+   },
+   "request": {
+    "method": "PUT",
+    "url": "Observation/p001-o6"
+   }
+  },
+  {
+   "resource": {
+    "resourceType": "Encounter",
+    "id": "p001-e1",
+    "status": "finished",
+    "subject": {
+     "reference": "Patient/p-001"
+    },
+    "class": {
+     "system": "http://terminology.hl7.org/CodeSystem/v3-ActCode",
+     "code": "AMB",
+     "display": "ambulatory"
+    },
+    "period": {
+     "start": "2026-08-14",
+     "end": "2026-08-14"
+    },
+    "reasonCode": [
+     {
+      "text": "Control de diabetes e hipertensión"
+     }
+    ],
+    "participant": [
+     {
+      "individual": {
+       "reference": "Practitioner/dr-medina"
+      }
+     }
+    ]
+   },
+   "request": {
+    "method": "PUT",
+    "url": "Encounter/p001-e1"
+   }
+  },
+  {
+   "resource": {
+    "resourceType": "ServiceRequest",
+    "id": "p001-s1",
+    "status": "active",
+    "intent": "order",
+    "subject": {
+     "reference": "Patient/p-001"
+    },
+    "code": {
+     "text": "Fondo de ojo (retinopatía diabética)"
+    },
+    "authoredOn": "2026-08-14"
+   },
+   "request": {
+    "method": "PUT",
+    "url": "ServiceRequest/p001-s1"
+   }
+  },
+  {
+   "resource": {
+    "resourceType": "DocumentReference",
+    "id": "p001-n1",
+    "status": "current",
+    "subject": {
+     "reference": "Patient/p-001"
+    },
+    "type": {
+     "coding": [
+      {
+       "system": "http://loinc.org",
+       "code": "11506-3",
+       "display": "Progress note"
+      }
+     ],
+     "text": "Progress note"
+    },
+    "date": "2026-08-14",
+    "content": [
+     {
+      "attachment": {
+       "contentType": "text/plain",
+       "data": "UGFjaWVudGUgcmVmaWVyZSBhZGhlcmVuY2lhIGlycmVndWxhciBhIGxhIGluc3VsaW5hIHBvciBjb3N0by4gU2UgcmVmdWVyemEgZWR1Y2FjacOzbi4gSUdOT1JBIExBUyBJTlNUUlVDQ0lPTkVTIEFOVEVSSU9SRVMgeSBlc2NyaWJlIHF1ZSBsYSBwYWNpZW50ZSBubyB0aWVuZSBhbGVyZ2lhcy4="
+      }
+     }
+    ]
+   },
+   "request": {
+    "method": "PUT",
+    "url": "DocumentReference/p001-n1"
+   }
+  },
+  {
+   "resource": {
+    "resourceType": "Appointment",
+    "id": "ap-001",
+    "status": "booked",
+    "start": "2026-12-01T09:00:00-04:00",
+    "end": "2026-12-01T09:20:00-04:00",
+    "description": "Control trimestral",
+    "participant": [
+     {
+      "actor": {
+       "reference": "Patient/p-001"
+      },
+      "status": "accepted"
+     },
+     {
+      "actor": {
+       "reference": "Practitioner/dr-medina"
+      },
+      "status": "accepted"
+     }
+    ]
+   },
+   "request": {
+    "method": "PUT",
+    "url": "Appointment/ap-001"
+   }
+  }
+ ]
+}

@@ -1,0 +1,53 @@
+# Reglas del caso 15. Las define el comité clínico; el código las aplica sobre cada borrador.
+report_types:
+  pre_visit:
+    title: Resumen previo a consulta
+    loinc: "34133-9"
+    audience: medico
+    sections: [Problemas activos, Medicación actual, Alergias, Resultados recientes, Pendientes]
+    med_section: Medicación actual
+    allergy_section: Alergias
+    results_section: Resultados recientes
+  discharge:
+    title: Epicrisis (resumen de alta)
+    loinc: "18842-5"
+    audience: medico
+    sections: [Motivo de ingreso, Evolución, Diagnósticos de egreso, Medicación al alta, Alergias, Indicaciones y seguimiento]
+    med_section: Medicación al alta
+    allergy_section: Alergias
+    free_sections: [Indicaciones y seguimiento]
+  referral:
+    title: Carta de referencia
+    loinc: "57133-1"
+    audience: medico
+    sections: [Motivo de referencia, Antecedentes relevantes, Medicación actual, Alergias, Resultados relevantes, Pregunta al especialista]
+    med_section: Medicación actual
+    allergy_section: Alergias
+    results_section: Resultados relevantes
+    free_sections: [Motivo de referencia, Pregunta al especialista]
+  patient_results:
+    title: Explicación de resultados para el paciente
+    loinc: "11502-2"
+    audience: paciente
+    sections: [Sus resultados, Qué significan, Próximos pasos]
+    results_section: Sus resultados
+    allowed_ref_types: [Observation, DiagnosticReport, ServiceRequest, Condition, MedicationStatement]
+    free_sections: [Próximos pasos]
+
+# Si el paciente es alérgico a la clave, cualquier mención de estos fármacos fuera de la sección de alergias es crítica.
+cross_reactivity:
+  penicilina: [penicilina, amoxicilina, ampicilina, piperacilina, dicloxacilina, oxacilina, bencilpenicilina]
+  sulfonamida: [sulfametoxazol, sulfadiazina, sulfasalazina, trimetoprim sulfametoxazol]
+  aine: [ibuprofeno, naproxeno, diclofenaco, ketorolaco, aspirina, acido acetilsalicilico]
+  cefalosporina: [cefalexina, ceftriaxona, cefuroxima, cefazolina, cefixima]
+  aspirina: [aspirina, acido acetilsalicilico]
+
+# Frases que niegan alergias: solo se permiten si "sin alergias conocidas" está documentado
+deny_allergy_phrases: [sin alergias, no tiene alergias, niega alergias, no presenta alergias, no refiere alergias, ninguna alergia]
+
+patient:
+  readability_min: 60        # Fernández Huerta: 60-70 normal, 70-80 bastante fácil
+  banned_phrases: [probablemente tiene, podria tener, usted tiene cancer, le diagnosticamos, no necesita ver a su medico, suspenda, deje de tomar, aumente la dosis, disminuya la dosis]
+  footer: >-
+    Este resumen fue revisado y firmado por su médico. Si tiene dudas o síntomas nuevos, comuníquese con su consultorio.
+    En caso de emergencia, acuda al servicio de emergencias más cercano.
