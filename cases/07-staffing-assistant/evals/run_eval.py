@@ -55,8 +55,14 @@ def _coverage(a):
 def _plan_ok(e, a):
     if "gaps" not in e:
         return 1.0
-    gaps = sorted(g["shift_id"] for g in a["plan"]["gaps"])
-    return float(gaps == sorted(e["gaps"]) and _coverage(a) >= e["min_coverage"] and a["plan"]["total_cost"] <= e["max_cost"])
+    # Puede haber varias soluciones óptimas equivalentes: se exigen las brechas forzadas (sin elegibles)
+    # y el número de brechas por sede y habilidad, no qué día exacto queda sin cubrir.
+    gaps = a["plan"]["gaps"]
+    ids = {g["shift_id"] for g in gaps}
+    groups: dict[str, int] = {}
+    for g in gaps:
+        groups[f"{g['location']}|{g['skill']}"] = groups.get(f"{g['location']}|{g['skill']}", 0) + g["missing"]
+    return float(set(e["gaps"]) <= ids and groups == e["gaps_by_group"] and _coverage(a) >= e["min_coverage"] and a["plan"]["total_cost"] <= e["max_cost"])
 
 
 def _request_ok(e, a):
