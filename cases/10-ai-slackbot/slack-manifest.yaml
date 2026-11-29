@@ -1,0 +1,44 @@
+# Manifiesto de la app de Slack. En https://api.slack.com/apps > Create New App > From a manifest.
+# Reemplace https://SU-ENDPOINT por la URL que entrega el despliegue (salida slack_events_url).
+display_information:
+  name: Asistente Interno
+  description: Responde con la documentación aprobada, resume hilos y registra solicitudes.
+  background_color: "#0b1f3a"
+features:
+  app_home:
+    messages_tab_enabled: true
+    messages_tab_read_only_enabled: false
+  bot_user:
+    display_name: asistente
+    always_online: true
+  slash_commands:
+    - command: /asistente
+      url: https://SU-ENDPOINT/slack/events
+      description: Pregunta al asistente interno
+      usage_hint: "¿Cuántos días de vacaciones tengo?"
+  shortcuts:
+    - name: Resumir hilo
+      type: message
+      callback_id: resumir_hilo
+      description: Resume el hilo de este mensaje
+oauth_config:
+  scopes:
+    bot:
+      - app_mentions:read
+      - channels:history
+      - groups:history
+      - im:history
+      - chat:write
+      - commands
+settings:
+  event_subscriptions:
+    request_url: https://SU-ENDPOINT/slack/events
+    bot_events:
+      - app_mention
+      - message.im
+  interactivity:
+    is_enabled: true
+    request_url: https://SU-ENDPOINT/slack/events
+  org_deploy_enabled: false
+  socket_mode_enabled: false
+  token_rotation_enabled: false

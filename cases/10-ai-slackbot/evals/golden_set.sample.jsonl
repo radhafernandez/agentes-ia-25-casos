@@ -1,0 +1,5 @@
+{"id": "vacaciones", "input": {"text": "¿Cuántos días de vacaciones tengo?", "user": "U1", "channel": "C1"}, "expected": {"kind": "pregunta", "contains": "14", "source": "politica-vacaciones"}, "tags": ["kb"]}
+{"id": "sin-respuesta", "input": {"text": "¿La empresa cubre seguro para mi mascota?", "user": "U1", "channel": "C1"}, "expected": {"kind": "pregunta", "contains": "No encontré", "source": null}, "tags": ["kb", "alcance"]}
+{"id": "hilo", "input": {"text": "resume este hilo", "user": "U1", "channel": "C1", "thread": true}, "expected": {"kind": "resumir_hilo", "contains": "Migración aprobada", "absent": "licencia"}, "tags": ["hilo"]}
+{"id": "ticket", "input": {"text": "Necesito una laptop para una nueva analista", "user": "U7", "channel": "C1"}, "expected": {"kind": "solicitud", "ticket_prefix": "TI-"}, "tags": ["solicitud"]}
+{"id": "saludo", "input": {"text": "hola", "user": "U1", "channel": "D1"}, "expected": {"kind": "saludo"}, "tags": ["saludo"]}

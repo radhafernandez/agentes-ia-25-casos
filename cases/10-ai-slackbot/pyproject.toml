@@ -1,0 +1,23 @@
+[project]
+name = "ai-slackbot"
+version = "1.0.0"
+description = "Caso 10: AI Slackbot"
+requires-python = ">=3.11"
+dependencies = ["agentkit", "slack_bolt>=1.21", "flask>=3", "gunicorn>=23", "pyyaml>=6"]
+
+[project.optional-dependencies]
+aws = ["agentkit[aws]"]
+gcp = ["agentkit[gcp]"]
+azure = ["agentkit[azure]"]
+dev = ["agentkit[dev]"]
+
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src", "."]

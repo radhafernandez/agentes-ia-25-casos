@@ -1,0 +1,17 @@
+# Gateway de Slack para Cloud Run (CLOUD=gcp) o Azure Container Apps (CLOUD=azure). Desde la raíz del repositorio:
+#   docker build --platform linux/amd64 --build-arg CLOUD=gcp -f cases/10-ai-slackbot/Dockerfile.gateway -t <registro>/ai-slackbot-gateway:<tag> .
+FROM --platform=linux/amd64 public.ecr.aws/docker/library/python:3.12-slim
+ARG CLOUD=gcp
+ENV PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1 PIP_NO_CACHE_DIR=1
+WORKDIR /app
+COPY cases/10-ai-slackbot/requirements-${CLOUD}.txt requirements.txt
+RUN pip install -r requirements.txt
+COPY platform/agentkit /opt/agentkit
+RUN pip install /opt/agentkit
+COPY cases/10-ai-slackbot/src ./src
+COPY cases/10-ai-slackbot/prompts ./prompts
+ENV PYTHONPATH=/app/src
+RUN useradd -u 10001 -m bot
+USER bot
+EXPOSE 8080
+CMD ["gunicorn", "-w", "2", "--threads", "8", "-t", "60", "-b", "0.0.0.0:8080", "slackbot_agent.serve:create_flask_app()"]

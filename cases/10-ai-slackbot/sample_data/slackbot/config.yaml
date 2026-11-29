@@ -1,0 +1,10 @@
+# Canales donde el asistente responde a menciones (vacío = cualquier canal donde esté invitado). Los mensajes directos siempre se permiten.
+allowed_channels: []
+# Canal sugerido cuando la documentación no tiene la respuesta, por tema
+owners:
+  vacaciones: "#rrhh-consultas"
+  viajes: "#finanzas-gastos"
+  vpn: "#ti-soporte"
+  default: "#ayuda-general"
+# Webhook opcional de su ITSM (ServiceNow, Jira Service Management, Freshservice) para crear el ticket
+ticket_webhook: ""
