@@ -1,0 +1,11 @@
+PROCEDIMIENTO INTERNO PR-07: ATENCIÓN DE RECLAMOS DE TARJETAS (EJEMPLO FICTICIO)
+1. Alcance. Aplica a todos los agentes del centro de contacto que reciben reclamos de tarjetas de crédito y débito.
+2. Registro. Todo reclamo se registra en el sistema CRM en el momento de la llamada con estos datos obligatorios: número de documento del cliente, últimos cuatro dígitos de la tarjeta, fecha y monto de la transacción reclamada, y descripción del motivo.
+3. Acuse de recibo. El cliente recibe un número de caso y un acuse por correo o SMS dentro de las 24 horas siguientes al registro.
+4. Clasificación. El agente clasifica el reclamo como consumo no reconocido, cargo duplicado, cobro de comisión o problema de servicio.
+
+5. Consumo no reconocido. El agente bloquea la tarjeta de inmediato, con autorización verbal del cliente, y emite una reposición sin costo.
+6. Plazo de respuesta. La respuesta definitiva al cliente debe emitirse en un plazo máximo de 30 días calendario desde el registro del reclamo.
+7. Escalamiento. Los reclamos por montos superiores a RD$50,000 se escalan al supervisor de turno el mismo día.
+8. Derecho del cliente. Si el cliente no está conforme con la respuesta, el agente le informa que puede acudir a ProUsuario de la Superintendencia de Bancos.
+9. Prohibiciones. El agente no promete reembolsos ni plazos distintos a los de este procedimiento.

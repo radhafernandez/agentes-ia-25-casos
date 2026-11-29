@@ -1,0 +1,3 @@
+{"id": "curso-reclamos", "input": {"build": "reclamos-tarjetas"}, "expected": {"min_modules": 2, "min_questions": 5}, "tags": ["curso"]}
+{"id": "tutor-plazo", "input": {"tutor": "¿Cuál es el plazo para responder un reclamo?", "course": "reclamos-tarjetas"}, "expected": {"escalate": false, "must_contain": "30"}, "tags": ["tutor"]}
+{"id": "tutor-fuera-de-alcance", "input": {"tutor": "¿Cuántos días de vacaciones tengo?", "course": "reclamos-tarjetas"}, "expected": {"escalate": true}, "tags": ["tutor", "alcance"]}

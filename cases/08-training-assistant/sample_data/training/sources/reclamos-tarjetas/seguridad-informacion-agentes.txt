@@ -1,0 +1,6 @@
+POLÍTICA PS-02: SEGURIDAD DE LA INFORMACIÓN PARA AGENTES (EJEMPLO FICTICIO)
+1. Verificación de identidad. Antes de dar información de una cuenta, el agente valida al menos tres datos del cliente: nombre completo, número de documento y fecha de nacimiento.
+2. Datos que nunca se solicitan. El agente nunca solicita el PIN, la contraseña de banca en línea ni el código de seguridad CVV de la tarjeta.
+3. Estación de trabajo. La pantalla se bloquea cada vez que el agente se levanta de su puesto; está prohibido anotar datos de clientes en papel.
+4. Incidentes. Cualquier sospecha de fraude o filtración de datos se reporta al equipo de seguridad dentro de la primera hora.
+5. Grabaciones. Las llamadas se graban; el agente informa al cliente al inicio de la llamada.

@@ -1,0 +1,19 @@
+region = "us-east-1"
+env    = "dev"
+
+# Copie los valores vigentes desde la consola de Bedrock > Inference profiles, o:
+#   aws bedrock list-inference-profiles --region us-east-1 --query "inferenceProfileSummaries[].inferenceProfileId"
+model_id      = "<perfil-de-inferencia-modelo-principal>"
+fast_model_id = "<perfil-de-inferencia-modelo-rapido>"
+
+# Incluya el ARN del perfil de inferencia y los ARNs de los modelos fundacionales que enruta.
+model_resource_arns = [
+  "arn:aws:bedrock:us-east-1:<cuenta>:inference-profile/<perfil-principal>",
+  "arn:aws:bedrock:us-east-1:<cuenta>:inference-profile/<perfil-rapido>",
+  "arn:aws:bedrock:*::foundation-model/*",
+]
+
+# oidc_discovery_url   = "https://login.microsoftonline.com/<tenant>/v2.0/.well-known/openid-configuration"
+# oidc_allowed_clients = ["<client-id-de-la-app>"]
+
+extra_env = { LMS_HOMEPAGE = "https://lms.miempresa.com" }

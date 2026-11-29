@@ -1,0 +1,53 @@
+# Caso 8 en Azure: base común (Foundry, almacenamiento, identidad, observabilidad) +
+# Azure Container Registry para la imagen del hosted agent.
+# El hosted agent se registra en Foundry Agent Service con scripts/register_hosted_agent.py
+# (el registro de hosted agents se gestiona por el plano de datos del proyecto, no por ARM).
+
+terraform {
+  required_version = ">= 1.7"
+  required_providers {
+    azurerm = { source = "hashicorp/azurerm", version = ">= 4.40" }
+  }
+  # backend "azurerm" {
+  #   resource_group_name  = "<rg-estado>"
+  #   storage_account_name = "<cuenta-estado>"
+  #   container_name       = "tfstate"
+  #   key                  = "agentes/training-assistant.tfstate"
+  #   use_azuread_auth     = true
+  # }
+}
+
+provider "azurerm" {
+  features {}
+  subscription_id     = var.subscription_id
+  storage_use_azuread = true
+}
+
+module "base" {
+  source            = "../../../../../platform/infra/terraform/modules/azure-agent-base"
+  name              = "training-assistant"
+  env               = var.env
+  location          = var.location
+  model_deployments = var.model_deployments
+}
+
+resource "azurerm_container_registry" "acr" {
+  name                          = "acr${replace("training-assistant-${var.env}", "-", "")}"
+  resource_group_name           = module.base.resource_group_name
+  location                      = var.location
+  sku                           = "Standard"
+  admin_enabled                 = false
+  public_network_access_enabled = true
+}
+
+# El proyecto de Foundry descarga la imagen con su identidad administrada
+data "azurerm_cognitive_account" "foundry" {
+  name                = split("/", module.base.foundry_account_id)[8]
+  resource_group_name = module.base.resource_group_name
+}
+
+resource "azurerm_role_assignment" "foundry_acr_pull" {
+  scope                = azurerm_container_registry.acr.id
+  role_definition_name = "AcrPull"
+  principal_id         = data.azurerm_cognitive_account.foundry.identity[0].principal_id
+}
