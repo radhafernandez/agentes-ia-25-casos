@@ -1,0 +1,6 @@
+# Reglas laborales (verifique con RR. HH. y asesoría legal; valores de referencia del Código de Trabajo dominicano)
+max_hours_week: 44      # jornada semanal ordinaria
+min_rest_hours: 11      # descanso mínimo entre turnos (política interna)
+max_days_week: 6        # descanso semanal
+shortage_penalty: 10000 # costo de dejar un puesto sin cubrir (fuerza a cubrir antes que ahorrar)
+change_penalty: 500     # costo por cambiar una asignación ya publicada

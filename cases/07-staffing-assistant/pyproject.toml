@@ -1,0 +1,23 @@
+[project]
+name = "staffing-assistant"
+version = "1.0.0"
+description = "Caso 7: AI Staffing Assistant"
+requires-python = ">=3.11"
+dependencies = ["agentkit", "openpyxl>=3.1", "pyyaml>=6", "ortools>=9.10"]
+
+[project.optional-dependencies]
+aws = ["agentkit[aws]"]
+gcp = ["agentkit[gcp]"]
+azure = ["agentkit[azure]"]
+dev = ["agentkit[dev]"]
+
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src", "."]

@@ -1,0 +1,15 @@
+id,name,skills,certifications,locations,max_hours_week,hourly_cost,contract
+E01,Ana Pérez,soporte_n1;supervisor,,Santo Domingo,44,420,fijo
+E02,Luis Gómez,soporte_n1,,Santo Domingo,44,310,fijo
+E03,María Rosario,soporte_n1,,Santo Domingo,44,300,fijo
+E04,José Núñez,soporte_n1;tecnico_redes,fortinet,Santo Domingo;Santiago,44,450,fijo
+E05,Carmen Díaz,soporte_n1,,Santo Domingo,44,305,fijo
+E06,Pedro Almonte,tecnico_redes,,Santo Domingo,44,430,fijo
+E07,Rosa Taveras,supervisor;soporte_n1,,Santo Domingo,44,480,fijo
+E08,Miguel Santos,soporte_n1;tecnico_redes,,Santiago,44,400,fijo
+E09,Laura Jiménez,soporte_n1,,Santiago,40,320,fijo
+E10,Carlos Reyes,soporte_n1,,Punta Cana,44,330,fijo
+E11,Yesenia Cruz,soporte_n1,,Punta Cana,44,335,fijo
+E12,Ramón Peña,soporte_n1;tecnico_redes,,Punta Cana,32,390,parcial
+E13,Daniela Ortiz,soporte_n1,,Santo Domingo;Punta Cana,44,315,fijo
+E14,Héctor Vargas,soporte_n1,,Santo Domingo,24,280,parcial
