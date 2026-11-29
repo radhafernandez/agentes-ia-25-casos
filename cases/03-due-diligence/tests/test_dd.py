@@ -1,10 +1,11 @@
 import io
 import json
 
+from openpyxl import load_workbook
+
 from dd_agent import app, kyc
 from dd_agent.rules import evaluate, load_playbook
 from dd_agent.schemas import Classification, ContractTerms, DocType, Extraction, Field_
-from openpyxl import load_workbook
 
 from .conftest import DEAL, make_llm
 

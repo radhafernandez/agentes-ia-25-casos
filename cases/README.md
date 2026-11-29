@@ -6,8 +6,8 @@ Cada carpeta sigue la misma estructura: `src/`, `prompts/`, `evals/`, `tests/`, 
 | --- | --- | --- | --- |
 | 01 | [Investment Memo Generator](01-investment-memo/) | Finanzas | Completo |
 | 02 | [Buy vs. Sell Side Agent](02-buy-sell-agent/) | Finanzas | Completo |
-| 03 | Due Diligence Assistant | Finanzas | Completo |
-| 04 | 10-Q/10-K Documents Extraction | Finanzas | Pendiente |
+| 03 | [Due Diligence Assistant](03-due-diligence/) | Finanzas | Completo |
+| 04 | [10-Q/10-K Documents Extraction](04-filings-extraction/) | Finanzas | Completo |
 | 05 | Competitive Analysis Assistant | Finanzas | Pendiente |
 | 06 | Spreadsheet AI Assistant | Finanzas | Pendiente |
 | 07 | AI Staffing Assistant | Operaciones | Pendiente |

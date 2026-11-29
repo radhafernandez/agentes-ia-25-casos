@@ -1,6 +1,7 @@
 import json
 
 import pytest
+
 from buysell_agent import app
 from buysell_agent.analytics import surprises
 from buysell_agent.compliance import BarrierStore, InformationBarrierError

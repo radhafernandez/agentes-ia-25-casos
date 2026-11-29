@@ -1,0 +1,8 @@
+project_id    = "<proyecto>"
+region        = "us-central1"
+env           = "dev"
+# IDs vigentes en Agent Platform > Model Garden
+model_id      = "<modelo-principal>"
+fast_model_id = "<modelo-rapido>"
+
+sec_user_agent = "Mi Empresa datos@miempresa.com"

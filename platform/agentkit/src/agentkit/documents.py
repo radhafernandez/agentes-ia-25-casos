@@ -129,3 +129,41 @@ def extract_local(path: str | Path) -> Document:
     if p.suffix.lower() == ".pdf":
         return LocalPdfExtractor().extract(data, p.stem)
     return TextExtractor().extract(data, p.stem)
+
+
+def is_scanned(doc: Document, min_chars_per_page: int = 50) -> bool:
+    return sum(len(t) for t in doc.pages.values()) < min_chars_per_page * max(1, len(doc.pages))
+
+
+def ocr(key: str, data: bytes, doc_id: str) -> Document | None:
+    """OCR administrado según AGENT_OCR (o DD_OCR): textract | documentai | docintel. Vacío: sin OCR.
+
+    textract lee el objeto desde el bucket (AGENT_BUCKET); documentai usa DOCAI_LOCATION y DOCAI_PROCESSOR_ID;
+    docintel usa DOCINTEL_ENDPOINT. Las tres usan la identidad del runtime.
+    """
+    import os
+
+    from .config import get_settings
+
+    engine = os.getenv("AGENT_OCR") or os.getenv("DD_OCR", "")
+    s = get_settings()
+    if engine == "textract":
+        return TextractExtractor(s.bucket, s.aws_region).extract_s3(key, doc_id)
+    if engine == "documentai":
+        return DocumentAIExtractor(s.gcp_project, os.getenv("DOCAI_LOCATION", "us"), os.environ["DOCAI_PROCESSOR_ID"]).extract(data, doc_id)
+    if engine == "docintel":
+        return DocumentIntelligenceExtractor(os.environ["DOCINTEL_ENDPOINT"]).extract(data, doc_id)
+    return None
+
+
+def load_any(key: str, data: bytes) -> Document:
+    """PDF (con OCR si está escaneado y hay motor configurado), TXT o MD. doc_id = nombre del archivo sin extensión."""
+    from pathlib import PurePosixPath
+
+    p = PurePosixPath(key)
+    if p.suffix.lower() == ".pdf":
+        doc = LocalPdfExtractor().extract(data, p.stem)
+        if is_scanned(doc):
+            doc = ocr(key, data, p.stem) or doc
+        return doc
+    return TextExtractor().extract(data, p.stem)

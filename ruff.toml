@@ -1,6 +1,7 @@
 # Configuración compartida de ruff (plataforma y casos)
 target-version = "py312"
 line-length = 140
+src = ["platform/agentkit/src", "cases/*/src", "cases/*"]
 
 [lint]
 select = ["E", "F", "W", "I", "UP", "B", "SIM"]

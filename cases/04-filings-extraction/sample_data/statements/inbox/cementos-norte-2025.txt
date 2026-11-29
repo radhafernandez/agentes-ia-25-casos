@@ -1,0 +1,28 @@
+CEMENTOS DEL NORTE, S.A.
+Estados financieros auditados al 31 de diciembre de 2025
+(Valores expresados en miles de pesos dominicanos, RD$)
+
+ESTADO DE SITUACIÓN FINANCIERA
+                                         2025          2024
+Efectivo y equivalentes de efectivo    1,245,300     1,102,800
+Total activos corrientes               4,880,150     4,512,600
+Total activos                         18,450,900    17,230,400
+Total pasivos corrientes               3,210,450     3,005,900
+Préstamos y bonos por pagar            6,900,000     7,150,000
+Total pasivos                         10,610,200    10,412,300
+Total patrimonio                       7,840,700     6,818,100
+Total pasivos y patrimonio            18,450,900    17,230,400
+
+ESTADO DE RESULTADOS
+                                         2025          2024
+Ingresos por ventas                   12,630,400    11,480,200
+Costo de ventas                       (8,212,900)   (7,577,000)
+Utilidad bruta                         4,417,500     3,903,200
+Utilidad en operaciones                2,605,800     2,201,400
+Utilidad neta                          1,522,600     1,240,700
+
+ESTADO DE FLUJOS DE EFECTIVO
+                                         2025          2024
+Utilidad neta                          1,522,600     1,240,700
+Efectivo neto provisto por actividades de operación   2,310,400   1,985,600
+Adquisición de propiedad, planta y equipo             (1,140,000)  (980,300)

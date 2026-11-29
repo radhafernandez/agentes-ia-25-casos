@@ -2,11 +2,12 @@ import io
 import json
 
 import pytest
+from pydantic import ValidationError
+
 from memo_agent import service
 from memo_agent.metrics import compute_all
 from memo_agent.schemas import ExtractedFinancials
 from memo_agent.tools import compute_metrics, search_data_room
-from pydantic import ValidationError
 
 from .conftest import FINANCIALS
 

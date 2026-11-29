@@ -25,11 +25,10 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path[:0] = [str(ROOT / "src"), str(ROOT)]
 
-from memo_agent import pipeline  # noqa: E402
-
 from agentkit.documents import extract_local  # noqa: E402
 from agentkit.evals import gate, load_jsonl, numeric_close, run_suite  # noqa: E402
 from agentkit.providers import get_provider  # noqa: E402
+from memo_agent import pipeline  # noqa: E402
 
 
 def make_runner(mode: str):
@@ -37,9 +36,8 @@ def make_runner(mode: str):
         folder = ROOT / inp["data_root"] / "deals" / inp["deal_id"] / "dataroom"
         docs = [extract_local(p) for p in sorted(folder.iterdir()) if p.is_file()]
         if mode == "replay":
-            from tests.conftest import FINANCIALS, MARKET, MEMO, RISKS
-
             from agentkit.providers import FakeProvider
+            from tests.conftest import FINANCIALS, MARKET, MEMO, RISKS
 
             llm = FakeProvider().add_json("ExtractedFinancials", FINANCIALS).add_json("RiskReport", RISKS).add_json("MarketReport", MARKET).add_json("InvestmentMemo", MEMO)
         else:
