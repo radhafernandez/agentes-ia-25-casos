@@ -1,0 +1,10 @@
+output "agent_runtime_arn" { value = aws_bedrockagentcore_agent_runtime.agent.agent_runtime_arn }
+output "bucket_name" { value = module.base.bucket_name }
+output "ecr_repository_url" { value = module.base.ecr_repository_url }
+output "guardrail_id" { value = module.base.guardrail_id }
+output "guardrail_version" { value = module.base.guardrail_version }
+output "log_group" { value = module.base.log_group_name }
+output "db_cluster_arn" { value = var.create_database ? aws_rds_cluster.db[0].arn : null }
+output "db_master_secret_arn" { value = var.create_database ? aws_rds_cluster.db[0].master_user_secret[0].secret_arn : null }
+output "db_reader_endpoint" { value = local.db_host }
+output "agent_security_group_id" { value = aws_security_group.agent.id }

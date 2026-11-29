@@ -1,0 +1,29 @@
+# Capa semántica del caso 14. La mantiene el equipo de datos; el asistente la lee en cada pregunta.
+database: distribuidora
+schemas: [ventas]
+blocked_tables: []
+pii_columns:
+  - ventas.clientes.cedula_rnc
+  - ventas.clientes.email
+  - ventas.clientes.telefono
+max_rows: 200
+max_cost: 250000          # costo estimado de EXPLAIN por encima del cual no se ejecuta
+seq_scan_min_rows: 10000  # tamaño mínimo de tabla para sugerir índices por Seq Scan
+tables:
+  ventas.facturas: "Una fila por factura. Ventas = solo estado = 'pagada'. Pendiente = por cobrar. Anulada = no cuenta."
+  ventas.factura_lineas: "Detalle de productos por factura (cantidad x precio_unitario, sin ITBIS ni descuento)."
+  ventas.clientes: "Clientes (negocios). Segmentos: colmado, supermercado, farmacia, hotel, restaurante."
+  ventas.productos: "Catálogo de productos con categoría y precio de lista."
+  ventas.vendedores: "Vendedores y su región comercial (Metropolitana, Norte, Este, Sur)."
+metrics:
+  ventas_netas: "SUM(total - itbis) de ventas.facturas con estado = 'pagada' (sin ITBIS, después de descuento)"
+  facturacion: "SUM(total) de ventas.facturas con estado = 'pagada' (con ITBIS)"
+  ticket_promedio: "AVG(total) de ventas.facturas con estado = 'pagada'"
+  cuentas_por_cobrar: "SUM(total) de ventas.facturas con estado = 'pendiente'"
+  unidades: "SUM(cantidad) de ventas.factura_lineas unida a facturas pagadas"
+glossary:
+  ITBIS: "Impuesto a la Transferencia de Bienes Industrializados y Servicios, 18 %"
+  trimestre: "Q1 = ene-mar, Q2 = abr-jun, Q3 = jul-sep, Q4 = oct-dic"
+examples:
+  - question: "Ventas netas por mes en 2025"
+    sql: "SELECT date_trunc('month', fecha)::date AS mes, SUM(total - itbis) AS ventas_netas FROM ventas.facturas WHERE estado = 'pagada' AND fecha >= DATE '2025-01-01' AND fecha < DATE '2026-01-01' GROUP BY 1 ORDER BY 1"

@@ -17,7 +17,7 @@ Cada carpeta sigue la misma estructura: `src/`, `prompts/`, `evals/`, `tests/`, 
 | 11 | [Customer Support Chatbot](11-support-chatbot/) | Operaciones | Completo |
 | 12 | [RFP Response Assistant](12-rfp-response/) | Operaciones | Completo |
 | 13 | [Tender Document Analysis](13-tender-analysis/) | Operaciones | Completo |
-| 14 | Database Assistant for PostgreSQL | Operaciones | Pendiente |
+| 14 | [Database Assistant for PostgreSQL](14-database-assistant/) | Operaciones | Completo |
 | 15 | Patient Reports | Salud | Pendiente |
 | 16 | Call Center QA Agent | Salud | Pendiente |
 | 17 | SOAP Notes Generator | Salud | Pendiente |

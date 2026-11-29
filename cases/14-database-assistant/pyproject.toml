@@ -1,0 +1,23 @@
+[project]
+name = "database-assistant"
+version = "1.0.0"
+description = "Caso 14: Database Assistant for PostgreSQL"
+requires-python = ">=3.11"
+dependencies = ["agentkit", "sqlglot>=26", "duckdb>=1.1", "openpyxl>=3.1", "pyyaml>=6"]
+
+[project.optional-dependencies]
+aws = ["agentkit[aws]", "psycopg[binary]>=3.2"]
+gcp = ["agentkit[gcp]", "cloud-sql-python-connector[pg8000]>=1.18"]
+azure = ["agentkit[azure]", "psycopg[binary]>=3.2"]
+dev = ["agentkit[dev]"]
+
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src", "."]

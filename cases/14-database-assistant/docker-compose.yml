@@ -1,0 +1,14 @@
+# PostgreSQL local para probar el agente contra un servidor real (AGENT_DB=password).
+#   docker compose up -d
+#   PGPASSWORD=postgres AGENT_RO_PASSWORD=agent python scripts/seed.py postgres --host localhost --sslmode disable --agent-role agent_ro --create-role local
+services:
+  postgres:
+    image: postgres:16
+    environment:
+      POSTGRES_DB: distribuidora
+      POSTGRES_PASSWORD: postgres
+    command: ["postgres", "-c", "shared_preload_libraries=pg_stat_statements", "-c", "pg_stat_statements.track=top"]
+    ports: ["127.0.0.1:5432:5432"]
+    volumes: ["pgdata:/var/lib/postgresql/data"]
+volumes:
+  pgdata: {}

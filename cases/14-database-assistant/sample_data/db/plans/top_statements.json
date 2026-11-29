@@ -1,0 +1,19 @@
+[
+  {"queryid": "-812734465512", "query": "SELECT date_trunc('month', fecha)::date AS mes, sum(total) FROM ventas.facturas WHERE fecha >= $1 AND estado = $2 GROUP BY 1 ORDER BY 1",
+   "calls": 4210, "mean_ms": 812.4, "total_ms": 3420204.0, "rows": 50520,
+   "plan": {"Plan": {"Node Type": "Sort", "Startup Cost": 61250.12, "Total Cost": 61250.42, "Plan Rows": 120, "Plan Width": 36,
+     "Plans": [{"Node Type": "Aggregate", "Strategy": "Hashed", "Startup Cost": 61240.1, "Total Cost": 61245.6, "Plan Rows": 120, "Plan Width": 36,
+       "Plans": [{"Node Type": "Seq Scan", "Relation Name": "facturas", "Schema": "ventas", "Alias": "facturas", "Startup Cost": 0.0,
+         "Total Cost": 58210.0, "Plan Rows": 182400, "Plan Width": 14, "Filter": "((fecha >= $1) AND (estado = $2))"}]}]}}},
+  {"queryid": "559120034871", "query": "SELECT p.categoria, sum(l.cantidad) FROM ventas.factura_lineas l JOIN ventas.productos p ON p.id = l.producto_id GROUP BY 1",
+   "calls": 380, "mean_ms": 1520.9, "total_ms": 577942.0, "rows": 1520,
+   "plan": {"Plan": {"Node Type": "Aggregate", "Strategy": "Hashed", "Startup Cost": 98100.0, "Total Cost": 98100.5, "Plan Rows": 4, "Plan Width": 40,
+     "Plans": [{"Node Type": "Hash Join", "Startup Cost": 1.45, "Total Cost": 86100.0, "Plan Rows": 2400000, "Plan Width": 12,
+       "Plans": [{"Node Type": "Seq Scan", "Relation Name": "factura_lineas", "Schema": "ventas", "Alias": "l", "Startup Cost": 0.0,
+         "Total Cost": 41000.0, "Plan Rows": 2400000, "Plan Width": 8},
+         {"Node Type": "Hash", "Startup Cost": 1.2, "Total Cost": 1.2, "Plan Rows": 20, "Plan Width": 12,
+          "Plans": [{"Node Type": "Seq Scan", "Relation Name": "productos", "Schema": "ventas", "Alias": "p", "Startup Cost": 0.0,
+            "Total Cost": 1.2, "Plan Rows": 20, "Plan Width": 12}]}]}]}}},
+  {"queryid": "77120049", "query": "SELECT * FROM ventas.clientes WHERE email = $1",
+   "calls": 15020, "mean_ms": 3.1, "total_ms": 46562.0, "rows": 15020, "plan": null}
+]

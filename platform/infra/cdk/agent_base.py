@@ -30,6 +30,7 @@ class AgentBase(Construct):
         dockerfile: str | None = None,
         model_resource_arns: list[str],
         environment: dict[str, str] | None = None,
+        network_configuration: agentcore.RuntimeNetworkConfiguration | None = None,
     ) -> None:
         super().__init__(scope, construct_id)
         prefix = f"{name}-{env_name}"
@@ -103,7 +104,7 @@ class AgentBase(Construct):
                 agent_dir, file=dockerfile, platform=ecr_assets.Platform.LINUX_ARM64,
                 exclude=["**/.git", "**/node_modules", "**/cdk.out", "**/.venv", "**/dist", "**/__pycache__"],
             ),
-            network_configuration=agentcore.RuntimeNetworkConfiguration.using_public_network(),
+            network_configuration=network_configuration or agentcore.RuntimeNetworkConfiguration.using_public_network(),
             environment_variables=env_vars,
             tracing_enabled=True,
         )

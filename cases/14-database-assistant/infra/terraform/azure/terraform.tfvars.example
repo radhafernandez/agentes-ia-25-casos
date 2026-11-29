@@ -1,0 +1,14 @@
+subscription_id = "<id-de-suscripcion>"
+location        = "eastus2"
+env             = "dev"
+
+# Consulte formato, nombre y versión vigentes en el portal de Foundry > Catálogo de modelos.
+model_deployments = {
+  "principal" = { format = "<proveedor, ej. OpenAI o Anthropic>", name = "<modelo>", version = "<version>" }
+  "rapido"    = { format = "<proveedor>", name = "<modelo-rapido>", version = "<version>" }
+}
+
+# Administrador de Entra del servidor PostgreSQL (su usuario o un grupo de DBA) y su IP para la carga inicial
+db_admin_principal_name = "dba@empresa.com"
+# db_admin_principal_type = "Group"
+admin_ip_addresses = ["<su-ip-publica>"]
