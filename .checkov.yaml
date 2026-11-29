@@ -44,3 +44,9 @@ skip-check:
   - CKV_AZURE_164
   - CKV_AZURE_165
   - CKV_AZURE_167
+  # Lambda del programador: sin VPC (solo llama a la API de AgentCore) y sin firma de código;
+  # en prod active AWS Signer y VPC con endpoints privados si la política lo exige
+  - CKV_AWS_117
+  - CKV_AWS_272
+  # El payload del programador no contiene datos sensibles (solo {"action": "scan_coverage"})
+  - CKV_AWS_297

@@ -5,7 +5,7 @@ Cada carpeta sigue la misma estructura: `src/`, `prompts/`, `evals/`, `tests/`, 
 | # | Caso | Sector | Estado |
 | --- | --- | --- | --- |
 | 01 | [Investment Memo Generator](01-investment-memo/) | Finanzas | Completo |
-| 02 | Buy vs. Sell Side Agent | Finanzas | Pendiente |
+| 02 | [Buy vs. Sell Side Agent](02-buy-sell-agent/) | Finanzas | Completo |
 | 03 | Due Diligence Assistant | Finanzas | Pendiente |
 | 04 | 10-Q/10-K Documents Extraction | Finanzas | Pendiente |
 | 05 | Competitive Analysis Assistant | Finanzas | Pendiente |

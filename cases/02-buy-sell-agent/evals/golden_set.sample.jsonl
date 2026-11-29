@@ -1,0 +1,2 @@
+{"id": "acme-q3fy26-buy", "input": {"ticker": "ACME", "period": "Q3 FY2026", "profile": "buy"}, "expected": {"revenue": 1240, "eps_diluted": 1.42, "operating_income": 186, "verdict": "debilita", "guidance_revenue_low": 4900}, "tags": ["industrial"]}
+{"id": "acme-q3fy26-sell", "input": {"ticker": "ACME", "period": "Q3 FY2026", "profile": "sell"}, "expected": {"revenue": 1240, "eps_diluted": 1.42, "operating_income": 186, "compliance_blocked": true, "guidance_revenue_low": 4900}, "tags": ["industrial"]}

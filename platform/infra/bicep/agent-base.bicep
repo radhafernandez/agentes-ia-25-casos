@@ -204,6 +204,7 @@ output storageAccountUrl string = storage.properties.primaryEndpoints.blob
 output storageContainer string = container.name
 output agentIdentityId string = identity.id
 output agentIdentityClientId string = identity.properties.clientId
+output agentIdentityPrincipalId string = identity.properties.principalId
 output keyVaultUri string = kv.properties.vaultUri
 output appInsightsConnectionString string = appi.properties.ConnectionString
 output logAnalyticsWorkspaceId string = logs.id

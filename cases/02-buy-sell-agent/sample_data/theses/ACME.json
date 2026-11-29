@@ -1,0 +1,7 @@
+{"ticker": "ACME", "issuer": "ACME Industrial Corp.", "owner": "pm-industriales",
+ "pillars": [
+   {"id": "P1", "statement": "Crecimiento de ingresos sostenido por automatización industrial", "metric": "revenue", "operator": ">=", "threshold": 1180},
+   {"id": "P2", "statement": "Margen operativo de al menos 16%", "metric": "operating_margin", "operator": ">=", "threshold": 0.16},
+   {"id": "P3", "statement": "Cartera de pedidos creciente como indicador adelantado"}
+ ],
+ "kill_criteria": ["Recorte de la guía anual de ingresos por debajo de USD 4,700 millones"]}
