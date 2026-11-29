@@ -1,0 +1,7 @@
+# Materialidad por contraparte (participación en ingresos del objetivo, 0 a 1)
+deal_id: demo-logistica
+target: Logística Integral del Este, S.R.L.
+structure: compra_de_acciones
+customer_revenue_share:
+  "Supermercados del Caribe, S.A.": 0.31
+  "Farmacias Unidas, S.R.L.": 0.08

@@ -1,0 +1,93 @@
+# Playbook de due diligence: reglas evaluadas en código (deterministas y auditables).
+# Cada regla aplica a un tipo de documento y se dispara cuando TODAS sus condiciones se cumplen.
+# Operadores: is_true, is_false, exists, missing, eq, lt, gt, contains.
+# Materialidad: deal.yaml del data room puede definir customer_revenue_share por contraparte (0 a 1).
+# Ajuste este archivo con los socios: es el activo que define la calidad del asistente.
+
+version: 1
+materiality_threshold: 0.10   # contraparte material si supera 10 % de ingresos
+
+rules:
+  - id: COC-MAT
+    applies_to: [contrato_cliente, contrato_proveedor]
+    title: Cambio de control con consentimiento en contrato material
+    severity: roja
+    when:
+      - {field: change_of_control_clause, op: is_true}
+      - {field: change_of_control_consent_required, op: is_true}
+      - {field: _material, op: is_true}
+    recommendation: Obtener consentimiento previo como condición de cierre o negociar renuncia.
+
+  - id: COC
+    applies_to: [contrato_cliente, contrato_proveedor, financiamiento, arrendamiento]
+    title: Cláusula de cambio de control
+    severity: amarilla
+    when:
+      - {field: change_of_control_clause, op: is_true}
+      - {field: _material, op: is_false}
+    recommendation: Evaluar impacto y comunicación a la contraparte antes del cierre.
+
+  - id: EXCL
+    applies_to: [contrato_cliente, contrato_proveedor]
+    title: Exclusividad
+    severity: amarilla
+    when:
+      - {field: exclusivity, op: is_true}
+    recommendation: Verificar compatibilidad con la estrategia del comprador y las leyes de competencia.
+
+  - id: NONCOMP
+    applies_to: [contrato_cliente, contrato_proveedor, laboral]
+    title: No competencia que podría limitar al comprador
+    severity: amarilla
+    when:
+      - {field: non_compete, op: is_true}
+    recommendation: Revisar alcance geográfico y temporal; confirmar que no vincula al grupo comprador.
+
+  - id: UNLIMITED-LIAB
+    applies_to: [contrato_cliente, contrato_proveedor]
+    title: Responsabilidad ilimitada
+    severity: roja
+    when:
+      - {field: liability_cap, op: contains, value: ilimitad}
+    recommendation: Cuantificar exposición y negociar indemnidad específica del vendedor.
+
+  - id: NO-CAP
+    applies_to: [contrato_cliente, contrato_proveedor]
+    title: Sin límite de responsabilidad identificado
+    severity: amarilla
+    when:
+      - {field: liability_cap, op: missing}
+    recommendation: Confirmar con el vendedor si existe límite en anexos o condiciones generales.
+
+  - id: EXPIRY-SOON
+    applies_to: [contrato_cliente, contrato_proveedor, arrendamiento]
+    title: Vencimiento dentro de los próximos 12 meses
+    severity: amarilla
+    when:
+      - {field: _months_to_expiry, op: lt, value: 12}
+      - {field: auto_renewal, op: is_false}
+    recommendation: Confirmar estado de renovación antes del cierre.
+
+  - id: ASSIGN
+    applies_to: [contrato_cliente, contrato_proveedor, arrendamiento, financiamiento]
+    title: Cesión restringida
+    severity: amarilla
+    when:
+      - {field: assignment_restricted, op: is_true}
+    recommendation: Si la estructura es de compra de activos, gestionar consentimientos de cesión.
+
+  - id: LIT-OPEN
+    applies_to: [litigio]
+    title: Litigio abierto
+    severity: amarilla
+    when:
+      - {field: status, op: contains, value: abiert}
+    recommendation: Solicitar opinión de abogados externos sobre probabilidad y monto.
+
+  - id: LIT-UNPROV
+    applies_to: [litigio]
+    title: Litigio sin provisión contable
+    severity: roja
+    when:
+      - {field: provisioned, op: is_false}
+    recommendation: Ajustar precio o exigir indemnidad específica y depósito en garantía.

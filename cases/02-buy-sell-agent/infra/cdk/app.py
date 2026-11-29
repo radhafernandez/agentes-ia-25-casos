@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Alternativa AWS CDK (Python) para el caso 1.
+"""Alternativa AWS CDK (Python) para el caso 02-buy-sell-agent.
 
 cdk synth -c env=dev -c model_id=<perfil> -c fast_model_id=<perfil> -c model_arns=<arn1>,<arn2>
 cdk deploy -c env=dev ...   (construye la imagen ARM64 con Docker y la publica automáticamente)
