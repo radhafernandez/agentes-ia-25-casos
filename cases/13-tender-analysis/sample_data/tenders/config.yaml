@@ -1,0 +1,4 @@
+# Umbrales de alerta del comité
+abnormally_low_pct: 0.20      # 20 % bajo el promedio de ofertas válidas
+similarity_threshold: 0.35    # Jaccard de fragmentos de 6 palabras entre ofertas
+guarantee_tolerance: 0.0      # sin tolerancia en la garantía de seriedad

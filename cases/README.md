@@ -16,7 +16,7 @@ Cada carpeta sigue la misma estructura: `src/`, `prompts/`, `evals/`, `tests/`, 
 | 10 | [AI Slackbot](10-ai-slackbot/) | Operaciones | Completo |
 | 11 | [Customer Support Chatbot](11-support-chatbot/) | Operaciones | Completo |
 | 12 | [RFP Response Assistant](12-rfp-response/) | Operaciones | Completo |
-| 13 | Tender Document Analysis | Operaciones | Pendiente |
+| 13 | [Tender Document Analysis](13-tender-analysis/) | Operaciones | Completo |
 | 14 | Database Assistant for PostgreSQL | Operaciones | Pendiente |
 | 15 | Patient Reports | Salud | Pendiente |
 | 16 | Call Center QA Agent | Salud | Pendiente |

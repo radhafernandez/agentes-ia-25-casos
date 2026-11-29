@@ -1,0 +1,66 @@
+// Caso 13 en Azure con Bicep: base común + Container Registry para la imagen del hosted agent.
+// Despliegue:
+//   az group create -n rg-tender-analysis-dev -l eastus2
+//   az deployment group create -g rg-tender-analysis-dev -f main.bicep -p main.bicepparam
+
+@allowed(['dev', 'staging', 'prod'])
+param env string = 'dev'
+param location string = resourceGroup().location
+@description('Implementaciones de modelos en Foundry; ver main.bicepparam')
+param modelDeployments array
+
+module base '../../../../platform/infra/bicep/agent-base.bicep' = {
+  name: 'agent-base'
+  params: {
+    name: 'tender-analysis'
+    env: env
+    location: location
+    modelDeployments: modelDeployments
+  }
+}
+
+resource acr 'Microsoft.ContainerRegistry/registries@2023-07-01' = {
+  name: 'acr${replace('tender-analysis-${env}', '-', '')}'
+  location: location
+  sku: { name: 'Standard' }
+  properties: {
+    adminUserEnabled: false
+    publicNetworkAccess: 'Enabled'
+  }
+}
+
+var acrPullRole = '7f951dda-4ed3-4680-a7ca-43fe172d538d'
+
+resource foundryAcrPull 'Microsoft.Authorization/roleAssignments@2022-04-01' = {
+  scope: acr
+  name: guid(acr.id, 'foundry', acrPullRole)
+  properties: {
+    principalId: base.outputs.foundryPrincipalId
+    principalType: 'ServicePrincipal'
+    roleDefinitionId: subscriptionResourceId('Microsoft.Authorization/roleDefinitions', acrPullRole)
+  }
+}
+
+// OCR: Document Intelligence de la cuenta AIServices (nombre calculado igual que en agent-base.bicep)
+resource foundryAccount 'Microsoft.CognitiveServices/accounts@2025-06-01' existing = {
+  name: 'aif-tender-analysis-${env}'
+  dependsOn: [base]
+}
+
+var cognitiveServicesUserRole = 'a97b65f3-24c7-4388-baec-2e87135dc908'
+
+resource agentDocIntel 'Microsoft.Authorization/roleAssignments@2022-04-01' = {
+  scope: foundryAccount
+  name: guid(foundryAccount.id, 'agent', cognitiveServicesUserRole)
+  properties: {
+    principalId: base.outputs.agentIdentityPrincipalId
+    principalType: 'ServicePrincipal'
+    roleDefinitionId: subscriptionResourceId('Microsoft.Authorization/roleDefinitions', cognitiveServicesUserRole)
+  }
+}
+
+output docIntelEndpoint string = foundryAccount.properties.endpoint
+output foundryProjectEndpoint string = base.outputs.foundryProjectEndpoint
+output storageAccountUrl string = base.outputs.storageAccountUrl
+output storageContainer string = base.outputs.storageContainer
+output acrLoginServer string = acr.properties.loginServer

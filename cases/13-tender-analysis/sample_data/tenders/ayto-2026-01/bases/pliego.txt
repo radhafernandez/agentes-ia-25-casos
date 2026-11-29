@@ -1,0 +1,16 @@
+AYUNTAMIENTO MUNICIPAL DE EJEMPLO (FICTICIO)
+Proceso AYTO-CCC-CP-2026-0001: Adquisición de 120 computadoras portátiles para oficinas municipales
+1. Presupuesto de referencia: RD$6,000,000.00 (seis millones de pesos dominicanos).
+2. Garantía de seriedad de la oferta: póliza o garantía bancaria por el 1% del monto total ofertado. Su ausencia o insuficiencia no es subsanable y descalifica la oferta.
+
+3. Documentación obligatoria.
+3.1 Garantía de seriedad de la oferta (no subsanable).
+3.2 Constancia de inscripción en el Registro de Proveedores del Estado (no subsanable).
+3.3 Certificación de la Tesorería de la Seguridad Social al día (subsanable).
+4. Criterios de evaluación (100 puntos).
+4.1 Especificaciones técnicas mínimas: procesador de 8 núcleos, 16 GB de RAM y 512 GB SSD (cumple / no cumple).
+4.2 Experiencia en suministros similares: hasta 20 puntos.
+4.3 Garantía y soporte técnico: hasta 20 puntos.
+4.4 Plazo de entrega: hasta 10 puntos.
+4.5 Oferta económica: hasta 50 puntos, otorgados en proporción al menor precio válido.
+5. Penalidad: 0.5% del monto del contrato por cada día de atraso en la entrega.
