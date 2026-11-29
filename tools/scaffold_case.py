@@ -31,6 +31,8 @@ def main() -> None:
     args = ap.parse_args()
 
     case = f"{args.num}-{args.slug}"
+    if len(args.slug) > 20:
+        print(f"Aviso: el slug '{args.slug}' supera 20 caracteres; use un nombre corto en module.base (Azure) y en agent-base.bicep.")
     target = ROOT / "cases" / case
     values = {
         "{{CASE}}": case,

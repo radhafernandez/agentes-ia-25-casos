@@ -9,7 +9,7 @@ Cada carpeta sigue la misma estructura: `src/`, `prompts/`, `evals/`, `tests/`, 
 | 03 | [Due Diligence Assistant](03-due-diligence/) | Finanzas | Completo |
 | 04 | [10-Q/10-K Documents Extraction](04-filings-extraction/) | Finanzas | Completo |
 | 05 | [Competitive Analysis Assistant](05-competitive-analysis/) | Finanzas | Completo |
-| 06 | Spreadsheet AI Assistant | Finanzas | Pendiente |
+| 06 | [Spreadsheet AI Assistant](06-spreadsheet-assistant/) | Finanzas | Completo |
 | 07 | AI Staffing Assistant | Operaciones | Pendiente |
 | 08 | Staff Training Assistant | Operaciones | Pendiente |
 | 09 | Infosec Agent | Operaciones | Pendiente |
