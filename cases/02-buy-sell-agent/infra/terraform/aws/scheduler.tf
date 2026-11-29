@@ -36,14 +36,14 @@ resource "aws_sqs_queue" "scan_dlq" {
 }
 
 resource "aws_lambda_function" "scan" {
-  function_name    = "buy-sell-agent-${var.env}-scan"
-  role             = aws_iam_role.scan_lambda.arn
-  runtime          = "python3.12"
-  handler          = "aws_lambda_scan.handler"
-  filename         = data.archive_file.scan.output_path
-  source_code_hash = data.archive_file.scan.output_base64sha256
-  timeout          = 900
-  memory_size      = 256
+  function_name                  = "buy-sell-agent-${var.env}-scan"
+  role                           = aws_iam_role.scan_lambda.arn
+  runtime                        = "python3.12"
+  handler                        = "aws_lambda_scan.handler"
+  filename                       = data.archive_file.scan.output_path
+  source_code_hash               = data.archive_file.scan.output_base64sha256
+  timeout                        = 900
+  memory_size                    = 256
   architectures                  = ["arm64"]
   reserved_concurrent_executions = 1
   kms_key_arn                    = module.base.kms_key_arn

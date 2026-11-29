@@ -14,18 +14,19 @@ jobs:
     outputs:
       cases: ${{ steps.list.outputs.cases }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
       - id: list
         run: echo "cases=$(ls -d cases/*/ | xargs -n1 basename | jq -R . | jq -cs .)" >> "$GITHUB_OUTPUT"
 
   platform:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
         with: { python-version: "3.12" }
       - run: pip install -e "platform/agentkit[dev]"
-      - run: ruff check platform/agentkit
+      - name: Lint (plataforma y casos)
+        run: ruff check .
       - run: pytest -q platform/agentkit
 
   case:
@@ -39,8 +40,8 @@ jobs:
       run:
         working-directory: cases/${{ matrix.case }}
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
         with: { python-version: "3.12" }
       - name: Instalar
         run: pip install -e "../../platform/agentkit[dev]" -e . pytest
@@ -58,12 +59,16 @@ jobs:
         case: ${{ fromJson(needs.discover.outputs.cases) }}
         cloud: [aws, gcp, azure]
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
       - uses: hashicorp/setup-terraform@v3
+      - name: Paquete de código para Agent Engine (lo lee filebase64 en Terraform)
+        if: matrix.cloud == 'gcp'
+        working-directory: cases/${{ matrix.case }}
+        run: make package-gcp
       - name: terraform fmt y validate
         working-directory: cases/${{ matrix.case }}/infra/terraform/${{ matrix.cloud }}
         run: |
-          terraform fmt -check -recursive
+          terraform fmt -check -diff -recursive
           terraform init -backend=false
           terraform validate
 
@@ -75,10 +80,10 @@ jobs:
       matrix:
         case: ${{ fromJson(needs.discover.outputs.cases) }}
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
         with: { python-version: "3.12" }
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v5
         with: { node-version: "22" }
       - name: CDK synth
         working-directory: cases/${{ matrix.case }}/infra/cdk
@@ -92,13 +97,17 @@ jobs:
   security:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+      # gitleaks va primero: checkov corre en un contenedor como root y deja results.sarif sin permisos de escritura
+      - name: Secretos
+        uses: gitleaks/gitleaks-action@v2
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
       - name: checkov
         uses: bridgecrewio/checkov-action@v12
         with:
           config_file: .checkov.yaml
           directory: .
-      - name: Secretos
-        uses: gitleaks/gitleaks-action@v2
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          output_format: cli

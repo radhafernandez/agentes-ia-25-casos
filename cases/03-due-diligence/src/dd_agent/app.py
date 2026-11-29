@@ -13,7 +13,7 @@ from __future__ import annotations
 import json
 import os
 import re
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from pathlib import PurePosixPath
 
 import yaml
@@ -99,7 +99,7 @@ def run_due_diligence(payload: dict, store: BlobStore | None = None, llm=None) -
     cache = _json(store, cache_key, {})
     result = pipeline.run(deal_id, docs, llm or get_provider(), load_playbook(), materiality, cache, get_settings().fast_model_id)
     store.put(cache_key, json.dumps(cache, ensure_ascii=False).encode(), "application/json")
-    base = f"deals/{deal_id}/outputs/{datetime.now(timezone.utc):%Y%m%dT%H%M%SZ}"
+    base = f"deals/{deal_id}/outputs/{datetime.now(UTC):%Y%m%dT%H%M%SZ}"
     xlsx = store.put(f"{base}/issue_list.xlsx", issue_list_xlsx(result), "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet")
     store.put(f"{base}/reporte.docx", report_docx(result), "application/vnd.openxmlformats-officedocument.wordprocessingml.document")
     store.put(f"{base}/resultado.json", result.model_dump_json(indent=2).encode(), "application/json")

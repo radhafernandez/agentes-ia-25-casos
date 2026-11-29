@@ -33,7 +33,7 @@ def issue_list_xlsx(result: DDResult) -> bytes:
         dv.add(f"K2:K{len(result.findings) + 1}")
     ws.auto_filter.ref = ws.dimensions
     ws.freeze_panes = "A2"
-    for col, width in zip("ABCDEFGHIJK", [5, 11, 14, 42, 22, 24, 8, 60, 50, 18, 20]):
+    for col, width in zip("ABCDEFGHIJK", [5, 11, 14, 42, 22, 24, 8, 60, 50, 18, 20], strict=True):
         ws.column_dimensions[col].width = width
 
     s = wb.create_sheet("Solicitudes al vendedor")

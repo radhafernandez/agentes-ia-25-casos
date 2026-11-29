@@ -25,6 +25,7 @@ from .metrics import compute_all, format_pct, metrics_table_markdown
 from .schemas import TEMPLATE_SECTIONS, ExtractedFinancials, InvestmentMemo, MarketReport, RiskReport, VerifiedMemo
 from .tools import market_data
 
+
 def _prompts_dir() -> Path:
     here = Path(__file__).resolve()
     for candidate in (here.parent / "prompts", here.parents[2] / "prompts", Path.cwd() / "prompts"):

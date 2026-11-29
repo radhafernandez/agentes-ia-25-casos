@@ -2,11 +2,11 @@ import io
 import json
 
 import pytest
-
 from memo_agent import service
 from memo_agent.metrics import compute_all
 from memo_agent.schemas import ExtractedFinancials
 from memo_agent.tools import compute_metrics, search_data_room
+from pydantic import ValidationError
 
 from .conftest import FINANCIALS
 
@@ -28,7 +28,7 @@ def test_compute_metrics_tool_returns_table():
 
 def test_invalid_unit_rejected():
     bad = dict(FINANCIALS, unit="cientos")
-    with pytest.raises(Exception):
+    with pytest.raises(ValidationError):
         ExtractedFinancials.model_validate(bad)
 
 

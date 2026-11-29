@@ -10,7 +10,7 @@ from __future__ import annotations
 
 import json
 import re
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from pathlib import PurePosixPath
 
 from agentkit.config import get_settings
@@ -67,7 +67,7 @@ def generate_memo(deal_id: str, company: str, thesis: str, llm: LLMProvider | No
     docs = open_deal(deal_id, store)
     result = pipeline.run(pipeline.DealInput(deal_id, company, thesis, docs), llm, fast_model_id=settings.fast_model_id)
 
-    stamp = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ")
+    stamp = datetime.now(UTC).strftime("%Y%m%dT%H%M%SZ")
     base = f"deals/{deal_id}/outputs/{stamp}"
     docx_uri = store.put(f"{base}/memo.docx", to_docx(result), "application/vnd.openxmlformats-officedocument.wordprocessingml.document")
     store.put(f"{base}/anexo.xlsx", to_xlsx(result), "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet")

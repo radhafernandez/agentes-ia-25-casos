@@ -13,9 +13,10 @@ from __future__ import annotations
 import json
 import math
 import sys
+from collections.abc import Callable
 from dataclasses import dataclass, field
 from pathlib import Path
-from typing import Any, Callable
+from typing import Any
 
 Scorer = Callable[[dict, Any], float]
 
@@ -90,7 +91,16 @@ def set_precision(expected: list, actual: list) -> float:
 
 
 def gate(report: SuiteReport) -> None:
+    """Imprime el reporte y termina con código 1 si una métrica queda bajo su umbral o si algún caso lanzó una excepción."""
     print(report.to_markdown())
-    if report.failures:
-        print(f"\n{len(report.failures)} casos con fallas (ver detalle en el artefacto de CI).")
-    sys.exit(0 if report.passed else 1)
+    errors = [f for f in report.failures if "error" in f]
+    below = [f for f in report.failures if "error" not in f]
+    if below:
+        print(f"\nResultados individuales por debajo de 1.0 (informativo; el umbral se evalúa sobre el promedio): {len(below)}")
+        for f in below[:20]:
+            print(f"  - {f['id']}: {f['metric']} = {f['score']:.3f}")
+    if errors:
+        print(f"\nCasos con error: {len(errors)}")
+        for f in errors:
+            print(f"  - {f['id']}: {f['error'][:300]}")
+    sys.exit(0 if report.passed and not errors else 1)

@@ -5,6 +5,8 @@ from __future__ import annotations
 
 import json
 
+from pydantic import BaseModel
+
 from agentkit import prompts
 from agentkit.citations import Claim, numbers_in, verify_claim
 from agentkit.documents import Document, corpus_of
@@ -12,7 +14,6 @@ from agentkit.guardrails import injection_signals, wrap_untrusted
 from agentkit.hitl import ApprovalRequest
 from agentkit.providers import LLMProvider
 from agentkit.telemetry import step
-from pydantic import BaseModel
 
 from .analytics import evaluate_quant_pillars, surprise_table, surprises
 from .compliance import REQUIRED_DISCLAIMERS, check_note

@@ -84,11 +84,10 @@ def _call_mcp_tool(url: str, tool: str, arguments: dict) -> str:
         headers["Authorization"] = f"Bearer {os.environ['MARKET_MCP_TOKEN']}"
 
     async def _run() -> str:
-        async with streamablehttp_client(url, headers=headers) as (read, write, _):
-            async with ClientSession(read, write) as session:
-                await session.initialize()
-                result = await session.call_tool(tool, arguments)
-                return "\n".join(getattr(c, "text", "") for c in result.content)
+        async with streamablehttp_client(url, headers=headers) as (read, write, _), ClientSession(read, write) as session:
+            await session.initialize()
+            result = await session.call_tool(tool, arguments)
+            return "\n".join(getattr(c, "text", "") for c in result.content)
 
     return asyncio.run(_run())
 

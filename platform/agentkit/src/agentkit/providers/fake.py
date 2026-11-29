@@ -8,7 +8,7 @@ from __future__ import annotations
 
 import json
 from collections import defaultdict, deque
-from typing import Callable
+from collections.abc import Callable
 
 from pydantic import BaseModel
 
@@ -27,15 +27,15 @@ class FakeProvider(LLMProvider):
         self.calls: list[dict] = []
 
     # Registro de respuestas
-    def add_json(self, schema_name: str, payload: dict | BaseModel | str) -> "FakeProvider":
+    def add_json(self, schema_name: str, payload: dict | BaseModel | str) -> FakeProvider:
         self._json[schema_name].append(payload)
         return self
 
-    def on_json(self, schema_name: str, fn: Responder) -> "FakeProvider":
+    def on_json(self, schema_name: str, fn: Responder) -> FakeProvider:
         self._json_fn[schema_name] = fn
         return self
 
-    def add_text(self, text: str) -> "FakeProvider":
+    def add_text(self, text: str) -> FakeProvider:
         self._text.append(text)
         return self
 

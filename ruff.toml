@@ -1,0 +1,16 @@
+# Configuración compartida de ruff (plataforma y casos)
+target-version = "py312"
+line-length = 140
+
+[lint]
+select = ["E", "F", "W", "I", "UP", "B", "SIM"]
+ignore = [
+  "E501",    # largo de línea: prompts y mensajes en español
+  "B008",    # llamadas en valores por defecto (Field(default_factory=...))
+  "SIM105",  # contextlib.suppress opcional
+  "SIM108",  # ternarios opcionales
+  "UP042",   # (str, Enum) se mantiene por compatibilidad de serialización
+]
+
+[lint.isort]
+known-first-party = ["agentkit"]

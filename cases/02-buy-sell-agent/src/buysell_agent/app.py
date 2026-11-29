@@ -16,7 +16,7 @@ import csv
 import io
 import json
 import os
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 
 from agentkit import prompts
 from agentkit.config import get_settings
@@ -139,7 +139,7 @@ def run_analysis(payload: dict, store: BlobStore | None = None, llm=None) -> dic
         thesis = Thesis.model_validate(raw)
     result = pipeline.analyze(release, ticker, consensus, profile, llm or get_provider(), thesis=thesis,
                               restricted=restricted_tickers(st), fast_model_id=get_settings().fast_model_id)
-    stamp = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ")
+    stamp = datetime.now(UTC).strftime("%Y%m%dT%H%M%SZ")
     base = f"outputs/{profile.value}/{ticker}/{stamp}"
     uri = st.put(f"{base}/resultado.json", result.model_dump_json(indent=2).encode(), "application/json")
     if result.note is not None:

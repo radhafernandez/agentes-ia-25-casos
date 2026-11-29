@@ -20,7 +20,7 @@ from dataclasses import dataclass
 from .documents import Document
 
 _TOKEN = re.compile(r"[\wáéíóúñü]+", re.I)
-_STOP = set("de la el los las y o en a que por para con del un una se su al es lo como más the of and to in for on is are".split())
+_STOP = set(["de", "la", "el", "los", "las", "y", "o", "en", "a", "que", "por", "para", "con", "del", "un", "una", "se", "su", "al", "es", "lo", "como", "más", "the", "of", "and", "to", "in", "for", "on", "is", "are"])
 
 
 def tokenize(text: str) -> list[str]:
