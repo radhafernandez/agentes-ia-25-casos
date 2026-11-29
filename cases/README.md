@@ -8,7 +8,7 @@ Cada carpeta sigue la misma estructura: `src/`, `prompts/`, `evals/`, `tests/`, 
 | 02 | [Buy vs. Sell Side Agent](02-buy-sell-agent/) | Finanzas | Completo |
 | 03 | [Due Diligence Assistant](03-due-diligence/) | Finanzas | Completo |
 | 04 | [10-Q/10-K Documents Extraction](04-filings-extraction/) | Finanzas | Completo |
-| 05 | Competitive Analysis Assistant | Finanzas | Pendiente |
+| 05 | [Competitive Analysis Assistant](05-competitive-analysis/) | Finanzas | Completo |
 | 06 | Spreadsheet AI Assistant | Finanzas | Pendiente |
 | 07 | AI Staffing Assistant | Operaciones | Pendiente |
 | 08 | Staff Training Assistant | Operaciones | Pendiente |

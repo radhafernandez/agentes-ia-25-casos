@@ -56,6 +56,14 @@ def main() -> None:
         out.parent.mkdir(parents=True, exist_ok=True)
         out.write_text(text, encoding="utf-8")
         written += 1
+    # Las dependencias extra también van a los requirements de cada nube (imágenes y Agent Engine)
+    extras = [d.strip().strip('"') for d in args.extra_deps.split(",")] if args.extra_deps else []
+    for req in target.glob("requirements-*.txt"):
+        lines = req.read_text(encoding="utf-8").splitlines()
+        names = {line.split(">")[0].split("=")[0].split("[")[0].strip().lower() for line in lines}
+        missing = [d for d in extras if d.split(">")[0].split("=")[0].split("[")[0].strip().lower() not in names]
+        if missing:
+            req.write_text("\n".join(lines + missing) + "\n", encoding="utf-8")
     for d in ("prompts", "evals", "tests", "sample_data"):
         (target / d).mkdir(exist_ok=True)
     (target / "src" / args.pkg / "__init__.py").touch()

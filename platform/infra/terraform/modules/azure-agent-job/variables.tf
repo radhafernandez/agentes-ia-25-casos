@@ -25,3 +25,13 @@ variable "timeout_seconds" {
   type    = number
   default = 1800
 }
+variable "container_app_environment_id" {
+  description = "Entorno existente (de otro trabajo del caso); vacío para crearlo"
+  type        = string
+  default     = ""
+}
+variable "create_acr_pull" {
+  description = "false en el segundo trabajo del caso (la asignación AcrPull ya existe)"
+  type        = bool
+  default     = true
+}

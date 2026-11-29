@@ -7,25 +7,7 @@ from enum import Enum
 from pydantic import BaseModel, Field
 
 from agentkit.citations import Citation, Claim
-
-
-class XbrlFact(BaseModel):
-    metric: str
-    concept: str
-    value: float
-    unit: str
-    period_start: str | None = None
-    period_end: str
-    fy: int | None = None
-    fp: str | None = None
-    form: str
-    accession: str
-
-
-class Check(BaseModel):
-    name: str
-    passed: bool
-    detail: str
+from agentkit.xbrl import Check, XbrlFact  # noqa: F401
 
 
 class RiskCategory(str, Enum):

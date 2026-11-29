@@ -18,6 +18,10 @@ param environmentVariables array
 @description('Cron en UTC')
 param cron string
 param timeoutSeconds int = 1800
+@description('Id de un entorno de Container Apps existente; vacío para crearlo')
+param environmentId string = ''
+@description('false en el segundo trabajo del caso (AcrPull ya asignado)')
+param createAcrPull bool = true
 
 resource logs 'Microsoft.OperationalInsights/workspaces@2023-09-01' existing = {
   name: logAnalyticsWorkspaceName
@@ -27,7 +31,7 @@ resource acr 'Microsoft.ContainerRegistry/registries@2023-07-01' existing = {
   name: acrName
 }
 
-resource cae 'Microsoft.App/managedEnvironments@2024-03-01' = {
+resource cae 'Microsoft.App/managedEnvironments@2024-03-01' = if (empty(environmentId)) {
   name: 'cae-${name}-${env}'
   location: location
   properties: {
@@ -43,7 +47,7 @@ resource cae 'Microsoft.App/managedEnvironments@2024-03-01' = {
 
 var acrPullRole = '7f951dda-4ed3-4680-a7ca-43fe172d538d'
 
-resource acrPull 'Microsoft.Authorization/roleAssignments@2022-04-01' = {
+resource acrPull 'Microsoft.Authorization/roleAssignments@2022-04-01' = if (createAcrPull) {
   scope: acr
   name: guid(acr.id, identityResourceId, acrPullRole)
   properties: {
@@ -61,7 +65,7 @@ resource jobResource 'Microsoft.App/jobs@2024-03-01' = {
     userAssignedIdentities: { '${identityResourceId}': {} }
   }
   properties: {
-    environmentId: cae.id
+    environmentId: empty(environmentId) ? cae.id : environmentId
     configuration: {
       triggerType: 'Schedule'
       replicaTimeout: timeoutSeconds
@@ -85,3 +89,4 @@ resource jobResource 'Microsoft.App/jobs@2024-03-01' = {
 }
 
 output jobName string = jobResource.name
+output environmentId string = empty(environmentId) ? cae.id : environmentId

@@ -1,0 +1,17 @@
+# Competidores vigilados. tier: directo (impacto completo) o indirecto (impacto reducido un nivel).
+# Solo fuentes públicas. Revise los términos de uso de cada sitio y su robots.txt.
+competitors:
+  - name: Banco Horizonte
+    slug: banco-horizonte
+    tier: directo
+    sources:
+      - {url: "https://www.bancohorizonte.example/tasas", kind: pricing, slug: tasas}
+      - {url: "https://www.bancohorizonte.example/productos", kind: product, slug: productos}
+    rss:
+      - "https://www.bancohorizonte.example/prensa/rss.xml"
+  - name: NovaPay Inc.
+    slug: novapay
+    tier: indirecto
+    ticker: NOVA
+    sources:
+      - {url: "https://novapay.example/pricing", kind: pricing, slug: pricing}

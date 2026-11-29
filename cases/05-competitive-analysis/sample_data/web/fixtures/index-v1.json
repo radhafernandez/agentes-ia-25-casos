@@ -1,0 +1,6 @@
+{
+ "https://www.bancohorizonte.example/tasas": "web/fixtures/v1/horizonte-tasas.html",
+ "https://www.bancohorizonte.example/productos": "web/fixtures/v1/horizonte-productos.html",
+ "https://www.bancohorizonte.example/prensa/rss.xml": "web/fixtures/v1/horizonte-rss.xml",
+ "https://novapay.example/pricing": "web/fixtures/v1/novapay-pricing.html"
+}

@@ -8,7 +8,13 @@ terraform {
   }
 }
 
+locals {
+  environment_id = var.container_app_environment_id == "" ? azurerm_container_app_environment.jobs[0].id : var.container_app_environment_id
+}
+
+# Varios trabajos del mismo caso comparten entorno: el primero lo crea y los demás reciben su id.
 resource "azurerm_container_app_environment" "jobs" {
+  count                      = var.container_app_environment_id == "" ? 1 : 0
   name                       = "cae-${var.name}-${var.env}"
   location                   = var.location
   resource_group_name        = var.resource_group_name
@@ -16,6 +22,7 @@ resource "azurerm_container_app_environment" "jobs" {
 }
 
 resource "azurerm_role_assignment" "acr_pull" {
+  count                = var.create_acr_pull ? 1 : 0
   scope                = var.acr_id
   role_definition_name = "AcrPull"
   principal_id         = var.identity_principal_id
@@ -25,7 +32,7 @@ resource "azurerm_container_app_job" "this" {
   name                         = substr("job-${var.name}-${var.job}-${var.env}", 0, 32)
   location                     = var.location
   resource_group_name          = var.resource_group_name
-  container_app_environment_id = azurerm_container_app_environment.jobs.id
+  container_app_environment_id = local.environment_id
   replica_timeout_in_seconds   = var.timeout_seconds
   replica_retry_limit          = 1
 
