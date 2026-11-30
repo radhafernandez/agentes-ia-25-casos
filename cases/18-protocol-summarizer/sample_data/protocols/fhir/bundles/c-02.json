@@ -1,0 +1,109 @@
+{
+ "resourceType": "Bundle",
+ "type": "transaction",
+ "entry": [
+  {
+   "resource": {
+    "resourceType": "Patient",
+    "id": "c-02",
+    "gender": "male",
+    "birthDate": "1971-02-03",
+    "name": [
+     {
+      "family": "Ficticio",
+      "given": [
+       "c-02"
+      ]
+     }
+    ]
+   },
+   "request": {
+    "method": "PUT",
+    "url": "Patient/c-02"
+   }
+  },
+  {
+   "resource": {
+    "resourceType": "Condition",
+    "id": "c02-c1",
+    "subject": {
+     "reference": "Patient/c-02"
+    },
+    "clinicalStatus": {
+     "coding": [
+      {
+       "code": "active"
+      }
+     ]
+    },
+    "code": {
+     "coding": [
+      {
+       "system": "http://hl7.org/fhir/sid/icd-10-cm",
+       "code": "E11.65",
+       "display": "DM2 con hiperglucemia"
+      }
+     ]
+    }
+   },
+   "request": {
+    "method": "PUT",
+    "url": "Condition/c02-c1"
+   }
+  },
+  {
+   "resource": {
+    "resourceType": "Observation",
+    "id": "c02-o1",
+    "status": "final",
+    "subject": {
+     "reference": "Patient/c-02"
+    },
+    "effectiveDateTime": "2026-11-02",
+    "code": {
+     "coding": [
+      {
+       "system": "http://loinc.org",
+       "code": "33914-3"
+      }
+     ]
+    },
+    "valueQuantity": {
+     "value": 27,
+     "unit": "mL/min/1.73m2"
+    }
+   },
+   "request": {
+    "method": "PUT",
+    "url": "Observation/c02-o1"
+   }
+  },
+  {
+   "resource": {
+    "resourceType": "Observation",
+    "id": "c02-o2",
+    "status": "final",
+    "subject": {
+     "reference": "Patient/c-02"
+    },
+    "effectiveDateTime": "2026-11-02",
+    "code": {
+     "coding": [
+      {
+       "system": "http://loinc.org",
+       "code": "4548-4"
+      }
+     ]
+    },
+    "valueQuantity": {
+     "value": 7.9,
+     "unit": "%"
+    }
+   },
+   "request": {
+    "method": "PUT",
+    "url": "Observation/c02-o2"
+   }
+  }
+ ]
+}

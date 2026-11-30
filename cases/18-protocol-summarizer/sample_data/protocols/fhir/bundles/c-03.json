@@ -1,0 +1,129 @@
+{
+ "resourceType": "Bundle",
+ "type": "transaction",
+ "entry": [
+  {
+   "resource": {
+    "resourceType": "Patient",
+    "id": "c-03",
+    "gender": "female",
+    "birthDate": "1981-07-19",
+    "name": [
+     {
+      "family": "Ficticio",
+      "given": [
+       "c-03"
+      ]
+     }
+    ]
+   },
+   "request": {
+    "method": "PUT",
+    "url": "Patient/c-03"
+   }
+  },
+  {
+   "resource": {
+    "resourceType": "Condition",
+    "id": "c03-c1",
+    "subject": {
+     "reference": "Patient/c-03"
+    },
+    "clinicalStatus": {
+     "coding": [
+      {
+       "code": "active"
+      }
+     ]
+    },
+    "code": {
+     "coding": [
+      {
+       "system": "http://hl7.org/fhir/sid/icd-10-cm",
+       "code": "E11.9",
+       "display": "DM2"
+      }
+     ]
+    }
+   },
+   "request": {
+    "method": "PUT",
+    "url": "Condition/c03-c1"
+   }
+  },
+  {
+   "resource": {
+    "resourceType": "Observation",
+    "id": "c03-o1",
+    "status": "final",
+    "subject": {
+     "reference": "Patient/c-03"
+    },
+    "effectiveDateTime": "2026-10-20",
+    "code": {
+     "coding": [
+      {
+       "system": "http://loinc.org",
+       "code": "33914-3"
+      }
+     ]
+    },
+    "valueQuantity": {
+     "value": 52,
+     "unit": "mL/min/1.73m2"
+    }
+   },
+   "request": {
+    "method": "PUT",
+    "url": "Observation/c03-o1"
+   }
+  },
+  {
+   "resource": {
+    "resourceType": "Observation",
+    "id": "c03-o2",
+    "status": "final",
+    "subject": {
+     "reference": "Patient/c-03"
+    },
+    "effectiveDateTime": "2026-10-20",
+    "code": {
+     "coding": [
+      {
+       "system": "http://loinc.org",
+       "code": "4548-4"
+      }
+     ]
+    },
+    "valueQuantity": {
+     "value": 8.8,
+     "unit": "%"
+    }
+   },
+   "request": {
+    "method": "PUT",
+    "url": "Observation/c03-o2"
+   }
+  },
+  {
+   "resource": {
+    "resourceType": "MedicationStatement",
+    "id": "c03-m1",
+    "status": "active",
+    "subject": {
+     "reference": "Patient/c-03"
+    },
+    "medicationCodeableConcept": {
+     "text": "Dapagliflozina 10 mg"
+    },
+    "effectivePeriod": {
+     "start": "2026-10-01"
+    }
+   },
+   "request": {
+    "method": "PUT",
+    "url": "MedicationStatement/c03-m1"
+   }
+  }
+ ]
+}

@@ -1,0 +1,82 @@
+{
+ "resourceType": "Bundle",
+ "type": "transaction",
+ "entry": [
+  {
+   "resource": {
+    "resourceType": "Patient",
+    "id": "c-05",
+    "gender": "female",
+    "birthDate": "1965-05-05",
+    "name": [
+     {
+      "family": "Ficticio",
+      "given": [
+       "c-05"
+      ]
+     }
+    ]
+   },
+   "request": {
+    "method": "PUT",
+    "url": "Patient/c-05"
+   }
+  },
+  {
+   "resource": {
+    "resourceType": "Condition",
+    "id": "c05-c1",
+    "subject": {
+     "reference": "Patient/c-05"
+    },
+    "clinicalStatus": {
+     "coding": [
+      {
+       "code": "active"
+      }
+     ]
+    },
+    "code": {
+     "coding": [
+      {
+       "system": "http://hl7.org/fhir/sid/icd-10-cm",
+       "code": "E11.9",
+       "display": "DM2"
+      }
+     ]
+    }
+   },
+   "request": {
+    "method": "PUT",
+    "url": "Condition/c05-c1"
+   }
+  },
+  {
+   "resource": {
+    "resourceType": "Observation",
+    "id": "c05-o1",
+    "status": "final",
+    "subject": {
+     "reference": "Patient/c-05"
+    },
+    "effectiveDateTime": "2026-11-03",
+    "code": {
+     "coding": [
+      {
+       "system": "http://loinc.org",
+       "code": "4548-4"
+      }
+     ]
+    },
+    "valueQuantity": {
+     "value": 7.5,
+     "unit": "%"
+    }
+   },
+   "request": {
+    "method": "PUT",
+    "url": "Observation/c05-o1"
+   }
+  }
+ ]
+}

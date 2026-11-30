@@ -21,7 +21,7 @@ Cada carpeta sigue la misma estructura: `src/`, `prompts/`, `evals/`, `tests/`, 
 | 15 | [Patient Reports](15-patient-reports/) | Salud | Completo |
 | 16 | [Call Center QA Agent](16-call-center-qa/) | Salud | Completo |
 | 17 | [SOAP Notes Generator](17-soap-notes/) | Salud | Completo |
-| 18 | Protocol Summarizer | Salud | Pendiente |
+| 18 | [Protocol Summarizer](18-protocol-summarizer/) | Salud | Completo |
 | 19 | Contract Redlining | Salud | Pendiente |
 | 20 | Lead Scoring Agent | Ventas y marketing | Pendiente |
 | 21 | AI Writing Assistant | Ventas y marketing | Pendiente |

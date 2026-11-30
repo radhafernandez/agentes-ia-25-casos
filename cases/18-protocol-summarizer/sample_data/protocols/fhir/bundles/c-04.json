@@ -1,0 +1,129 @@
+{
+ "resourceType": "Bundle",
+ "type": "transaction",
+ "entry": [
+  {
+   "resource": {
+    "resourceType": "Patient",
+    "id": "c-04",
+    "gender": "male",
+    "birthDate": "1990-01-01",
+    "name": [
+     {
+      "family": "Ficticio",
+      "given": [
+       "c-04"
+      ]
+     }
+    ]
+   },
+   "request": {
+    "method": "PUT",
+    "url": "Patient/c-04"
+   }
+  },
+  {
+   "resource": {
+    "resourceType": "Condition",
+    "id": "c04-c1",
+    "subject": {
+     "reference": "Patient/c-04"
+    },
+    "clinicalStatus": {
+     "coding": [
+      {
+       "code": "active"
+      }
+     ]
+    },
+    "code": {
+     "coding": [
+      {
+       "system": "http://hl7.org/fhir/sid/icd-10-cm",
+       "code": "E10.9",
+       "display": "DM1"
+      }
+     ]
+    }
+   },
+   "request": {
+    "method": "PUT",
+    "url": "Condition/c04-c1"
+   }
+  },
+  {
+   "resource": {
+    "resourceType": "Observation",
+    "id": "c04-o1",
+    "status": "final",
+    "subject": {
+     "reference": "Patient/c-04"
+    },
+    "effectiveDateTime": "2026-11-01",
+    "code": {
+     "coding": [
+      {
+       "system": "http://loinc.org",
+       "code": "33914-3"
+      }
+     ]
+    },
+    "valueQuantity": {
+     "value": 45,
+     "unit": "mL/min/1.73m2"
+    }
+   },
+   "request": {
+    "method": "PUT",
+    "url": "Observation/c04-o1"
+   }
+  },
+  {
+   "resource": {
+    "resourceType": "Observation",
+    "id": "c04-o2",
+    "status": "final",
+    "subject": {
+     "reference": "Patient/c-04"
+    },
+    "effectiveDateTime": "2026-11-01",
+    "code": {
+     "coding": [
+      {
+       "system": "http://loinc.org",
+       "code": "4548-4"
+      }
+     ]
+    },
+    "valueQuantity": {
+     "value": 8.0,
+     "unit": "%"
+    }
+   },
+   "request": {
+    "method": "PUT",
+    "url": "Observation/c04-o2"
+   }
+  },
+  {
+   "resource": {
+    "resourceType": "MedicationStatement",
+    "id": "c04-m1",
+    "status": "active",
+    "subject": {
+     "reference": "Patient/c-04"
+    },
+    "medicationCodeableConcept": {
+     "text": "Insulina glargina 100 U/mL"
+    },
+    "effectivePeriod": {
+     "start": "2015-01-01"
+    }
+   },
+   "request": {
+    "method": "PUT",
+    "url": "MedicationStatement/c04-m1"
+   }
+  }
+ ]
+}

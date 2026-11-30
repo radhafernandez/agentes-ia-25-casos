@@ -1,0 +1,158 @@
+{
+ "resourceType": "Bundle",
+ "type": "transaction",
+ "entry": [
+  {
+   "resource": {
+    "resourceType": "Patient",
+    "id": "c-01",
+    "gender": "female",
+    "birthDate": "1959-04-12",
+    "name": [
+     {
+      "family": "Ficticio",
+      "given": [
+       "c-01"
+      ]
+     }
+    ]
+   },
+   "request": {
+    "method": "PUT",
+    "url": "Patient/c-01"
+   }
+  },
+  {
+   "resource": {
+    "resourceType": "Condition",
+    "id": "c01-c1",
+    "subject": {
+     "reference": "Patient/c-01"
+    },
+    "clinicalStatus": {
+     "coding": [
+      {
+       "code": "active"
+      }
+     ]
+    },
+    "code": {
+     "coding": [
+      {
+       "system": "http://hl7.org/fhir/sid/icd-10-cm",
+       "code": "E11.9",
+       "display": "DM2"
+      }
+     ]
+    }
+   },
+   "request": {
+    "method": "PUT",
+    "url": "Condition/c01-c1"
+   }
+  },
+  {
+   "resource": {
+    "resourceType": "Condition",
+    "id": "c01-c2",
+    "subject": {
+     "reference": "Patient/c-01"
+    },
+    "clinicalStatus": {
+     "coding": [
+      {
+       "code": "active"
+      }
+     ]
+    },
+    "code": {
+     "coding": [
+      {
+       "system": "http://hl7.org/fhir/sid/icd-10-cm",
+       "code": "N18.31",
+       "display": "ERC 3a"
+      }
+     ]
+    }
+   },
+   "request": {
+    "method": "PUT",
+    "url": "Condition/c01-c2"
+   }
+  },
+  {
+   "resource": {
+    "resourceType": "Observation",
+    "id": "c01-o1",
+    "status": "final",
+    "subject": {
+     "reference": "Patient/c-01"
+    },
+    "effectiveDateTime": "2026-11-10",
+    "code": {
+     "coding": [
+      {
+       "system": "http://loinc.org",
+       "code": "33914-3"
+      }
+     ]
+    },
+    "valueQuantity": {
+     "value": 41,
+     "unit": "mL/min/1.73m2"
+    }
+   },
+   "request": {
+    "method": "PUT",
+    "url": "Observation/c01-o1"
+   }
+  },
+  {
+   "resource": {
+    "resourceType": "Observation",
+    "id": "c01-o2",
+    "status": "final",
+    "subject": {
+     "reference": "Patient/c-01"
+    },
+    "effectiveDateTime": "2026-11-10",
+    "code": {
+     "coding": [
+      {
+       "system": "http://loinc.org",
+       "code": "4548-4"
+      }
+     ]
+    },
+    "valueQuantity": {
+     "value": 8.4,
+     "unit": "%"
+    }
+   },
+   "request": {
+    "method": "PUT",
+    "url": "Observation/c01-o2"
+   }
+  },
+  {
+   "resource": {
+    "resourceType": "MedicationStatement",
+    "id": "c01-m1",
+    "status": "active",
+    "subject": {
+     "reference": "Patient/c-01"
+    },
+    "medicationCodeableConcept": {
+     "text": "Metformina 850 mg"
+    },
+    "effectivePeriod": {
+     "start": "2012-05-01"
+    }
+   },
+   "request": {
+    "method": "PUT",
+    "url": "MedicationStatement/c01-m1"
+   }
+  }
+ ]
+}

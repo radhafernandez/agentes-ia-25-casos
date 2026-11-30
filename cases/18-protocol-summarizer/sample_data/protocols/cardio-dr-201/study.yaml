@@ -1,0 +1,8 @@
+# Configuración del estudio (la mantiene el coordinador)
+study_id: cardio-dr-201
+title: CARDIO-DR-201
+current_version: v2.0
+prescreen_approved: true        # aprobación del comité de ética para precalificar con datos de la HCE
+ethics_approval_ref: CEI-2026-118
+lab_lookback_days: 90
+roles: [coordinador, investigador, farmacia, laboratorio]

@@ -1,0 +1,21 @@
+# Imagen para hosted agents de Microsoft Foundry Agent Service (Responses API en :8088).
+# Construir desde la raíz del repositorio:
+#   docker build --platform linux/amd64 -f cases/18-protocol-summarizer/Dockerfile.azure -t <acr>.azurecr.io/protocol-summarizer:<tag> .
+FROM mcr.microsoft.com/devcontainers/python:3.12
+
+ENV PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1 PIP_NO_CACHE_DIR=1
+WORKDIR /app
+
+COPY cases/18-protocol-summarizer/requirements-azure.txt .
+RUN pip install -r requirements-azure.txt
+
+COPY platform/agentkit /opt/agentkit
+RUN pip install /opt/agentkit
+
+COPY cases/18-protocol-summarizer/src ./src
+COPY cases/18-protocol-summarizer/prompts ./prompts
+ENV PYTHONPATH=/app/src
+
+USER vscode
+EXPOSE 8088
+CMD ["python", "-m", "protocol_agent.runtimes.azure_foundry"]
