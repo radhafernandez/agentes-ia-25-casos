@@ -43,9 +43,10 @@ locals {
     AZURE_STORAGE_ACCOUNT_URL = module.base.storage_account_url
     AGENT_CONTAINER           = module.base.storage_container
   }, local.seo_env)
+  # Los cron de Container Apps van en UTC: diario a las 06:00 y lunes a las 07:00 en Santo Domingo
   jobs = {
-    daily   = { action = "daily", cron = "0 10 * * *" }  # 06:00 en Santo Domingo (los cron de Container Apps van en UTC)
-    monitor = { action = "monitor", cron = "0 11 * * 1" } # lunes 07:00 en Santo Domingo
+    daily   = { action = "daily", cron = "0 10 * * *" }
+    monitor = { action = "monitor", cron = "0 11 * * 1" }
   }
 }
 
