@@ -1,0 +1,15 @@
+{
+ "patient_id": "p-001",
+ "practitioner_id": "dr-medina",
+ "specialty": "medicina_familiar",
+ "date": "2026-11-28T09:30:00-04:00",
+ "doctor_speaker": "spk_0",
+ "consent": {
+  "obtained": true,
+  "method": "verbal_grabado",
+  "recorded_by": "dr-medina",
+  "at": "2026-11-28T09:30:05-04:00"
+ },
+ "encounter_id": "e-001",
+ "audio": "e-001.wav"
+}

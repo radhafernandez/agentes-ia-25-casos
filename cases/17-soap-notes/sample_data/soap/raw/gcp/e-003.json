@@ -1,0 +1,78 @@
+{
+ "results": [
+  {
+   "alternatives": [
+    {
+     "transcript": "Buenas tardes, cuénteme. Vengo por un dolor de espalda.",
+     "confidence": 0.9,
+     "words": [
+      {
+       "word": "Buenas",
+       "startOffset": "0.00s",
+       "endOffset": "1.33s",
+       "speakerLabel": "1",
+       "confidence": 0.9
+      },
+      {
+       "word": "tardes,",
+       "startOffset": "1.33s",
+       "endOffset": "2.67s",
+       "speakerLabel": "1",
+       "confidence": 0.9
+      },
+      {
+       "word": "cuénteme.",
+       "startOffset": "2.67s",
+       "endOffset": "4.00s",
+       "speakerLabel": "1",
+       "confidence": 0.9
+      },
+      {
+       "word": "Vengo",
+       "startOffset": "4.00s",
+       "endOffset": "4.83s",
+       "speakerLabel": "2",
+       "confidence": 0.9
+      },
+      {
+       "word": "por",
+       "startOffset": "4.83s",
+       "endOffset": "5.67s",
+       "speakerLabel": "2",
+       "confidence": 0.9
+      },
+      {
+       "word": "un",
+       "startOffset": "5.67s",
+       "endOffset": "6.50s",
+       "speakerLabel": "2",
+       "confidence": 0.9
+      },
+      {
+       "word": "dolor",
+       "startOffset": "6.50s",
+       "endOffset": "7.33s",
+       "speakerLabel": "2",
+       "confidence": 0.9
+      },
+      {
+       "word": "de",
+       "startOffset": "7.33s",
+       "endOffset": "8.17s",
+       "speakerLabel": "2",
+       "confidence": 0.9
+      },
+      {
+       "word": "espalda.",
+       "startOffset": "8.17s",
+       "endOffset": "9.00s",
+       "speakerLabel": "2",
+       "confidence": 0.9
+      }
+     ]
+    }
+   ],
+   "languageCode": "es-us"
+  }
+ ]
+}

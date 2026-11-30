@@ -1,0 +1,15 @@
+{
+ "patient_id": "p-004",
+ "practitioner_id": "dr-medina",
+ "specialty": "pediatria",
+ "date": "2026-11-28T10:15:00-04:00",
+ "doctor_speaker": 1,
+ "consent": {
+  "obtained": true,
+  "method": "verbal_grabado",
+  "recorded_by": "dr-medina",
+  "at": "2026-11-28T10:15:04-04:00"
+ },
+ "encounter_id": "e-002",
+ "audio": "e-002.wav"
+}

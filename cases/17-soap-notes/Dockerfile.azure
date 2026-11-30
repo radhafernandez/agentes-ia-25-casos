@@ -1,0 +1,21 @@
+# Imagen para hosted agents de Microsoft Foundry Agent Service (Responses API en :8088).
+# Construir desde la raíz del repositorio:
+#   docker build --platform linux/amd64 -f cases/17-soap-notes/Dockerfile.azure -t <acr>.azurecr.io/soap-notes:<tag> .
+FROM mcr.microsoft.com/devcontainers/python:3.12
+
+ENV PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1 PIP_NO_CACHE_DIR=1
+WORKDIR /app
+
+COPY cases/17-soap-notes/requirements-azure.txt .
+RUN pip install -r requirements-azure.txt
+
+COPY platform/agentkit /opt/agentkit
+RUN pip install /opt/agentkit
+
+COPY cases/17-soap-notes/src ./src
+COPY cases/17-soap-notes/prompts ./prompts
+ENV PYTHONPATH=/app/src
+
+USER vscode
+EXPOSE 8088
+CMD ["python", "-m", "soap_agent.runtimes.azure_foundry"]

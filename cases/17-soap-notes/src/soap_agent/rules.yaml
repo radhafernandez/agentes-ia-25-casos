@@ -1,0 +1,38 @@
+# Reglas del caso 17 (las mantiene el comité clínico).
+specialties:
+  medicina_familiar:
+    title: Nota de evolución SOAP (medicina familiar)
+    guidance: >-
+      Subjetivo: motivo de consulta, historia de la enfermedad actual, síntomas pertinentes positivos y negativos, adherencia.
+      Objetivo: signos vitales dichos en voz alta y hallazgos del examen que el médico verbalizó.
+      Evaluación: impresión diagnóstica del médico con su razonamiento, tal como lo expresó. Plan: medicamentos, estudios,
+      educación, signos de alarma y seguimiento.
+  pediatria:
+    title: Nota de evolución SOAP (pediatría)
+    guidance: >-
+      La información subjetiva suele darla el acompañante: indíquelo ("la madre refiere"). Objetivo: peso, temperatura,
+      hidratación y hallazgos verbalizados. Plan con dosis por peso tal como la dijo el médico, signos de alarma y seguimiento.
+
+# Si hay alergia registrada o mencionada a la clave, cualquier medicamento de la lista es crítico.
+cross_reactivity:
+  penicilina: [penicilina, amoxicilina, ampicilina, piperacilina, dicloxacilina, oxacilina, bencilpenicilina]
+  sulfonamida: [sulfametoxazol, sulfadiazina, sulfasalazina]
+  aine: [ibuprofeno, naproxeno, diclofenaco, ketorolaco, aspirina]
+  cefalosporina: [cefalexina, ceftriaxona, cefuroxima, cefazolina, cefixima]
+
+# Catálogo CIE-10 de referencia (muestra). En producción, cargue el catálogo oficial vigente en su país.
+icd10_catalog:
+  A09: Diarrea y gastroenteritis de presunto origen infeccioso
+  E11.9: Diabetes mellitus tipo 2 sin complicaciones
+  E11.65: Diabetes mellitus tipo 2 con hiperglucemia
+  I10: Hipertensión esencial (primaria)
+  J02.0: Faringitis estreptocócica
+  J02.9: Faringitis aguda, no especificada
+  J03.0: Amigdalitis estreptocócica
+  J03.9: Amigdalitis aguda, no especificada
+  K52.9: Gastroenteritis y colitis no infecciosas, no especificadas
+  R50.9: Fiebre, no especificada
+
+negation_words: ["no", "niega", "sin", "nunca", "ningun", "ninguna", "tampoco"]   # entre comillas: en YAML, no sin comillas es false
+patient_summary_readability_min: 60
+audio_retention_days: 7      # el audio se borra al firmar la nota o, como máximo, a los N días

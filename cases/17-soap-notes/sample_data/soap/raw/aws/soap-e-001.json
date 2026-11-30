@@ -1,0 +1,831 @@
+{
+ "jobName": "soap-e-001",
+ "status": "COMPLETED",
+ "results": {
+  "transcripts": [
+   {
+    "transcript": "Buenos días, doña María. Antes de empezar, ¿me autoriza a grabar la consulta para preparar la nota? Sí, doctora, no hay problema. Gracias. ¿Qué la trae hoy? Tengo dolor de garganta desde hace tres días y anoche tuve fiebre de 38.5. ¿Ha tenido tos o mocos? No, no tengo tos, solo la garganta y me duele al tragar. Recuerde que usted es alérgica a la penicilina, ¿verdad? Sí, soy alérgica a la penicilina, me dio una reacción fuerte. Le estoy tomando los signos: temperatura 38.4, presión 138 sobre 85. Amígdalas enrojecidas con placas blancas y ganglios del cuello inflamados y dolorosos. Esto parece una amigdalitis bacteriana. Vamos a hacer una prueba rápida de estreptococo. Como es alérgica a la penicilina, le indico azitromicina 500 mg una vez al día por 3 días. Para la fiebre, acetaminofén 500 mg cada 8 horas si la necesita. Su hemoglobina glicosilada estaba en 8.4, así que en dos semanas revisamos la diabetes. Si tiene dificultad para respirar o no puede tragar líquidos, venga a emergencias. Muy bien, doctora, gracias."
+   }
+  ],
+  "items": [
+   {
+    "id": 0,
+    "type": "pronunciation",
+    "alternatives": [
+     {
+      "confidence": "0.96",
+      "content": "Buenos"
+     }
+    ],
+    "start_time": "0",
+    "end_time": "6",
+    "speaker_label": "spk_0"
+   },
+   {
+    "id": 1,
+    "type": "pronunciation",
+    "alternatives": [
+     {
+      "confidence": "0.96",
+      "content": "días,"
+     }
+    ],
+    "start_time": "0",
+    "end_time": "6",
+    "speaker_label": "spk_0"
+   },
+   {
+    "id": 2,
+    "type": "pronunciation",
+    "alternatives": [
+     {
+      "confidence": "0.96",
+      "content": "doña"
+     }
+    ],
+    "start_time": "0",
+    "end_time": "6",
+    "speaker_label": "spk_0"
+   },
+   {
+    "id": 3,
+    "type": "pronunciation",
+    "alternatives": [
+     {
+      "confidence": "0.96",
+      "content": "Sí,"
+     }
+    ],
+    "start_time": "6",
+    "end_time": "9",
+    "speaker_label": "spk_1"
+   },
+   {
+    "id": 4,
+    "type": "pronunciation",
+    "alternatives": [
+     {
+      "confidence": "0.96",
+      "content": "doctora,"
+     }
+    ],
+    "start_time": "6",
+    "end_time": "9",
+    "speaker_label": "spk_1"
+   },
+   {
+    "id": 5,
+    "type": "pronunciation",
+    "alternatives": [
+     {
+      "confidence": "0.96",
+      "content": "no"
+     }
+    ],
+    "start_time": "6",
+    "end_time": "9",
+    "speaker_label": "spk_1"
+   },
+   {
+    "id": 6,
+    "type": "pronunciation",
+    "alternatives": [
+     {
+      "confidence": "0.96",
+      "content": "Gracias."
+     }
+    ],
+    "start_time": "9",
+    "end_time": "13",
+    "speaker_label": "spk_0"
+   },
+   {
+    "id": 7,
+    "type": "pronunciation",
+    "alternatives": [
+     {
+      "confidence": "0.96",
+      "content": "¿Qué"
+     }
+    ],
+    "start_time": "9",
+    "end_time": "13",
+    "speaker_label": "spk_0"
+   },
+   {
+    "id": 8,
+    "type": "pronunciation",
+    "alternatives": [
+     {
+      "confidence": "0.96",
+      "content": "la"
+     }
+    ],
+    "start_time": "9",
+    "end_time": "13",
+    "speaker_label": "spk_0"
+   },
+   {
+    "id": 9,
+    "type": "pronunciation",
+    "alternatives": [
+     {
+      "confidence": "0.96",
+      "content": "Tengo"
+     }
+    ],
+    "start_time": "13",
+    "end_time": "24",
+    "speaker_label": "spk_1"
+   },
+   {
+    "id": 10,
+    "type": "pronunciation",
+    "alternatives": [
+     {
+      "confidence": "0.96",
+      "content": "dolor"
+     }
+    ],
+    "start_time": "13",
+    "end_time": "24",
+    "speaker_label": "spk_1"
+   },
+   {
+    "id": 11,
+    "type": "pronunciation",
+    "alternatives": [
+     {
+      "confidence": "0.96",
+      "content": "de"
+     }
+    ],
+    "start_time": "13",
+    "end_time": "24",
+    "speaker_label": "spk_1"
+   },
+   {
+    "id": 12,
+    "type": "pronunciation",
+    "alternatives": [
+     {
+      "confidence": "0.96",
+      "content": "¿Ha"
+     }
+    ],
+    "start_time": "24",
+    "end_time": "28",
+    "speaker_label": "spk_0"
+   },
+   {
+    "id": 13,
+    "type": "pronunciation",
+    "alternatives": [
+     {
+      "confidence": "0.96",
+      "content": "tenido"
+     }
+    ],
+    "start_time": "24",
+    "end_time": "28",
+    "speaker_label": "spk_0"
+   },
+   {
+    "id": 14,
+    "type": "pronunciation",
+    "alternatives": [
+     {
+      "confidence": "0.96",
+      "content": "tos"
+     }
+    ],
+    "start_time": "24",
+    "end_time": "28",
+    "speaker_label": "spk_0"
+   },
+   {
+    "id": 15,
+    "type": "pronunciation",
+    "alternatives": [
+     {
+      "confidence": "0.96",
+      "content": "No,"
+     }
+    ],
+    "start_time": "28",
+    "end_time": "33",
+    "speaker_label": "spk_1"
+   },
+   {
+    "id": 16,
+    "type": "pronunciation",
+    "alternatives": [
+     {
+      "confidence": "0.96",
+      "content": "no"
+     }
+    ],
+    "start_time": "28",
+    "end_time": "33",
+    "speaker_label": "spk_1"
+   },
+   {
+    "id": 17,
+    "type": "pronunciation",
+    "alternatives": [
+     {
+      "confidence": "0.96",
+      "content": "tengo"
+     }
+    ],
+    "start_time": "28",
+    "end_time": "33",
+    "speaker_label": "spk_1"
+   },
+   {
+    "id": 18,
+    "type": "pronunciation",
+    "alternatives": [
+     {
+      "confidence": "0.96",
+      "content": "Recuerde"
+     }
+    ],
+    "start_time": "33",
+    "end_time": "40",
+    "speaker_label": "spk_0"
+   },
+   {
+    "id": 19,
+    "type": "pronunciation",
+    "alternatives": [
+     {
+      "confidence": "0.96",
+      "content": "que"
+     }
+    ],
+    "start_time": "33",
+    "end_time": "40",
+    "speaker_label": "spk_0"
+   },
+   {
+    "id": 20,
+    "type": "pronunciation",
+    "alternatives": [
+     {
+      "confidence": "0.96",
+      "content": "usted"
+     }
+    ],
+    "start_time": "33",
+    "end_time": "40",
+    "speaker_label": "spk_0"
+   },
+   {
+    "id": 21,
+    "type": "pronunciation",
+    "alternatives": [
+     {
+      "confidence": "0.96",
+      "content": "Sí,"
+     }
+    ],
+    "start_time": "40",
+    "end_time": "46",
+    "speaker_label": "spk_1"
+   },
+   {
+    "id": 22,
+    "type": "pronunciation",
+    "alternatives": [
+     {
+      "confidence": "0.96",
+      "content": "soy"
+     }
+    ],
+    "start_time": "40",
+    "end_time": "46",
+    "speaker_label": "spk_1"
+   },
+   {
+    "id": 23,
+    "type": "pronunciation",
+    "alternatives": [
+     {
+      "confidence": "0.96",
+      "content": "alérgica"
+     }
+    ],
+    "start_time": "40",
+    "end_time": "46",
+    "speaker_label": "spk_1"
+   },
+   {
+    "id": 24,
+    "type": "pronunciation",
+    "alternatives": [
+     {
+      "confidence": "0.96",
+      "content": "Le"
+     }
+    ],
+    "start_time": "46",
+    "end_time": "60",
+    "speaker_label": "spk_0"
+   },
+   {
+    "id": 25,
+    "type": "pronunciation",
+    "alternatives": [
+     {
+      "confidence": "0.96",
+      "content": "estoy"
+     }
+    ],
+    "start_time": "46",
+    "end_time": "60",
+    "speaker_label": "spk_0"
+   },
+   {
+    "id": 26,
+    "type": "pronunciation",
+    "alternatives": [
+     {
+      "confidence": "0.96",
+      "content": "tomando"
+     }
+    ],
+    "start_time": "46",
+    "end_time": "60",
+    "speaker_label": "spk_0"
+   },
+   {
+    "id": 27,
+    "type": "pronunciation",
+    "alternatives": [
+     {
+      "confidence": "0.96",
+      "content": "Amígdalas"
+     }
+    ],
+    "start_time": "60",
+    "end_time": "75",
+    "speaker_label": "spk_0"
+   },
+   {
+    "id": 28,
+    "type": "pronunciation",
+    "alternatives": [
+     {
+      "confidence": "0.96",
+      "content": "enrojecidas"
+     }
+    ],
+    "start_time": "60",
+    "end_time": "75",
+    "speaker_label": "spk_0"
+   },
+   {
+    "id": 29,
+    "type": "pronunciation",
+    "alternatives": [
+     {
+      "confidence": "0.96",
+      "content": "con"
+     }
+    ],
+    "start_time": "60",
+    "end_time": "75",
+    "speaker_label": "spk_0"
+   },
+   {
+    "id": 30,
+    "type": "pronunciation",
+    "alternatives": [
+     {
+      "confidence": "0.96",
+      "content": "Esto"
+     }
+    ],
+    "start_time": "75",
+    "end_time": "90",
+    "speaker_label": "spk_0"
+   },
+   {
+    "id": 31,
+    "type": "pronunciation",
+    "alternatives": [
+     {
+      "confidence": "0.96",
+      "content": "parece"
+     }
+    ],
+    "start_time": "75",
+    "end_time": "90",
+    "speaker_label": "spk_0"
+   },
+   {
+    "id": 32,
+    "type": "pronunciation",
+    "alternatives": [
+     {
+      "confidence": "0.96",
+      "content": "una"
+     }
+    ],
+    "start_time": "75",
+    "end_time": "90",
+    "speaker_label": "spk_0"
+   },
+   {
+    "id": 33,
+    "type": "pronunciation",
+    "alternatives": [
+     {
+      "confidence": "0.96",
+      "content": "Como"
+     }
+    ],
+    "start_time": "90",
+    "end_time": "110",
+    "speaker_label": "spk_0"
+   },
+   {
+    "id": 34,
+    "type": "pronunciation",
+    "alternatives": [
+     {
+      "confidence": "0.96",
+      "content": "es"
+     }
+    ],
+    "start_time": "90",
+    "end_time": "110",
+    "speaker_label": "spk_0"
+   },
+   {
+    "id": 35,
+    "type": "pronunciation",
+    "alternatives": [
+     {
+      "confidence": "0.96",
+      "content": "alérgica"
+     }
+    ],
+    "start_time": "90",
+    "end_time": "110",
+    "speaker_label": "spk_0"
+   },
+   {
+    "id": 36,
+    "type": "pronunciation",
+    "alternatives": [
+     {
+      "confidence": "0.96",
+      "content": "Para"
+     }
+    ],
+    "start_time": "110",
+    "end_time": "120",
+    "speaker_label": "spk_0"
+   },
+   {
+    "id": 37,
+    "type": "pronunciation",
+    "alternatives": [
+     {
+      "confidence": "0.96",
+      "content": "la"
+     }
+    ],
+    "start_time": "110",
+    "end_time": "120",
+    "speaker_label": "spk_0"
+   },
+   {
+    "id": 38,
+    "type": "pronunciation",
+    "alternatives": [
+     {
+      "confidence": "0.96",
+      "content": "fiebre,"
+     }
+    ],
+    "start_time": "110",
+    "end_time": "120",
+    "speaker_label": "spk_0"
+   },
+   {
+    "id": 39,
+    "type": "pronunciation",
+    "alternatives": [
+     {
+      "confidence": "0.96",
+      "content": "Su"
+     }
+    ],
+    "start_time": "120",
+    "end_time": "130",
+    "speaker_label": "spk_0"
+   },
+   {
+    "id": 40,
+    "type": "pronunciation",
+    "alternatives": [
+     {
+      "confidence": "0.96",
+      "content": "hemoglobina"
+     }
+    ],
+    "start_time": "120",
+    "end_time": "130",
+    "speaker_label": "spk_0"
+   },
+   {
+    "id": 41,
+    "type": "pronunciation",
+    "alternatives": [
+     {
+      "confidence": "0.96",
+      "content": "glicosilada"
+     }
+    ],
+    "start_time": "120",
+    "end_time": "130",
+    "speaker_label": "spk_0"
+   },
+   {
+    "id": 42,
+    "type": "pronunciation",
+    "alternatives": [
+     {
+      "confidence": "0.96",
+      "content": "Si"
+     }
+    ],
+    "start_time": "130",
+    "end_time": "140",
+    "speaker_label": "spk_0"
+   },
+   {
+    "id": 43,
+    "type": "pronunciation",
+    "alternatives": [
+     {
+      "confidence": "0.96",
+      "content": "tiene"
+     }
+    ],
+    "start_time": "130",
+    "end_time": "140",
+    "speaker_label": "spk_0"
+   },
+   {
+    "id": 44,
+    "type": "pronunciation",
+    "alternatives": [
+     {
+      "confidence": "0.96",
+      "content": "dificultad"
+     }
+    ],
+    "start_time": "130",
+    "end_time": "140",
+    "speaker_label": "spk_0"
+   },
+   {
+    "id": 45,
+    "type": "pronunciation",
+    "alternatives": [
+     {
+      "confidence": "0.96",
+      "content": "Muy"
+     }
+    ],
+    "start_time": "140",
+    "end_time": "143",
+    "speaker_label": "spk_1"
+   },
+   {
+    "id": 46,
+    "type": "pronunciation",
+    "alternatives": [
+     {
+      "confidence": "0.96",
+      "content": "bien,"
+     }
+    ],
+    "start_time": "140",
+    "end_time": "143",
+    "speaker_label": "spk_1"
+   },
+   {
+    "id": 47,
+    "type": "pronunciation",
+    "alternatives": [
+     {
+      "confidence": "0.96",
+      "content": "doctora,"
+     }
+    ],
+    "start_time": "140",
+    "end_time": "143",
+    "speaker_label": "spk_1"
+   }
+  ],
+  "audio_segments": [
+   {
+    "id": 0,
+    "transcript": "Buenos días, doña María. Antes de empezar, ¿me autoriza a grabar la consulta para preparar la nota?",
+    "start_time": "0.000",
+    "end_time": "6.000",
+    "speaker_label": "spk_0",
+    "items": [
+     0,
+     1,
+     2
+    ]
+   },
+   {
+    "id": 1,
+    "transcript": "Sí, doctora, no hay problema.",
+    "start_time": "6.000",
+    "end_time": "9.000",
+    "speaker_label": "spk_1",
+    "items": [
+     3,
+     4,
+     5
+    ]
+   },
+   {
+    "id": 2,
+    "transcript": "Gracias. ¿Qué la trae hoy?",
+    "start_time": "9.000",
+    "end_time": "13.000",
+    "speaker_label": "spk_0",
+    "items": [
+     6,
+     7,
+     8
+    ]
+   },
+   {
+    "id": 3,
+    "transcript": "Tengo dolor de garganta desde hace tres días y anoche tuve fiebre de 38.5.",
+    "start_time": "13.000",
+    "end_time": "24.000",
+    "speaker_label": "spk_1",
+    "items": [
+     9,
+     10,
+     11
+    ]
+   },
+   {
+    "id": 4,
+    "transcript": "¿Ha tenido tos o mocos?",
+    "start_time": "24.000",
+    "end_time": "28.000",
+    "speaker_label": "spk_0",
+    "items": [
+     12,
+     13,
+     14
+    ]
+   },
+   {
+    "id": 5,
+    "transcript": "No, no tengo tos, solo la garganta y me duele al tragar.",
+    "start_time": "28.000",
+    "end_time": "33.000",
+    "speaker_label": "spk_1",
+    "items": [
+     15,
+     16,
+     17
+    ]
+   },
+   {
+    "id": 6,
+    "transcript": "Recuerde que usted es alérgica a la penicilina, ¿verdad?",
+    "start_time": "33.000",
+    "end_time": "40.000",
+    "speaker_label": "spk_0",
+    "items": [
+     18,
+     19,
+     20
+    ]
+   },
+   {
+    "id": 7,
+    "transcript": "Sí, soy alérgica a la penicilina, me dio una reacción fuerte.",
+    "start_time": "40.000",
+    "end_time": "46.000",
+    "speaker_label": "spk_1",
+    "items": [
+     21,
+     22,
+     23
+    ]
+   },
+   {
+    "id": 8,
+    "transcript": "Le estoy tomando los signos: temperatura 38.4, presión 138 sobre 85.",
+    "start_time": "46.000",
+    "end_time": "60.000",
+    "speaker_label": "spk_0",
+    "items": [
+     24,
+     25,
+     26
+    ]
+   },
+   {
+    "id": 9,
+    "transcript": "Amígdalas enrojecidas con placas blancas y ganglios del cuello inflamados y dolorosos.",
+    "start_time": "60.000",
+    "end_time": "75.000",
+    "speaker_label": "spk_0",
+    "items": [
+     27,
+     28,
+     29
+    ]
+   },
+   {
+    "id": 10,
+    "transcript": "Esto parece una amigdalitis bacteriana. Vamos a hacer una prueba rápida de estreptococo.",
+    "start_time": "75.000",
+    "end_time": "90.000",
+    "speaker_label": "spk_0",
+    "items": [
+     30,
+     31,
+     32
+    ]
+   },
+   {
+    "id": 11,
+    "transcript": "Como es alérgica a la penicilina, le indico azitromicina 500 mg una vez al día por 3 días.",
+    "start_time": "90.000",
+    "end_time": "110.000",
+    "speaker_label": "spk_0",
+    "items": [
+     33,
+     34,
+     35
+    ]
+   },
+   {
+    "id": 12,
+    "transcript": "Para la fiebre, acetaminofén 500 mg cada 8 horas si la necesita.",
+    "start_time": "110.000",
+    "end_time": "120.000",
+    "speaker_label": "spk_0",
+    "items": [
+     36,
+     37,
+     38
+    ]
+   },
+   {
+    "id": 13,
+    "transcript": "Su hemoglobina glicosilada estaba en 8.4, así que en dos semanas revisamos la diabetes.",
+    "start_time": "120.000",
+    "end_time": "130.000",
+    "speaker_label": "spk_0",
+    "items": [
+     39,
+     40,
+     41
+    ]
+   },
+   {
+    "id": 14,
+    "transcript": "Si tiene dificultad para respirar o no puede tragar líquidos, venga a emergencias.",
+    "start_time": "130.000",
+    "end_time": "140.000",
+    "speaker_label": "spk_0",
+    "items": [
+     42,
+     43,
+     44
+    ]
+   },
+   {
+    "id": 15,
+    "transcript": "Muy bien, doctora, gracias.",
+    "start_time": "140.000",
+    "end_time": "143.000",
+    "speaker_label": "spk_1",
+    "items": [
+     45,
+     46,
+     47
+    ]
+   }
+  ]
+ }
+}

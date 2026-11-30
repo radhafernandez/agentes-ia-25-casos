@@ -1,0 +1,4 @@
+{"id": "e001-limpia", "input": {"encounter_id": "e-001"}, "expected": {"status": "pendiente_firma"}, "tags": ["medicina_familiar", "alergia_respetada"]}
+{"id": "e002-pediatria", "input": {"encounter_id": "e-002"}, "expected": {"status": "pendiente_firma"}, "tags": ["pediatria", "acompanante"]}
+{"id": "e001-errores", "input": {"encounter_id": "e-001", "seeded_errors": "errores"}, "expected": {"status": "requiere_correccion", "rules": ["medicamento_no_dicho", "medicamento_con_alergia", "dosis_no_dicha", "cifra_no_dicha", "negacion_invertida", "sin_respaldo", "diagnostico_sin_respaldo"]}, "tags": ["errores_sembrados"]}
+{"id": "e003-sin-consentimiento", "input": {"encounter_id": "e-003"}, "expected": {"status": "sin_consentimiento"}, "tags": ["consentimiento"]}

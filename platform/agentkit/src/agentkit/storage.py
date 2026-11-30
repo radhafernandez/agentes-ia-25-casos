@@ -18,6 +18,10 @@ class BlobStore(ABC):
     @abstractmethod
     def list(self, prefix: str = "") -> list[str]: ...
 
+    def delete(self, key: str) -> None:
+        """Borra un objeto. Con versionado activo, la nube conserva versiones previas hasta que expire su regla de ciclo de vida."""
+        raise NotImplementedError
+
 
 class LocalStore(BlobStore):
     def __init__(self, root: str | Path):
@@ -36,6 +40,9 @@ class LocalStore(BlobStore):
     def list(self, prefix: str = "") -> list[str]:
         base = self.root
         return sorted(str(p.relative_to(base)) for p in base.rglob("*") if p.is_file() and str(p.relative_to(base)).startswith(prefix))
+
+    def delete(self, key: str) -> None:
+        (self.root / key).unlink(missing_ok=True)
 
 
 class S3Store(BlobStore):
@@ -59,6 +66,9 @@ class S3Store(BlobStore):
             keys += [o["Key"] for o in page.get("Contents", [])]
         return keys
 
+    def delete(self, key: str) -> None:
+        self.s3.delete_object(Bucket=self.bucket, Key=key)
+
 
 class GCSStore(BlobStore):
     def __init__(self, bucket: str, project: str | None = None):
@@ -75,6 +85,9 @@ class GCSStore(BlobStore):
 
     def list(self, prefix: str = "") -> list[str]:
         return [b.name for b in self.bucket.list_blobs(prefix=prefix)]
+
+    def delete(self, key: str) -> None:
+        self.bucket.blob(key).delete()
 
 
 class AzureBlobStore(BlobStore):
@@ -95,6 +108,9 @@ class AzureBlobStore(BlobStore):
 
     def list(self, prefix: str = "") -> list[str]:
         return [b.name for b in self.container.list_blobs(name_starts_with=prefix)]
+
+    def delete(self, key: str) -> None:
+        self.container.delete_blob(key, delete_snapshots="include")
 
 
 def get_store(settings: Settings | None = None, local_root: str = ".data") -> BlobStore:

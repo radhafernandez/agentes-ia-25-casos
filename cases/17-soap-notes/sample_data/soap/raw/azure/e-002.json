@@ -1,0 +1,147 @@
+{
+ "recognizedPhrases": [
+  {
+   "recognitionStatus": "Success",
+   "channel": 0,
+   "speaker": 1,
+   "offsetInTicks": 0,
+   "durationInTicks": 50000000,
+   "nBest": [
+    {
+     "confidence": 0.93,
+     "display": "Buenos días. ¿Me permite grabar la consulta para la nota médica?"
+    }
+   ]
+  },
+  {
+   "recognitionStatus": "Success",
+   "channel": 0,
+   "speaker": 2,
+   "offsetInTicks": 50000000,
+   "durationInTicks": 20000000,
+   "nBest": [
+    {
+     "confidence": 0.93,
+     "display": "Sí, claro."
+    }
+   ]
+  },
+  {
+   "recognitionStatus": "Success",
+   "channel": 0,
+   "speaker": 1,
+   "offsetInTicks": 70000000,
+   "durationInTicks": 30000000,
+   "nBest": [
+    {
+     "confidence": 0.93,
+     "display": "¿Qué le pasa a Sofía?"
+    }
+   ]
+  },
+  {
+   "recognitionStatus": "Success",
+   "channel": 0,
+   "speaker": 2,
+   "offsetInTicks": 100000000,
+   "durationInTicks": 100000000,
+   "nBest": [
+    {
+     "confidence": 0.93,
+     "display": "Tiene diarrea desde hace dos días, unas cinco veces al día, sin sangre."
+    }
+   ]
+  },
+  {
+   "recognitionStatus": "Success",
+   "channel": 0,
+   "speaker": 1,
+   "offsetInTicks": 200000000,
+   "durationInTicks": 50000000,
+   "nBest": [
+    {
+     "confidence": 0.93,
+     "display": "¿Ha vomitado? ¿Está tomando líquidos?"
+    }
+   ]
+  },
+  {
+   "recognitionStatus": "Success",
+   "channel": 0,
+   "speaker": 2,
+   "offsetInTicks": 250000000,
+   "durationInTicks": 70000000,
+   "nBest": [
+    {
+     "confidence": 0.93,
+     "display": "No ha vomitado y sí toma líquidos, pero está más decaída."
+    }
+   ]
+  },
+  {
+   "recognitionStatus": "Success",
+   "channel": 0,
+   "speaker": 1,
+   "offsetInTicks": 320000000,
+   "durationInTicks": 180000000,
+   "nBest": [
+    {
+     "confidence": 0.93,
+     "display": "Pesa 14.2 kilos, temperatura 37.6, mucosas húmedas, abdomen blando sin dolor."
+    }
+   ]
+  },
+  {
+   "recognitionStatus": "Success",
+   "channel": 0,
+   "speaker": 1,
+   "offsetInTicks": 500000000,
+   "durationInTicks": 80000000,
+   "nBest": [
+    {
+     "confidence": 0.93,
+     "display": "Es una gastroenteritis aguda sin deshidratación."
+    }
+   ]
+  },
+  {
+   "recognitionStatus": "Success",
+   "channel": 0,
+   "speaker": 1,
+   "offsetInTicks": 580000000,
+   "durationInTicks": 170000000,
+   "nBest": [
+    {
+     "confidence": 0.93,
+     "display": "Le doy suero oral, 100 mililitros después de cada evacuación, y zinc 20 mg al día por 10 días."
+    }
+   ]
+  },
+  {
+   "recognitionStatus": "Success",
+   "channel": 0,
+   "speaker": 1,
+   "offsetInTicks": 750000000,
+   "durationInTicks": 150000000,
+   "nBest": [
+    {
+     "confidence": 0.93,
+     "display": "Si ve sangre en las heces, vómitos que no paran o que no orina en 8 horas, tráigala a emergencias."
+    }
+   ]
+  },
+  {
+   "recognitionStatus": "Success",
+   "channel": 0,
+   "speaker": 2,
+   "offsetInTicks": 900000000,
+   "durationInTicks": 30000000,
+   "nBest": [
+    {
+     "confidence": 0.93,
+     "display": "Está bien, doctora."
+    }
+   ]
+  }
+ ]
+}

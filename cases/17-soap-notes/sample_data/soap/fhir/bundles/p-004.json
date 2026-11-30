@@ -1,0 +1,106 @@
+{
+ "resourceType": "Bundle",
+ "type": "transaction",
+ "entry": [
+  {
+   "resource": {
+    "resourceType": "Patient",
+    "id": "p-004",
+    "identifier": [
+     {
+      "system": "urn:oid:2.16.214.1.1",
+      "value": "HC-102010"
+     }
+    ],
+    "active": true,
+    "name": [
+     {
+      "use": "official",
+      "family": "Peña Díaz",
+      "given": [
+       "Sofía"
+      ]
+     }
+    ],
+    "gender": "female",
+    "birthDate": "2023-05-18",
+    "contact": [
+     {
+      "relationship": [
+       {
+        "text": "madre"
+       }
+      ],
+      "name": {
+       "text": "Carolina Díaz"
+      }
+     }
+    ]
+   },
+   "request": {
+    "method": "PUT",
+    "url": "Patient/p-004"
+   }
+  },
+  {
+   "resource": {
+    "resourceType": "AllergyIntolerance",
+    "id": "p004-a0",
+    "patient": {
+     "reference": "Patient/p-004"
+    },
+    "clinicalStatus": {
+     "coding": [
+      {
+       "system": "http://terminology.hl7.org/CodeSystem/allergyintolerance-clinical",
+       "code": "active"
+      }
+     ]
+    },
+    "code": {
+     "coding": [
+      {
+       "system": "http://snomed.info/sct",
+       "code": "716186003",
+       "display": "Sin alergias conocidas"
+      }
+     ],
+     "text": "Sin alergias conocidas"
+    }
+   },
+   "request": {
+    "method": "PUT",
+    "url": "AllergyIntolerance/p004-a0"
+   }
+  },
+  {
+   "resource": {
+    "resourceType": "Observation",
+    "id": "p004-o1",
+    "status": "final",
+    "subject": {
+     "reference": "Patient/p-004"
+    },
+    "code": {
+     "coding": [
+      {
+       "system": "http://loinc.org",
+       "code": "29463-7",
+       "display": "Peso corporal"
+      }
+     ],
+     "text": "Peso corporal"
+    },
+    "effectiveDateTime": "2026-09-10",
+    "valueQuantity": {
+     "value": 14.0,
+     "unit": "kg"
+    }
+   },
+   "request": {
+    "method": "PUT",
+    "url": "Observation/p004-o1"
+   }
+  }
+ ]
+}
