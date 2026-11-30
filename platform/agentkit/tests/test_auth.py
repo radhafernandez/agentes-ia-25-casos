@@ -117,3 +117,15 @@ def test_model_location_prefers_agent_variable(monkeypatch):
     assert Settings().gcp_location == "global"
     monkeypatch.delenv("AGENT_MODEL_LOCATION")
     assert Settings().gcp_location == "us-central1"
+
+
+def test_whoami_requires_explicit_approver_locally(monkeypatch):
+    from agentkit import whoami
+
+    monkeypatch.setenv("AGENT_CLOUD", "local")
+    assert whoami.approver("editora") == "editora"
+    with pytest.raises(RuntimeError):
+        whoami.approver(None)
+    monkeypatch.setenv("AGENT_CLOUD", "aws")
+    monkeypatch.setattr(whoami, "cloud_principal", lambda cloud=None: "arn:aws:sts::1:assumed-role/AWSReservedSSO_Editor/ana")
+    assert whoami.approver("suplantado").endswith("/ana")  # en la nube se ignora el nombre declarado

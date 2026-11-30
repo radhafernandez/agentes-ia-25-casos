@@ -42,7 +42,7 @@ Cada caso trae `infra/terraform/<nube>/access.tf` (y el equivalente en CDK y Bic
 | Azure | `invoker_group_object_ids` | `Azure AI User` en el recurso de Foundry. |
 | Azure | `invoker_read_prefixes` | `Storage Blob Data Reader` en el contenedor con condición ABAC por prefijo. |
 
-Algunos casos agregan permisos de un rol de negocio además del uso. Por ejemplo, en el caso 20 el dueño del modelo es el único que publica modelos (política `lead-scoring-<env>-model-owner`, `model_owner_members` o `model_owner_group_object_ids`): el agente puede entrenar candidatos pero no publicarlos.
+Algunos casos agregan permisos de un rol de negocio además del uso. Por ejemplo, en el caso 20 el dueño del modelo es el único que publica modelos (política `lead-scoring-<env>-model-owner`, `model_owner_members` o `model_owner_group_object_ids`): el agente puede entrenar candidatos pero no publicarlos. En el caso 21, el editor aprueba y publica (política `writing-assistant-<env>-editor`, `editor_members` o `editor_group_object_ids`). En ambos, la persona ejecuta un script con su sesión de la nube y `agentkit.whoami` registra su identidad real como aprobador.
 
 CDK: `-c invoker_read_prefixes=...`, `-c oidc_discovery_url=...`, `-c oidc_allowed_audience=...` (salida `InvokePolicyName`). Bicep: parámetros `invokerGroupObjectIds` e `invokerReadPrefixes` (módulo `platform/infra/bicep/agent-access.bicep`).
 

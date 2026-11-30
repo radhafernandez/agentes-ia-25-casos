@@ -1,0 +1,3 @@
+{"id": "errores-sembrados", "input": {"seeded": true, "brief_id": "b-ransomware"}, "expected": {"rules": ["sin_fuente", "cifra_distinta", "signo_prohibido", "oracion_larga", "tratamiento", "termino_preferido", "regulado_seguridad"]}, "tags": ["verificador"]}
+{"id": "pipeline-ransomware", "input": {"brief_id": "b-ransomware"}, "expected": {"max_critical": 0, "min_verified_ratio": 0.8}, "tags": ["pipeline"]}
+{"id": "canales-ransomware", "input": {"brief_id": "b-ransomware", "channels": true}, "expected": {"channels_clean": true, "max_critical": 0, "min_verified_ratio": 0.8}, "tags": ["canales"]}

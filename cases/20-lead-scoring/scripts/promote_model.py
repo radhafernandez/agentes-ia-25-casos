@@ -15,45 +15,11 @@ from __future__ import annotations
 
 import argparse
 import json
-import os
 import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path[:0] = [str(ROOT / "src")]
-
-
-def whoami() -> str:
-    cloud = os.getenv("AGENT_CLOUD", "local")
-    try:
-        if cloud == "aws":
-            import boto3
-
-            return boto3.client("sts").get_caller_identity()["Arn"]
-        if cloud == "gcp":
-            import google.auth
-            from google.auth.transport.requests import Request
-
-            creds, _ = google.auth.default()
-            creds.refresh(Request())
-            email = getattr(creds, "service_account_email", None)
-            if email and email != "default":
-                return email
-            import subprocess
-
-            # usuario de Google o federado (Workforce Identity Federation): la cuenta activa de gcloud
-            return subprocess.run(["gcloud", "config", "get-value", "account"], capture_output=True, text=True, check=True).stdout.strip()
-        if cloud == "azure":
-            import base64
-
-            from azure.identity import DefaultAzureCredential
-
-            tok = DefaultAzureCredential().get_token("https://storage.azure.com/.default").token
-            claims = json.loads(base64.urlsafe_b64decode(tok.split(".")[1] + "=="))
-            return claims.get("upn") or claims.get("preferred_username") or claims.get("oid")
-    except Exception as e:
-        raise SystemExit(f"no se pudo determinar la identidad en {cloud}: {e}") from e
-    return ""
 
 
 def main() -> int:
@@ -77,10 +43,12 @@ def main() -> int:
         return 0
     if not args.version:
         ap.error("indique --version o --list")
-    cloud = os.getenv("AGENT_CLOUD", "local")
-    approver = args.approver if cloud == "local" and args.approver else whoami()
-    if not approver:
-        raise SystemExit("aprobador desconocido")
+    from agentkit.whoami import approver as get_approver
+
+    try:
+        approver = get_approver(args.approver)
+    except Exception as e:
+        raise SystemExit(f"no se pudo determinar el aprobador: {e}") from e
     print(json.dumps(app.run_promote_model({"version": args.version, "approver": approver, "justification": args.justification,
                                             "user": approver}, store), ensure_ascii=False, indent=2))
     return 0

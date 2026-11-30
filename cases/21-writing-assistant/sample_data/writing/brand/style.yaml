@@ -1,0 +1,35 @@
+# Guía de estilo verificable de Nube Clara (empresa ficticia). La aprueba Comunicación; versionada.
+version: "2026.3"
+brand: Nube Clara
+language: es
+address: usted                     # usted | tu
+max_sentence_words: 25
+max_paragraph_sentences: 4
+banned_chars:
+  - {char: "—", name: raya larga, fix: ", "}
+  - {char: "–", name: raya media, fix: "-"}
+ban_emojis: true
+forbidden_terms:                   # término -> motivo
+  "líder del mercado": afirmación superlativa sin fuente
+  "el mejor": afirmación superlativa sin fuente
+  "revolucionario": término vacío
+  "sinergia": término vacío
+preferred_terms:                   # término no preferido -> preferido (se corrige en código)
+  e-mail: correo electrónico
+  cloud: nube
+  backup: respaldo
+  online: en línea
+products: [Nube Clara Respaldo, Nube Clara Monitor]
+regulated:                         # dominio -> patrones que exigen revisión legal
+  financiero: ["rendimiento garantizado", "sin riesgo", "retorno asegurado"]
+  salud: ["cura", "previene enfermedades", "elimina el riesgo clínico"]
+  seguridad: ["100 % seguro", "invulnerable", "garantiza que nunca"]
+required_disclaimers:              # aparece el disparador -> la pieza debe incluir el texto
+  - trigger: "precio"
+    text: "Precios sujetos a cambios; consulte las condiciones vigentes."
+ai_disclosure: "Este contenido se redactó con asistencia de IA y fue revisado por el equipo editorial de Nube Clara."
+channels:
+  linkedin: {max_chars: 3000, max_hashtags: 3}
+  x: {max_chars: 280, max_posts: 5}
+  instagram: {max_chars: 2200, max_hashtags: 10}
+  email: {subject_max_chars: 60, preheader_max_chars: 90, max_words: 400}

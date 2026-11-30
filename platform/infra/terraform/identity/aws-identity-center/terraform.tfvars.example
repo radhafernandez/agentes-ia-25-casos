@@ -15,6 +15,12 @@ assignments = {
     policy_names       = ["lead-scoring-prod-invoke", "lead-scoring-prod-model-owner"]
     description        = "Dueños del modelo de leads: entrenar, revisar y publicar"
   }
+  "AgentesIA-Editorial" = {
+    group_display_name = "GRP-AgentesIA-Editorial"
+    account_ids        = ["<cuenta-prod>"]
+    policy_names       = ["writing-assistant-prod-invoke", "writing-assistant-prod-editor"]
+    description        = "Editores: aprobar y publicar contenido de marca"
+  }
   "AgentesIA-Finanzas" = {
     group_display_name = "GRP-AgentesIA-Finanzas"
     account_ids        = ["<cuenta-prod>"]
