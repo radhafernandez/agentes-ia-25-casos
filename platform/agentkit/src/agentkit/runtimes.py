@@ -82,7 +82,7 @@ def deploy_agent_engine(agent, display_name: str, source_dir: str = "dist/gcp-so
     base_env = {
         "AGENT_CLOUD": "gcp", "AGENT_ENV": s.env, "AGENT_MODEL_ID": s.model_id or "",
         "AGENT_FAST_MODEL_ID": s.fast_model_id or s.model_id or "", "AGENT_BUCKET": s.bucket,
-        "GOOGLE_CLOUD_LOCATION": s.gcp_location,
+        "AGENT_MODEL_LOCATION": s.gcp_location,
     }
     base_env.update(env_vars or {})
     remote = client.agent_engines.create(

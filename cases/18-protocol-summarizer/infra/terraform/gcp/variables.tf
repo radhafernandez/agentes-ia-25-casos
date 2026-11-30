@@ -31,3 +31,9 @@ variable "fhir_store_id" {
   type        = string
   default     = ""
 }
+
+variable "model_location" {
+  description = "Región de los modelos si difiere de region (ej. global para modelos que solo se ofrecen en el endpoint global)"
+  type        = string
+  default     = ""
+}

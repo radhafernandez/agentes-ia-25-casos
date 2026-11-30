@@ -36,6 +36,10 @@ docs/                       Despliegue con CI/CD, seguridad de infraestructura, 
 | Google Cloud | Agent Development Kit (ADK) | Agent Engine (Agent Platform) | Gemini y modelos de Model Garden | Terraform (nativa recomendada) |
 | Azure | Microsoft Agent Framework | Foundry Agent Service (hosted agents) | Implementaciones de Foundry | Terraform y Bicep |
 
+En Google Cloud, la región de los modelos va en `AGENT_MODEL_LOCATION` (variable `model_location` de Terraform; `global` si el modelo solo se ofrece en el endpoint global). Agent Engine reserva `GOOGLE_CLOUD_LOCATION` y `GOOGLE_CLOUD_PROJECT`, así que el código no los define en el despliegue.
+
+Credenciales de integraciones (CRM, proveedores de datos): solo en Secrets Manager, Secret Manager o Key Vault, leídas por el agente con su identidad mediante `agentkit.secrets`; nunca como valores en Terraform ni en variables de entorno.
+
 ## Inicio rápido (sin credenciales)
 
 ```bash

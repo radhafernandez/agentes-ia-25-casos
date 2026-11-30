@@ -19,3 +19,9 @@ variable "fast_model_id" {
   description = "ID del modelo rápido (ej. el Gemini Flash vigente)"
   type        = string
 }
+
+variable "model_location" {
+  description = "Región de los modelos si difiere de region (ej. global para modelos que solo se ofrecen en el endpoint global)"
+  type        = string
+  default     = ""
+}

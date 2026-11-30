@@ -83,8 +83,8 @@ resource "google_vertex_ai_reasoning_engine" "agent" {
         value = module.base.bucket_name
       }
       env {
-        name  = "GOOGLE_CLOUD_LOCATION"
-        value = var.region
+        name  = "AGENT_MODEL_LOCATION" # GOOGLE_CLOUD_LOCATION la reserva Agent Engine
+        value = var.model_location == "" ? var.region : var.model_location
       }
       env {
         name  = "FHIR_SOURCE"

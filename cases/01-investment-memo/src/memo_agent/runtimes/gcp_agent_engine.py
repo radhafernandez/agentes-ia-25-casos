@@ -76,7 +76,7 @@ def deploy() -> None:
                 "AGENT_MODEL_ID": _settings.model_id,
                 "AGENT_FAST_MODEL_ID": _settings.fast_model_id or _settings.model_id,
                 "AGENT_BUCKET": _settings.bucket,
-                "GOOGLE_CLOUD_LOCATION": _settings.gcp_location,
+                "AGENT_MODEL_LOCATION": _settings.gcp_location,
             },
         },
     )

@@ -86,8 +86,8 @@ resource "google_cloud_run_v2_service" "gateway" {
         value = var.project_id
       }
       env {
-        name  = "GOOGLE_CLOUD_LOCATION"
-        value = var.region
+        name  = "AGENT_MODEL_LOCATION"
+        value = var.model_location == "" ? var.region : var.model_location
       }
       env {
         name  = "AGENT_BUCKET"

@@ -50,21 +50,28 @@ def run_suite(
     scorers: dict[str, Scorer],
     thresholds: dict[str, float],
 ) -> SuiteReport:
+    """Un scorer que devuelve None no aplica a ese caso: no suma ni cuenta en el promedio de esa métrica."""
     totals = {name: 0.0 for name in scorers}
+    counts = {name: 0 for name in scorers}
     failures = []
     for case in cases:
         try:
             actual = run(case["input"])
         except Exception as exc:  # un error cuenta como 0 en todas las métricas
             failures.append({"id": case.get("id"), "error": repr(exc)})
+            for name in scorers:
+                counts[name] += 1
             continue
         for name, scorer in scorers.items():
-            score = float(scorer(case["expected"], actual))
+            raw = scorer(case["expected"], actual)
+            if raw is None:
+                continue
+            score = float(raw)
             totals[name] += score
+            counts[name] += 1
             if score < 1.0:
                 failures.append({"id": case.get("id"), "metric": name, "score": score})
-    n = max(len(cases), 1)
-    return SuiteReport({k: v / n for k, v in totals.items()}, thresholds, failures)
+    return SuiteReport({k: v / max(counts[k], 1) for k, v in totals.items()}, thresholds, failures)
 
 
 # Scorers reutilizables

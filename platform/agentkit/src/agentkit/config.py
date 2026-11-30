@@ -7,7 +7,8 @@ Variables comunes:
   AGENT_ENV              dev | staging | prod
 
 AWS:   AWS_REGION, AGENT_BUCKET, BEDROCK_GUARDRAIL_ID, BEDROCK_GUARDRAIL_VERSION
-GCP:   GOOGLE_CLOUD_PROJECT, GOOGLE_CLOUD_LOCATION, AGENT_BUCKET
+GCP:   GOOGLE_CLOUD_PROJECT, AGENT_MODEL_LOCATION (región de los modelos; "global" si el modelo solo está en el
+       endpoint global), AGENT_BUCKET. En Agent Engine no se define GOOGLE_CLOUD_LOCATION: la plataforma la reserva.
 Azure: FOUNDRY_PROJECT_ENDPOINT, AZURE_STORAGE_ACCOUNT_URL, AGENT_CONTAINER
 
 Los identificadores de modelo no se fijan en el código: cambian con cada lanzamiento y
@@ -41,7 +42,7 @@ class Settings:
     guardrail_version: str | None = field(default_factory=lambda: _env("BEDROCK_GUARDRAIL_VERSION"))
     # GCP
     gcp_project: str | None = field(default_factory=lambda: _env("GOOGLE_CLOUD_PROJECT"))
-    gcp_location: str | None = field(default_factory=lambda: _env("GOOGLE_CLOUD_LOCATION", "us-central1"))
+    gcp_location: str | None = field(default_factory=lambda: _env("AGENT_MODEL_LOCATION") or _env("GOOGLE_CLOUD_LOCATION", "us-central1"))
     # Azure
     foundry_endpoint: str | None = field(default_factory=lambda: _env("FOUNDRY_PROJECT_ENDPOINT"))
     azure_storage_url: str | None = field(default_factory=lambda: _env("AZURE_STORAGE_ACCOUNT_URL"))

@@ -47,7 +47,7 @@ resource "google_cloud_run_v2_service" "gateway" {
           AGENT_MODEL_ID         = var.model_id
           AGENT_FAST_MODEL_ID    = var.fast_model_id
           GOOGLE_CLOUD_PROJECT   = var.project_id
-          GOOGLE_CLOUD_LOCATION  = var.region
+          AGENT_MODEL_LOCATION   = var.model_location == "" ? var.region : var.model_location
           AGENT_BUCKET           = module.base.bucket_name
           ENTRA_TENANT_ID        = var.entra_tenant_id
           ENTRA_AUDIENCE         = var.entra_audience

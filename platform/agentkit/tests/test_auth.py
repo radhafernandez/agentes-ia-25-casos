@@ -80,3 +80,40 @@ def test_pick_team():
         auth.pick_team(["legal"], "ventas")
     with pytest.raises(ValueError):
         auth.pick_team(["legal", "ventas"], None)
+
+
+def test_secrets_env_and_store(monkeypatch):
+    from agentkit import secrets
+
+    monkeypatch.setenv("CRM_TOKEN", "local-dev")
+    assert secrets.get_secret("CRM_TOKEN") == "local-dev"
+    monkeypatch.delenv("CRM_TOKEN")
+    monkeypatch.setenv("CRM_TOKEN_SECRET_ID", "arn:aws:secretsmanager:us-east-1:1:secret:crm")
+    monkeypatch.setenv("AGENT_CLOUD", "aws")
+    calls = []
+    monkeypatch.setattr(secrets, "_fetch", lambda sid, cloud: calls.append((sid, cloud)) or '{"token": "t-1"}')
+    secrets._cache.clear()
+    assert secrets.get_secret("CRM_TOKEN", key="token") == "t-1"
+    assert secrets.get_secret("CRM_TOKEN", key="token") == "t-1" and len(calls) == 1  # caché
+    monkeypatch.delenv("CRM_TOKEN_SECRET_ID")
+    with pytest.raises(secrets.SecretNotConfigured):
+        secrets.get_secret("CRM_TOKEN")
+    assert secrets.get_secret("CRM_TOKEN", required=False) is None
+
+
+def test_run_suite_skips_not_applicable_metrics():
+    from agentkit.evals import run_suite
+
+    cases = [{"id": "a", "input": 1, "expected": {"m": True}}, {"id": "b", "input": 2, "expected": {}}]
+    rep = run_suite(cases, lambda x: x, {"m": lambda e, a: (1.0 if a == 1 else 0.0) if "m" in e else None}, {"m": 1.0})
+    assert rep.metrics["m"] == 1.0
+
+
+def test_model_location_prefers_agent_variable(monkeypatch):
+    from agentkit.config import Settings
+
+    monkeypatch.setenv("GOOGLE_CLOUD_LOCATION", "us-central1")
+    monkeypatch.setenv("AGENT_MODEL_LOCATION", "global")
+    assert Settings().gcp_location == "global"
+    monkeypatch.delenv("AGENT_MODEL_LOCATION")
+    assert Settings().gcp_location == "us-central1"

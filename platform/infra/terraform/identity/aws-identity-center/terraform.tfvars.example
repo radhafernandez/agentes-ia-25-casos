@@ -9,6 +9,12 @@ assignments = {
     policy_names       = ["contract-redlining-prod-invoke"]
     description        = "Abogados: revisión de contratos"
   }
+  "AgentesIA-ModeloLeads" = {
+    group_display_name = "GRP-AgentesIA-ModeloLeads"
+    account_ids        = ["<cuenta-prod>"]
+    policy_names       = ["lead-scoring-prod-invoke", "lead-scoring-prod-model-owner"]
+    description        = "Dueños del modelo de leads: entrenar, revisar y publicar"
+  }
   "AgentesIA-Finanzas" = {
     group_display_name = "GRP-AgentesIA-Finanzas"
     account_ids        = ["<cuenta-prod>"]
