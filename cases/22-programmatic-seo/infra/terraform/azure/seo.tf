@@ -65,7 +65,7 @@ resource "azurerm_storage_account" "site" {
   https_traffic_only_enabled      = true
   allow_nested_items_to_be_public = false
   shared_access_key_enabled       = false
-  public_network_access_enabled   = true # Front Door Standard llega al endpoint público; Premium permite Private Link
+  public_network_access           = "Enabled" # Front Door Standard llega al endpoint público; Premium permite Private Link
 
   blob_properties {
     versioning_enabled = true
@@ -132,25 +132,25 @@ resource "azurerm_cdn_frontdoor_rule" "headers" {
   cdn_frontdoor_rule_set_id = azurerm_cdn_frontdoor_rule_set.headers.id
   order                     = 1
   actions {
-    response_header_action {
-      header_action = "Overwrite"
-      header_name   = "Strict-Transport-Security"
-      value         = "max-age=31536000; includeSubDomains"
+    modify_response_header {
+      operator     = "Overwrite"
+      header_name  = "Strict-Transport-Security"
+      header_value = "max-age=31536000; includeSubDomains"
     }
-    response_header_action {
-      header_action = "Overwrite"
-      header_name   = "X-Content-Type-Options"
-      value         = "nosniff"
+    modify_response_header {
+      operator     = "Overwrite"
+      header_name  = "X-Content-Type-Options"
+      header_value = "nosniff"
     }
-    response_header_action {
-      header_action = "Overwrite"
-      header_name   = "X-Frame-Options"
-      value         = "DENY"
+    modify_response_header {
+      operator     = "Overwrite"
+      header_name  = "X-Frame-Options"
+      header_value = "DENY"
     }
-    response_header_action {
-      header_action = "Overwrite"
-      header_name   = "Content-Security-Policy"
-      value         = "default-src 'none'; img-src 'self' data:; style-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'"
+    modify_response_header {
+      operator     = "Overwrite"
+      header_name  = "Content-Security-Policy"
+      header_value = "default-src 'none'; img-src 'self' data:; style-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'"
     }
   }
 }

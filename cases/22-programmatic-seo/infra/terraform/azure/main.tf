@@ -6,7 +6,7 @@
 terraform {
   required_version = ">= 1.7"
   required_providers {
-    azurerm = { source = "hashicorp/azurerm", version = ">= 4.40" }
+    azurerm = { source = "hashicorp/azurerm", version = ">= 5.0" } # seo.tf usa el esquema 5.x de las reglas de Front Door
   }
   # backend "azurerm" {
   #   resource_group_name  = "<rg-estado>"
