@@ -1,0 +1,35 @@
+# Tipos de página programática y reglas de publicación. Los aprueba el dueño editorial del directorio; versionado.
+version: "2026.11"
+site:
+  name: Portal Inmobiliario Caribe (ficticio)
+  base_url: https://www.portal-inmobiliario.example
+  city: Santo Domingo
+  country: DO
+publish_per_day: 25                 # ritmo gradual: nunca miles de páginas en un día
+control_group_pct: 20               # combinaciones elegibles que no se publican en el piloto (comparación)
+sample_review_pct: 10               # muestra para revisión humana antes de aprobar un lote (mínimo 5 páginas)
+page_types:
+  tipo-operacion-sector:
+    url: "/{operation}/{type}/{sector_slug}/"
+    title: "{type_plural_cap} en {operation_label} en {sector}, {city}"
+    h1: "{type_plural_cap} en {operation_label} en {sector}"
+    min_active_listings: 10         # sin este mínimo de datos propios no se publica (y se retira si lo pierde)
+    noindex_below: 15               # entre el mínimo y este valor la página existe pero con noindex (débil)
+    min_monthly_volume: 30          # demanda mínima de búsqueda para crear la combinación
+    listings_shown: 12
+    blocks:
+      intro: {max_words: 80}
+      market_summary: {max_words: 120}
+labels:
+  type_plural: {apartamento: apartamentos, casa: casas, local: locales comerciales, oficina: oficinas}
+  operation: {venta: venta, alquiler: alquiler}
+synonyms:
+  type:
+    apartamento: [apartamentos, apartamento, aptos, apto]
+    casa: [casas, casa]
+    local: [locales comerciales, local comercial, locales, local]
+    oficina: [oficinas, oficina]
+  operation:
+    venta: [en venta, venta de, venta, comprar, compra]
+    alquiler: [en alquiler, alquiler de, alquiler, rentar, renta, alquilar]
+forbidden_claims: ["el mejor sector", "más seguro", "rentabilidad garantizada", "plusvalía garantizada", "precios más bajos", "sin competencia"]

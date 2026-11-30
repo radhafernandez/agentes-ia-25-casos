@@ -1,0 +1,24 @@
+[project]
+name = "programmatic-seo"
+version = "1.0.0"
+description = "Caso 22: Programmatic SEO Tool"
+requires-python = ">=3.11"
+dependencies = ["agentkit", "pyyaml>=6", "httpx>=0.27", "openpyxl>=3.1"]
+
+[project.optional-dependencies]
+aws = ["agentkit[aws]"]
+gcp = ["agentkit[gcp]"]
+azure = ["agentkit[azure]"]
+dev = ["agentkit[dev]"]
+gsc = ["google-auth[requests]>=2.30"]
+
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src", "."]

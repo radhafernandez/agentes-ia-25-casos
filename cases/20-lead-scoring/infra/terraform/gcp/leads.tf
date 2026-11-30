@@ -142,13 +142,18 @@ variable "model_owner_members" {
   default     = []
 }
 
-resource "google_storage_bucket_iam_member" "model_owner" {
-  for_each = toset(var.model_owner_members)
-  bucket   = module.base.bucket_name
-  role     = "roles/storage.objectUser"
-  member   = each.value
-  condition {
-    title      = "solo-modelos-y-auditoria"
-    expression = "resource.name.startsWith(\"projects/_/buckets/${module.base.bucket_name}/objects/leads/models/\") || resource.name.startsWith(\"projects/_/buckets/${module.base.bucket_name}/objects/leads/audit/\")"
-  }
+# Carpetas administradas: el rol permite listar, leer y escribir dentro (una condición por prefijo no autoriza listar)
+resource "google_storage_managed_folder" "model_owner" {
+  for_each      = length(var.model_owner_members) > 0 ? toset(["leads/models/", "leads/audit/"]) : toset([])
+  bucket        = module.base.bucket_name
+  name          = each.value
+  force_destroy = false
+}
+
+resource "google_storage_managed_folder_iam_member" "model_owner" {
+  for_each       = { for pair in setproduct(["leads/models/", "leads/audit/"], var.model_owner_members) : "${pair[0]} ${pair[1]}" => pair }
+  bucket         = module.base.bucket_name
+  managed_folder = google_storage_managed_folder.model_owner[each.value[0]].name
+  role           = "roles/storage.objectUser"
+  member         = each.value[1]
 }

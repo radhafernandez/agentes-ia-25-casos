@@ -1,0 +1,1801 @@
+listing_id,type,operation,sector,price_usd,m2,bedrooms,amenities,status,updated_at
+P-00000,apartamento,venta,Ensanche Ozama,111000,131,1,ascensor;seguridad 24 horas;área social,cerrada,2026-11-08
+P-00001,apartamento,alquiler,Ensanche Ozama,720,106,1,gimnasio;parqueo;piscina;planta eléctrica;seguridad 24 horas,activa,2026-10-05
+P-00002,apartamento,alquiler,Piantini,2690,190,1,ascensor;planta eléctrica;seguridad 24 horas,cerrada,2026-11-09
+P-00003,oficina,alquiler,Mirador Norte,790,90,0,parqueo;terraza,activa,2026-10-02
+P-00004,oficina,venta,Piantini,359000,117,0,ascensor;planta eléctrica;seguridad 24 horas;terraza,activa,2026-11-03
+P-00005,apartamento,alquiler,Los Cacicazgos,1270,76,1,parqueo;piscina;seguridad 24 horas;terraza;área social,activa,2026-10-10
+P-00006,oficina,alquiler,Evaristo Morales,860,83,0,parqueo;seguridad 24 horas,activa,2026-11-06
+P-00007,oficina,alquiler,Naco,1670,117,0,seguridad 24 horas,activa,2026-10-18
+P-00008,casa,venta,Arroyo Hondo,396000,231,3,ascensor;parqueo;piscina;terraza;área social,activa,2026-10-16
+P-00009,apartamento,alquiler,Arroyo Hondo,1180,90,1,ascensor;gimnasio;parqueo;seguridad 24 horas;terraza,activa,2026-11-07
+P-00010,casa,alquiler,Piantini,2950,207,2,planta eléctrica;área social,activa,2026-11-15
+P-00011,apartamento,venta,Bella Vista,373000,164,2,ascensor;parqueo;piscina;seguridad 24 horas;área social,activa,2026-11-04
+P-00012,casa,venta,Los Prados,271000,222,1,ascensor;planta eléctrica;seguridad 24 horas;área social,activa,2026-09-30
+P-00013,casa,venta,Piantini,718000,293,2,gimnasio;parqueo;seguridad 24 horas;área social,cerrada,2026-10-15
+P-00014,local,venta,Piantini,126000,36,0,gimnasio;área social,activa,2026-11-06
+P-00015,oficina,alquiler,Evaristo Morales,420,42,0,ascensor;gimnasio;planta eléctrica;área social,activa,2026-11-11
+P-00016,apartamento,venta,Los Prados,185000,106,2,ascensor;gimnasio;piscina;planta eléctrica;área social,activa,2026-11-07
+P-00017,local,venta,Mirador Norte,115000,80,0,terraza,activa,2026-11-25
+P-00018,oficina,venta,Bella Vista,225000,100,0,gimnasio;parqueo;seguridad 24 horas;terraza;área social,cerrada,2026-10-16
+P-00019,casa,venta,Piantini,231000,85,2,gimnasio;piscina;planta eléctrica,activa,2026-10-12
+P-00020,apartamento,alquiler,Los Cacicazgos,1540,112,1,ascensor;parqueo;planta eléctrica;seguridad 24 horas;área social,activa,2026-11-21
+P-00021,apartamento,venta,La Esperilla,204000,103,2,ascensor;piscina;seguridad 24 horas,activa,2026-11-03
+P-00022,local,venta,Evaristo Morales,95000,36,0,parqueo;piscina;seguridad 24 horas,activa,2026-11-15
+P-00023,local,alquiler,Piantini,1350,75,0,ascensor;parqueo;planta eléctrica;seguridad 24 horas,activa,2026-10-29
+P-00024,apartamento,venta,Serrallés,197000,99,1,gimnasio;parqueo;piscina;planta eléctrica;área social,activa,2026-10-30
+P-00025,casa,venta,Los Prados,270000,217,3,terraza;área social,activa,2026-11-15
+P-00026,local,venta,Los Cacicazgos,281000,122,0,gimnasio;piscina;planta eléctrica,activa,2026-10-09
+P-00027,apartamento,alquiler,Serrallés,1740,149,1,ascensor;gimnasio;planta eléctrica;seguridad 24 horas;terraza,activa,2026-11-11
+P-00028,apartamento,alquiler,Zona Colonial,1430,151,1,ascensor;gimnasio;planta eléctrica,activa,2026-11-02
+P-00029,oficina,venta,Evaristo Morales,243000,108,0,ascensor;gimnasio;parqueo;planta eléctrica;área social,activa,2026-11-22
+P-00030,casa,venta,Evaristo Morales,727000,291,3,ascensor;área social,activa,2026-11-18
+P-00031,apartamento,venta,Zona Colonial,273000,135,3,gimnasio;piscina;área social,activa,2026-10-09
+P-00032,apartamento,venta,Los Cacicazgos,262000,116,1,parqueo,cerrada,2026-10-25
+P-00033,apartamento,alquiler,Ensanche Ozama,780,163,1,gimnasio;parqueo;seguridad 24 horas;área social,activa,2026-11-11
+P-00034,oficina,alquiler,Naco,660,42,0,ascensor;parqueo;piscina;planta eléctrica;área social,activa,2026-11-01
+P-00035,casa,alquiler,Piantini,3480,209,2,gimnasio;planta eléctrica,activa,2026-10-30
+P-00036,apartamento,alquiler,Los Prados,1320,154,2,piscina,activa,2026-10-11
+P-00037,apartamento,venta,Gazcue,183000,115,1,ascensor;gimnasio;piscina,cerrada,2026-11-19
+P-00038,apartamento,venta,Naco,387000,130,1,área social,activa,2026-10-03
+P-00039,apartamento,venta,Bella Vista,434000,179,2,ascensor;gimnasio;seguridad 24 horas;área social,activa,2026-11-14
+P-00040,oficina,venta,Ensanche Ozama,111000,122,0,planta eléctrica;área social,activa,2026-10-10
+P-00041,apartamento,venta,Mirador Norte,244000,122,1,planta eléctrica;seguridad 24 horas;área social,activa,2026-10-17
+P-00042,apartamento,alquiler,Serrallés,1350,117,2,parqueo;planta eléctrica;seguridad 24 horas,activa,2026-11-25
+P-00043,local,venta,Los Cacicazgos,312000,98,0,área social,activa,2026-11-02
+P-00044,apartamento,venta,Bella Vista,232000,119,1,ascensor;parqueo,activa,2026-10-31
+P-00045,apartamento,venta,Naco,267000,119,2,ascensor,activa,2026-11-27
+P-00046,oficina,venta,Piantini,445000,154,0,gimnasio;terraza;área social,activa,2026-11-21
+P-00047,casa,venta,La Esperilla,411000,241,4,gimnasio;parqueo;planta eléctrica,cerrada,2026-10-04
+P-00048,local,alquiler,Evaristo Morales,920,78,0,gimnasio;parqueo;terraza,activa,2026-11-06
+P-00049,local,venta,Ensanche Ozama,39000,35,0,área social,activa,2026-11-13
+P-00050,apartamento,venta,Arroyo Hondo,317000,137,2,gimnasio;parqueo;piscina;área social,activa,2026-10-29
+P-00051,apartamento,venta,Piantini,488000,153,3,gimnasio;piscina;planta eléctrica;área social,cerrada,2026-11-03
+P-00052,local,venta,Evaristo Morales,330000,125,0,ascensor;parqueo;planta eléctrica;seguridad 24 horas;terraza,activa,2026-09-29
+P-00053,apartamento,alquiler,Serrallés,1030,79,1,piscina;seguridad 24 horas,activa,2026-10-26
+P-00054,apartamento,venta,Serrallés,295000,112,1,ascensor;gimnasio;parqueo;seguridad 24 horas;terraza,activa,2026-11-21
+P-00055,apartamento,alquiler,Mirador Norte,1180,131,3,piscina,activa,2026-11-17
+P-00056,casa,venta,Los Cacicazgos,551000,197,2,gimnasio;parqueo;planta eléctrica;terraza,activa,2026-11-04
+P-00057,apartamento,venta,Naco,297000,130,1,gimnasio;parqueo;planta eléctrica,activa,2026-10-19
+P-00058,apartamento,alquiler,La Esperilla,1870,131,1,ascensor;gimnasio;piscina,activa,2026-10-09
+P-00059,oficina,venta,Bella Vista,301000,161,0,ascensor,activa,2026-09-30
+P-00060,apartamento,venta,Gazcue,160000,115,2,ascensor;parqueo;terraza,cerrada,2026-10-22
+P-00061,apartamento,alquiler,Serrallés,2440,159,2,parqueo;piscina;seguridad 24 horas,activa,2026-11-22
+P-00062,apartamento,alquiler,Mirador Norte,1190,108,1,planta eléctrica;seguridad 24 horas;terraza,activa,2026-11-16
+P-00063,casa,alquiler,Arroyo Hondo,3060,264,2,área social,cerrada,2026-11-22
+P-00064,oficina,alquiler,Gazcue,1050,144,0,gimnasio;piscina;seguridad 24 horas;terraza,activa,2026-11-09
+P-00065,local,alquiler,Bella Vista,1140,75,0,terraza;área social,activa,2026-10-15
+P-00066,apartamento,venta,Bella Vista,319000,122,1,gimnasio;terraza;área social,activa,2026-11-23
+P-00067,apartamento,venta,Gazcue,209000,119,1,piscina;seguridad 24 horas;terraza;área social,activa,2026-10-15
+P-00068,oficina,alquiler,Bella Vista,590,42,0,seguridad 24 horas,activa,2026-10-09
+P-00069,apartamento,venta,Naco,308000,119,3,gimnasio;parqueo;piscina;seguridad 24 horas,activa,2026-11-05
+P-00070,apartamento,venta,Gazcue,224000,147,3,gimnasio;terraza,activa,2026-10-27
+P-00071,casa,alquiler,Bella Vista,1710,126,4,ascensor,activa,2026-10-18
+P-00072,apartamento,venta,Evaristo Morales,130000,50,2,ascensor;parqueo;piscina;planta eléctrica,activa,2026-11-18
+P-00073,apartamento,venta,Villa Mella,67000,84,1,piscina,activa,2026-10-08
+P-00074,local,alquiler,Bella Vista,1450,99,0,gimnasio;terraza,activa,2026-10-26
+P-00075,apartamento,alquiler,Piantini,1900,122,1,ascensor;planta eléctrica;terraza;área social,activa,2026-09-30
+P-00076,apartamento,alquiler,Arroyo Hondo,2220,171,1,parqueo,activa,2026-11-27
+P-00077,apartamento,venta,Bella Vista,288000,163,1,gimnasio,activa,2026-10-04
+P-00078,oficina,alquiler,Gazcue,890,129,0,ascensor;piscina;planta eléctrica;seguridad 24 horas,activa,2026-10-16
+P-00079,apartamento,alquiler,Naco,1460,109,3,piscina;área social,activa,2026-10-26
+P-00080,apartamento,alquiler,Bella Vista,1130,102,1,ascensor;gimnasio;terraza,activa,2026-11-16
+P-00081,apartamento,alquiler,Piantini,2300,114,1,seguridad 24 horas,activa,2026-10-15
+P-00082,oficina,venta,Mirador Norte,186000,123,0,ascensor;planta eléctrica;área social,activa,2026-11-27
+P-00083,local,venta,Ensanche Ozama,74000,61,0,planta eléctrica;seguridad 24 horas,activa,2026-10-15
+P-00084,apartamento,alquiler,Naco,940,62,1,ascensor;parqueo,activa,2026-11-20
+P-00085,oficina,venta,Evaristo Morales,390000,163,0,ascensor,activa,2026-10-27
+P-00086,apartamento,venta,Arroyo Hondo,200000,84,1,ascensor;piscina;planta eléctrica;terraza;área social,activa,2026-10-08
+P-00087,apartamento,alquiler,Evaristo Morales,1850,137,2,piscina,activa,2026-10-24
+P-00088,apartamento,venta,Naco,261000,92,2,parqueo;piscina;planta eléctrica;terraza,activa,2026-11-13
+P-00089,casa,venta,Bella Vista,527000,249,2,ascensor;gimnasio;terraza,activa,2026-11-04
+P-00090,apartamento,venta,Gazcue,176000,113,1,parqueo,activa,2026-11-02
+P-00091,apartamento,alquiler,Mirador Norte,1110,130,1,ascensor;seguridad 24 horas,activa,2026-10-01
+P-00092,apartamento,venta,Bella Vista,325000,122,3,ascensor;parqueo;planta eléctrica;terraza,activa,2026-10-22
+P-00093,apartamento,venta,Los Prados,107000,80,1,ascensor;planta eléctrica;seguridad 24 horas;terraza;área social,activa,2026-10-24
+P-00094,local,alquiler,Zona Colonial,940,89,0,parqueo;piscina;planta eléctrica;terraza,activa,2026-11-16
+P-00095,oficina,venta,Bella Vista,289000,115,0,ascensor;gimnasio;piscina;planta eléctrica;terraza,activa,2026-10-03
+P-00096,casa,alquiler,Los Prados,1790,245,2,ascensor;terraza;área social,activa,2026-10-13
+P-00097,apartamento,venta,Naco,187000,86,2,seguridad 24 horas;terraza;área social,activa,2026-11-23
+P-00098,apartamento,alquiler,Los Cacicazgos,2320,190,1,gimnasio;piscina;seguridad 24 horas;terraza;área social,cerrada,2026-11-13
+P-00099,apartamento,alquiler,Piantini,2710,143,2,terraza,activa,2026-10-18
+P-00100,oficina,alquiler,Piantini,2160,117,0,ascensor;parqueo;planta eléctrica;terraza,activa,2026-11-04
+P-00101,apartamento,venta,Mirador Norte,220000,148,1,planta eléctrica;seguridad 24 horas;terraza;área social,cerrada,2026-11-24
+P-00102,oficina,venta,Evaristo Morales,241000,94,0,gimnasio;piscina;planta eléctrica;seguridad 24 horas,cerrada,2026-11-07
+P-00103,apartamento,venta,Mirador Norte,171000,98,2,gimnasio;piscina;seguridad 24 horas;terraza,activa,2026-10-04
+P-00104,apartamento,alquiler,Zona Colonial,650,74,1,parqueo;planta eléctrica;seguridad 24 horas,activa,2026-10-27
+P-00105,apartamento,venta,Piantini,390000,148,2,ascensor;gimnasio;parqueo;terraza,activa,2026-11-02
+P-00106,casa,venta,Naco,305000,132,3,parqueo,cerrada,2026-11-22
+P-00107,apartamento,alquiler,Bella Vista,1990,140,1,gimnasio;parqueo;piscina;planta eléctrica,cerrada,2026-10-22
+P-00108,oficina,venta,Zona Colonial,210000,93,0,área social,activa,2026-10-03
+P-00109,casa,venta,Evaristo Morales,351000,177,3,seguridad 24 horas,activa,2026-10-17
+P-00110,apartamento,alquiler,Gazcue,950,102,2,parqueo;piscina;planta eléctrica;seguridad 24 horas;terraza,activa,2026-10-16
+P-00111,apartamento,alquiler,Piantini,1880,124,1,gimnasio;parqueo;terraza;área social,activa,2026-10-27
+P-00112,apartamento,venta,Arroyo Hondo,205000,123,2,área social,activa,2026-10-21
+P-00113,apartamento,alquiler,Zona Colonial,1320,106,1,ascensor;planta eléctrica,activa,2026-11-02
+P-00114,apartamento,alquiler,Villa Mella,260,45,3,parqueo,activa,2026-11-27
+P-00115,apartamento,venta,Bella Vista,297000,146,2,ascensor,activa,2026-10-19
+P-00116,local,alquiler,Los Prados,840,83,0,gimnasio;piscina;seguridad 24 horas;terraza;área social,activa,2026-10-20
+P-00117,oficina,venta,Serrallés,433000,189,0,parqueo;piscina;planta eléctrica;terraza,activa,2026-10-08
+P-00118,apartamento,venta,Arroyo Hondo,119000,55,3,gimnasio;parqueo;planta eléctrica;seguridad 24 horas;área social,activa,2026-11-11
+P-00119,local,alquiler,Serrallés,860,81,0,ascensor;planta eléctrica;seguridad 24 horas;terraza,activa,2026-11-24
+P-00120,apartamento,alquiler,Evaristo Morales,1860,125,2,área social,activa,2026-10-20
+P-00121,apartamento,alquiler,Bella Vista,1160,85,1,gimnasio,activa,2026-11-03
+P-00122,oficina,alquiler,Evaristo Morales,1240,113,0,ascensor;terraza,cerrada,2026-11-15
+P-00123,local,venta,Gazcue,101000,72,0,planta eléctrica,activa,2026-11-04
+P-00124,apartamento,alquiler,Serrallés,1530,112,2,ascensor;piscina;terraza;área social,activa,2026-11-24
+P-00125,apartamento,alquiler,Naco,1850,144,1,parqueo;piscina;planta eléctrica;seguridad 24 horas;área social,cerrada,2026-10-25
+P-00126,apartamento,venta,Arroyo Hondo,154000,69,2,gimnasio;parqueo;planta eléctrica;terraza;área social,activa,2026-10-14
+P-00127,oficina,venta,Piantini,322000,131,0,piscina;terraza,activa,2026-10-07
+P-00128,apartamento,venta,Ensanche Ozama,108000,133,1,ascensor,cerrada,2026-10-28
+P-00129,oficina,venta,Serrallés,242000,98,0,piscina,activa,2026-11-18
+P-00130,casa,alquiler,Piantini,4030,255,3,parqueo;área social,activa,2026-10-01
+P-00131,apartamento,alquiler,La Esperilla,1660,137,1,gimnasio;parqueo;piscina;planta eléctrica;área social,activa,2026-11-20
+P-00132,casa,venta,Naco,582000,206,3,seguridad 24 horas;terraza,activa,2026-10-17
+P-00133,casa,alquiler,Mirador Norte,3220,289,1,gimnasio;planta eléctrica;terraza;área social,activa,2026-11-18
+P-00134,oficina,venta,Los Prados,133000,109,0,gimnasio;terraza;área social,activa,2026-11-18
+P-00135,apartamento,alquiler,Los Cacicazgos,1970,109,2,ascensor;gimnasio,activa,2026-10-24
+P-00136,apartamento,alquiler,Los Cacicazgos,1510,113,2,gimnasio;terraza;área social,cerrada,2026-11-11
+P-00137,apartamento,alquiler,Mirador Norte,1260,164,1,gimnasio;planta eléctrica;seguridad 24 horas;terraza;área social,activa,2026-10-30
+P-00138,casa,alquiler,Arroyo Hondo,3760,268,3,planta eléctrica,activa,2026-11-07
+P-00139,casa,venta,Mirador Norte,249000,182,5,gimnasio;planta eléctrica;área social,activa,2026-11-20
+P-00140,casa,venta,Bella Vista,425000,226,3,seguridad 24 horas,activa,2026-10-28
+P-00141,apartamento,alquiler,Serrallés,1820,162,2,gimnasio;parqueo;piscina;área social,activa,2026-11-24
+P-00142,oficina,alquiler,Arroyo Hondo,1960,151,0,ascensor;parqueo;piscina;planta eléctrica;área social,cerrada,2026-10-16
+P-00143,casa,venta,Mirador Norte,388000,226,4,ascensor;piscina;seguridad 24 horas;área social,activa,2026-10-11
+P-00144,apartamento,alquiler,Bella Vista,790,66,1,ascensor,activa,2026-10-28
+P-00145,apartamento,venta,Piantini,423000,142,3,gimnasio;piscina,activa,2026-11-22
+P-00146,apartamento,venta,Arroyo Hondo,280000,120,2,piscina,activa,2026-10-13
+P-00147,apartamento,alquiler,Serrallés,1940,124,2,ascensor;planta eléctrica;seguridad 24 horas;terraza,activa,2026-10-08
+P-00148,casa,alquiler,Arroyo Hondo,1680,157,2,gimnasio;parqueo;piscina;seguridad 24 horas,activa,2026-10-30
+P-00149,oficina,alquiler,Serrallés,1760,154,0,ascensor;gimnasio;planta eléctrica;seguridad 24 horas;área social,activa,2026-10-14
+P-00150,casa,alquiler,Zona Colonial,2810,327,3,ascensor;piscina,activa,2026-10-19
+P-00151,casa,alquiler,Piantini,1480,100,2,parqueo;piscina;planta eléctrica;terraza;área social,activa,2026-11-16
+P-00152,apartamento,alquiler,La Esperilla,1530,112,2,ascensor;gimnasio;parqueo;planta eléctrica,activa,2026-11-22
+P-00153,apartamento,venta,Gazcue,132000,101,3,gimnasio;parqueo;piscina;seguridad 24 horas,activa,2026-10-27
+P-00154,casa,alquiler,Zona Colonial,2930,300,2,gimnasio;parqueo;piscina;terraza,activa,2026-11-26
+P-00155,local,venta,Gazcue,145000,88,0,planta eléctrica;área social,cerrada,2026-09-29
+P-00156,local,alquiler,Evaristo Morales,1230,117,0,ascensor;piscina;seguridad 24 horas;terraza;área social,activa,2026-10-20
+P-00157,casa,venta,Bella Vista,428000,235,3,ascensor;gimnasio;área social,cerrada,2026-10-18
+P-00158,apartamento,alquiler,Evaristo Morales,1360,114,2,ascensor;parqueo;terraza,activa,2026-11-23
+P-00159,local,alquiler,Piantini,2640,133,0,ascensor;parqueo;seguridad 24 horas;terraza;área social,activa,2026-11-14
+P-00160,apartamento,alquiler,Bella Vista,1610,160,1,parqueo;planta eléctrica;seguridad 24 horas;área social,activa,2026-10-08
+P-00161,apartamento,venta,Naco,140000,64,2,gimnasio;planta eléctrica,activa,2026-11-18
+P-00162,apartamento,venta,Bella Vista,133000,74,1,ascensor;gimnasio;planta eléctrica;seguridad 24 horas;terraza,activa,2026-10-01
+P-00163,apartamento,venta,Naco,195000,76,2,ascensor;parqueo;piscina;terraza;área social,activa,2026-11-28
+P-00164,apartamento,venta,Piantini,388000,121,1,piscina,activa,2026-10-26
+P-00165,oficina,alquiler,Naco,1370,96,0,ascensor;terraza;área social,activa,2026-11-11
+P-00166,apartamento,alquiler,Arroyo Hondo,740,79,1,piscina;terraza;área social,activa,2026-10-07
+P-00167,casa,venta,Naco,500000,198,4,terraza,activa,2026-10-25
+P-00168,oficina,venta,Ensanche Ozama,121000,109,0,ascensor;gimnasio;piscina;seguridad 24 horas;terraza,activa,2026-10-10
+P-00169,oficina,alquiler,Los Cacicazgos,1150,88,0,ascensor;parqueo;piscina;seguridad 24 horas;área social,activa,2026-10-08
+P-00170,apartamento,alquiler,Zona Colonial,1210,119,3,gimnasio;piscina;planta eléctrica,activa,2026-11-17
+P-00171,apartamento,alquiler,Arroyo Hondo,780,64,1,gimnasio;piscina;planta eléctrica,activa,2026-10-21
+P-00172,local,venta,Naco,284000,125,0,gimnasio;seguridad 24 horas;terraza,cerrada,2026-10-06
+P-00173,apartamento,venta,Piantini,400000,135,1,parqueo;planta eléctrica;seguridad 24 horas;terraza,activa,2026-11-10
+P-00174,apartamento,alquiler,Mirador Norte,660,84,2,ascensor;parqueo;piscina;planta eléctrica;terraza,activa,2026-10-21
+P-00175,apartamento,venta,Arroyo Hondo,258000,143,2,planta eléctrica,activa,2026-10-12
+P-00176,casa,venta,Bella Vista,466000,206,3,ascensor;gimnasio;piscina;planta eléctrica;área social,cerrada,2026-11-12
+P-00177,apartamento,alquiler,Mirador Norte,1170,107,1,ascensor;gimnasio;piscina;terraza,activa,2026-11-19
+P-00178,oficina,alquiler,Bella Vista,1170,94,0,gimnasio;parqueo;planta eléctrica;terraza;área social,cerrada,2026-10-25
+P-00179,apartamento,alquiler,Bella Vista,1980,148,2,gimnasio;planta eléctrica;seguridad 24 horas;área social,activa,2026-10-20
+P-00180,apartamento,alquiler,Arroyo Hondo,1510,131,1,ascensor;gimnasio,activa,2026-11-15
+P-00181,apartamento,alquiler,Bella Vista,1370,130,3,ascensor;parqueo;seguridad 24 horas,activa,2026-11-09
+P-00182,apartamento,venta,Serrallés,178000,83,1,gimnasio;planta eléctrica;terraza,activa,2026-11-11
+P-00183,apartamento,venta,Villa Mella,63000,71,1,ascensor;gimnasio;parqueo;piscina;terraza,activa,2026-10-30
+P-00184,apartamento,alquiler,Piantini,2140,102,2,piscina;planta eléctrica;seguridad 24 horas;terraza;área social,activa,2026-11-23
+P-00185,casa,venta,Evaristo Morales,415000,189,2,parqueo;planta eléctrica;terraza,activa,2026-10-05
+P-00186,local,venta,Villa Mella,101000,114,0,seguridad 24 horas,activa,2026-11-10
+P-00187,apartamento,venta,Villa Mella,121000,152,1,seguridad 24 horas;área social,activa,2026-11-27
+P-00188,apartamento,venta,Piantini,167000,57,1,ascensor;gimnasio;planta eléctrica;seguridad 24 horas;terraza,activa,2026-10-28
+P-00189,apartamento,alquiler,Villa Mella,330,77,2,piscina,activa,2026-10-28
+P-00190,oficina,venta,Piantini,373000,150,0,parqueo;planta eléctrica;terraza;área social,cerrada,2026-10-01
+P-00191,apartamento,venta,Serrallés,181000,74,1,piscina;seguridad 24 horas;terraza;área social,activa,2026-11-13
+P-00192,oficina,venta,Piantini,354000,146,0,terraza;área social,activa,2026-10-29
+P-00193,apartamento,alquiler,Piantini,3990,194,1,gimnasio;parqueo;seguridad 24 horas;área social,activa,2026-11-11
+P-00194,apartamento,venta,Serrallés,179000,91,1,seguridad 24 horas;terraza,activa,2026-10-14
+P-00195,oficina,venta,Bella Vista,222000,101,0,piscina;seguridad 24 horas;terraza,activa,2026-11-17
+P-00196,apartamento,alquiler,Piantini,1990,106,1,ascensor;planta eléctrica;área social,activa,2026-11-13
+P-00197,apartamento,alquiler,Piantini,1830,129,2,ascensor;planta eléctrica;seguridad 24 horas,activa,2026-10-09
+P-00198,casa,venta,Los Prados,221000,176,3,seguridad 24 horas,activa,2026-10-18
+P-00199,apartamento,alquiler,Zona Colonial,670,68,2,terraza,activa,2026-10-20
+P-00200,apartamento,alquiler,Gazcue,1360,136,3,ascensor;parqueo;terraza,activa,2026-11-15
+P-00201,apartamento,alquiler,Los Cacicazgos,2160,138,1,gimnasio;parqueo;piscina;terraza;área social,activa,2026-11-14
+P-00202,casa,alquiler,Evaristo Morales,3080,211,3,ascensor;gimnasio;planta eléctrica;área social,activa,2026-11-06
+P-00203,apartamento,venta,Piantini,335000,125,2,área social,activa,2026-11-24
+P-00204,apartamento,venta,Piantini,342000,115,1,terraza,cerrada,2026-10-19
+P-00205,apartamento,venta,Gazcue,221000,139,2,ascensor,activa,2026-11-03
+P-00206,casa,venta,Serrallés,735000,267,4,gimnasio;piscina,activa,2026-10-26
+P-00207,oficina,venta,Serrallés,376000,139,0,ascensor;gimnasio;seguridad 24 horas;terraza,activa,2026-10-13
+P-00208,apartamento,alquiler,Bella Vista,1550,130,2,ascensor;parqueo;planta eléctrica;seguridad 24 horas;terraza,activa,2026-10-04
+P-00209,apartamento,venta,Los Prados,245000,141,1,gimnasio,activa,2026-10-05
+P-00210,casa,venta,Evaristo Morales,578000,247,2,ascensor;piscina;planta eléctrica;seguridad 24 horas;terraza,activa,2026-10-01
+P-00211,oficina,alquiler,Naco,790,58,0,piscina,cerrada,2026-10-26
+P-00212,apartamento,venta,Bella Vista,226000,122,1,parqueo;seguridad 24 horas;área social,activa,2026-10-19
+P-00213,apartamento,venta,Bella Vista,374000,148,1,parqueo;piscina;seguridad 24 horas,activa,2026-10-03
+P-00214,apartamento,venta,Serrallés,100000,35,2,ascensor;piscina;seguridad 24 horas,cerrada,2026-11-16
+P-00215,oficina,venta,Piantini,464000,135,0,piscina;planta eléctrica;seguridad 24 horas;terraza;área social,cerrada,2026-11-24
+P-00216,apartamento,venta,Mirador Norte,175000,119,1,ascensor;gimnasio;piscina;seguridad 24 horas,activa,2026-10-28
+P-00217,oficina,venta,Arroyo Hondo,237000,96,0,ascensor;gimnasio;planta eléctrica,activa,2026-09-29
+P-00218,apartamento,venta,Los Cacicazgos,242000,84,1,gimnasio,activa,2026-10-05
+P-00219,apartamento,venta,Gazcue,156000,111,1,parqueo;seguridad 24 horas;terraza;área social,activa,2026-10-29
+P-00220,apartamento,venta,Gazcue,148000,99,2,ascensor;piscina,activa,2026-11-08
+P-00221,casa,venta,Ensanche Ozama,263000,243,4,planta eléctrica,activa,2026-11-01
+P-00222,oficina,alquiler,Mirador Norte,1630,154,0,gimnasio;parqueo;piscina;área social,activa,2026-11-15
+P-00223,apartamento,venta,Bella Vista,256000,100,1,parqueo;planta eléctrica,activa,2026-10-24
+P-00224,apartamento,venta,Piantini,205000,67,3,planta eléctrica,activa,2026-11-19
+P-00225,apartamento,alquiler,Mirador Norte,1740,164,2,ascensor;parqueo;piscina;seguridad 24 horas;terraza,activa,2026-10-22
+P-00226,apartamento,venta,Evaristo Morales,269000,126,1,ascensor;gimnasio;parqueo;seguridad 24 horas,activa,2026-10-10
+P-00227,apartamento,venta,Los Cacicazgos,359000,118,2,ascensor;gimnasio;planta eléctrica,activa,2026-10-29
+P-00228,apartamento,venta,Arroyo Hondo,127000,53,1,parqueo;piscina;seguridad 24 horas;terraza;área social,cerrada,2026-10-20
+P-00229,casa,venta,Bella Vista,233000,114,4,parqueo;terraza,activa,2026-10-13
+P-00230,oficina,venta,Zona Colonial,133000,83,0,gimnasio;terraza,activa,2026-10-04
+P-00231,apartamento,alquiler,Mirador Norte,700,61,2,ascensor;planta eléctrica;área social,activa,2026-11-17
+P-00232,apartamento,venta,Piantini,417000,140,1,gimnasio;seguridad 24 horas,cerrada,2026-11-15
+P-00233,apartamento,alquiler,Zona Colonial,1450,124,2,parqueo;piscina;planta eléctrica;seguridad 24 horas;terraza,activa,2026-10-14
+P-00234,apartamento,venta,Zona Colonial,184000,82,1,ascensor;parqueo;piscina;planta eléctrica;terraza,cerrada,2026-10-23
+P-00235,apartamento,venta,Bella Vista,295000,126,3,gimnasio;parqueo,activa,2026-10-26
+P-00236,apartamento,alquiler,Zona Colonial,1410,149,3,ascensor;piscina;seguridad 24 horas;área social,activa,2026-10-17
+P-00237,apartamento,alquiler,Los Prados,670,91,3,terraza,activa,2026-11-10
+P-00238,apartamento,venta,Zona Colonial,93000,47,3,gimnasio;parqueo;piscina;planta eléctrica;terraza,activa,2026-10-11
+P-00239,apartamento,venta,Mirador Norte,138000,103,3,ascensor;gimnasio;planta eléctrica,activa,2026-11-24
+P-00240,apartamento,venta,Naco,417000,165,1,ascensor;parqueo;piscina;terraza,activa,2026-11-04
+P-00241,apartamento,alquiler,Gazcue,1190,116,2,ascensor;parqueo,activa,2026-11-09
+P-00242,casa,venta,Serrallés,329000,132,2,ascensor;gimnasio;seguridad 24 horas;terraza;área social,activa,2026-11-03
+P-00243,apartamento,alquiler,Gazcue,1030,110,3,ascensor;piscina;terraza,activa,2026-10-21
+P-00244,casa,alquiler,Piantini,3160,215,3,gimnasio;piscina;planta eléctrica;seguridad 24 horas;área social,activa,2026-11-07
+P-00245,apartamento,alquiler,Piantini,1770,103,1,gimnasio;piscina;terraza,activa,2026-10-26
+P-00246,local,venta,Bella Vista,284000,146,0,ascensor;terraza;área social,activa,2026-10-16
+P-00247,oficina,venta,Gazcue,101000,73,0,seguridad 24 horas,activa,2026-10-29
+P-00248,local,venta,Evaristo Morales,393000,153,0,área social,cerrada,2026-10-05
+P-00249,apartamento,alquiler,Serrallés,1170,88,1,seguridad 24 horas;área social,activa,2026-10-01
+P-00250,apartamento,alquiler,Naco,2110,144,1,ascensor;gimnasio;piscina;planta eléctrica;terraza,cerrada,2026-10-25
+P-00251,casa,venta,Naco,462000,165,2,ascensor,activa,2026-10-06
+P-00252,apartamento,alquiler,Bella Vista,400,35,1,ascensor;gimnasio;parqueo;piscina;terraza,activa,2026-10-21
+P-00253,apartamento,alquiler,La Esperilla,1380,112,1,planta eléctrica;área social,activa,2026-11-27
+P-00254,casa,alquiler,Los Cacicazgos,1150,93,3,gimnasio;seguridad 24 horas,activa,2026-11-04
+P-00255,apartamento,alquiler,Arroyo Hondo,1540,118,2,parqueo;seguridad 24 horas;terraza,activa,2026-10-15
+P-00256,apartamento,venta,Bella Vista,277000,120,1,gimnasio;parqueo;piscina;seguridad 24 horas;área social,cerrada,2026-11-07
+P-00257,apartamento,venta,Naco,122000,53,1,seguridad 24 horas;área social,activa,2026-10-14
+P-00258,apartamento,venta,Naco,287000,124,3,planta eléctrica;terraza,activa,2026-11-17
+P-00259,apartamento,venta,Evaristo Morales,258000,121,2,gimnasio;planta eléctrica;terraza;área social,activa,2026-11-07
+P-00260,apartamento,alquiler,Zona Colonial,990,93,1,ascensor;planta eléctrica,activa,2026-11-07
+P-00261,apartamento,alquiler,Los Prados,920,128,1,gimnasio;parqueo;piscina;seguridad 24 horas;área social,cerrada,2026-11-18
+P-00262,apartamento,alquiler,Serrallés,1210,91,2,gimnasio;parqueo;piscina;planta eléctrica;seguridad 24 horas,activa,2026-11-19
+P-00263,apartamento,alquiler,Bella Vista,1250,94,1,gimnasio;piscina;planta eléctrica;terraza;área social,activa,2026-10-30
+P-00264,casa,venta,Zona Colonial,262000,153,2,gimnasio;piscina;seguridad 24 horas,activa,2026-11-23
+P-00265,casa,alquiler,Bella Vista,1670,148,3,parqueo,activa,2026-10-30
+P-00266,apartamento,alquiler,Los Prados,1380,132,2,planta eléctrica;seguridad 24 horas;área social,activa,2026-10-11
+P-00267,local,venta,Piantini,255000,98,0,ascensor;piscina;planta eléctrica,activa,2026-10-18
+P-00268,apartamento,alquiler,Naco,1650,96,2,gimnasio;terraza,activa,2026-10-03
+P-00269,apartamento,venta,Naco,236000,85,1,gimnasio;seguridad 24 horas;área social,activa,2026-10-14
+P-00270,apartamento,venta,Bella Vista,215000,101,1,ascensor;piscina;terraza,activa,2026-11-09
+P-00271,apartamento,venta,Los Prados,161000,108,1,piscina,activa,2026-10-01
+P-00272,apartamento,venta,Arroyo Hondo,149000,90,1,piscina;planta eléctrica,activa,2026-10-12
+P-00273,casa,venta,Evaristo Morales,555000,224,2,piscina;terraza,activa,2026-11-23
+P-00274,local,alquiler,Piantini,1860,102,0,gimnasio;seguridad 24 horas,activa,2026-11-14
+P-00275,apartamento,alquiler,Arroyo Hondo,960,103,1,piscina;terraza,activa,2026-11-11
+P-00276,apartamento,venta,Los Prados,166000,139,2,gimnasio;piscina;planta eléctrica;seguridad 24 horas;área social,activa,2026-11-01
+P-00277,apartamento,venta,Evaristo Morales,237000,127,2,gimnasio;seguridad 24 horas,cerrada,2026-11-04
+P-00278,apartamento,venta,Gazcue,183000,104,1,ascensor;gimnasio;piscina;área social,activa,2026-11-02
+P-00279,apartamento,venta,Piantini,372000,117,1,ascensor;gimnasio;terraza;área social,activa,2026-10-27
+P-00280,apartamento,venta,Serrallés,237000,117,2,gimnasio;parqueo;piscina;planta eléctrica;seguridad 24 horas,activa,2026-10-26
+P-00281,apartamento,alquiler,Zona Colonial,670,65,1,gimnasio;parqueo;piscina;planta eléctrica;terraza,cerrada,2026-10-22
+P-00282,oficina,alquiler,Serrallés,1990,159,0,gimnasio;planta eléctrica;terraza,activa,2026-10-27
+P-00283,apartamento,venta,Piantini,467000,136,2,ascensor;piscina;planta eléctrica;área social,activa,2026-10-06
+P-00284,local,alquiler,Zona Colonial,640,57,0,ascensor;gimnasio;parqueo;piscina;terraza,activa,2026-10-23
+P-00285,casa,venta,Los Prados,375000,204,2,planta eléctrica;terraza;área social,activa,2026-10-01
+P-00286,local,venta,Zona Colonial,282000,153,0,ascensor;gimnasio;terraza,activa,2026-11-13
+P-00287,apartamento,alquiler,Piantini,2470,121,2,gimnasio;seguridad 24 horas;área social,cerrada,2026-11-18
+P-00288,apartamento,alquiler,Bella Vista,1410,94,1,parqueo,activa,2026-11-26
+P-00289,apartamento,alquiler,Villa Mella,470,80,3,piscina;área social,activa,2026-11-10
+P-00290,apartamento,venta,Evaristo Morales,176000,82,2,gimnasio;parqueo;planta eléctrica;seguridad 24 horas;área social,activa,2026-11-07
+P-00291,apartamento,alquiler,Ensanche Ozama,210,35,1,ascensor;planta eléctrica;área social,activa,2026-10-19
+P-00292,apartamento,alquiler,Los Cacicazgos,2110,113,2,ascensor;piscina;seguridad 24 horas;terraza,activa,2026-11-09
+P-00293,apartamento,venta,Piantini,194000,56,1,gimnasio;parqueo,activa,2026-10-03
+P-00294,casa,alquiler,Serrallés,3880,249,2,gimnasio;parqueo;piscina;terraza;área social,activa,2026-10-02
+P-00295,apartamento,venta,Naco,274000,110,2,ascensor;gimnasio;planta eléctrica;seguridad 24 horas,cerrada,2026-11-13
+P-00296,apartamento,venta,Los Cacicazgos,98000,35,1,gimnasio;parqueo;área social,activa,2026-10-17
+P-00297,apartamento,venta,Naco,276000,97,1,área social,cerrada,2026-11-08
+P-00298,local,venta,Serrallés,216000,77,0,parqueo;planta eléctrica;seguridad 24 horas;terraza;área social,activa,2026-10-22
+P-00299,local,venta,Naco,322000,109,0,terraza;área social,activa,2026-11-27
+P-00300,apartamento,venta,La Esperilla,277000,116,2,piscina,cerrada,2026-11-02
+P-00301,apartamento,alquiler,Evaristo Morales,1600,106,1,piscina;seguridad 24 horas,activa,2026-10-28
+P-00302,apartamento,venta,Piantini,335000,104,2,área social,activa,2026-10-17
+P-00303,apartamento,alquiler,Piantini,2230,140,1,parqueo;seguridad 24 horas;terraza,activa,2026-11-18
+P-00304,apartamento,alquiler,Evaristo Morales,1630,111,2,gimnasio;planta eléctrica;seguridad 24 horas;terraza;área social,cerrada,2026-10-09
+P-00305,apartamento,venta,La Esperilla,201000,88,1,gimnasio;parqueo;planta eléctrica;seguridad 24 horas;área social,activa,2026-10-13
+P-00306,apartamento,venta,Naco,227000,95,2,ascensor,activa,2026-10-30
+P-00307,apartamento,alquiler,Bella Vista,470,38,3,piscina;seguridad 24 horas;terraza,activa,2026-10-21
+P-00308,local,alquiler,Los Cacicazgos,1600,97,0,gimnasio;piscina;terraza,activa,2026-10-11
+P-00309,apartamento,venta,Serrallés,177000,76,1,piscina;terraza,activa,2026-10-26
+P-00310,apartamento,alquiler,Arroyo Hondo,610,54,1,ascensor;piscina;área social,activa,2026-11-28
+P-00311,apartamento,venta,Naco,330000,116,1,gimnasio;parqueo;piscina;planta eléctrica;área social,activa,2026-11-11
+P-00312,local,venta,Gazcue,91000,64,0,piscina,activa,2026-10-25
+P-00313,apartamento,alquiler,Piantini,2260,129,1,gimnasio,activa,2026-11-28
+P-00314,apartamento,venta,La Esperilla,207000,110,3,ascensor;piscina;terraza;área social,activa,2026-10-14
+P-00315,local,alquiler,Piantini,1250,75,0,gimnasio;piscina;planta eléctrica;seguridad 24 horas,activa,2026-11-01
+P-00316,local,alquiler,Evaristo Morales,1130,78,0,área social,cerrada,2026-09-29
+P-00317,apartamento,alquiler,Bella Vista,1040,93,1,ascensor;parqueo;piscina;planta eléctrica,activa,2026-10-18
+P-00318,apartamento,alquiler,Arroyo Hondo,930,81,1,seguridad 24 horas,cerrada,2026-09-30
+P-00319,apartamento,venta,Bella Vista,208000,99,2,gimnasio;parqueo;piscina;terraza;área social,activa,2026-10-01
+P-00320,casa,venta,Ensanche Ozama,182000,154,2,gimnasio;planta eléctrica,cerrada,2026-09-30
+P-00321,oficina,alquiler,Arroyo Hondo,1560,129,0,planta eléctrica,activa,2026-10-22
+P-00322,casa,venta,Naco,782000,289,2,ascensor;parqueo;seguridad 24 horas,activa,2026-10-24
+P-00323,apartamento,venta,Ensanche Ozama,148000,126,3,parqueo,activa,2026-10-19
+P-00324,apartamento,alquiler,Mirador Norte,1300,116,1,ascensor;piscina,cerrada,2026-10-16
+P-00325,oficina,alquiler,La Esperilla,830,84,0,ascensor;gimnasio;parqueo;piscina;planta eléctrica,activa,2026-11-02
+P-00326,apartamento,venta,Arroyo Hondo,177000,109,1,área social,activa,2026-10-27
+P-00327,apartamento,alquiler,Evaristo Morales,660,64,2,ascensor,activa,2026-10-15
+P-00328,apartamento,venta,Zona Colonial,180000,94,2,ascensor;planta eléctrica;terraza,activa,2026-10-26
+P-00329,casa,alquiler,Naco,3100,212,4,ascensor;piscina;seguridad 24 horas,activa,2026-11-05
+P-00330,apartamento,alquiler,Mirador Norte,940,93,1,parqueo;piscina;planta eléctrica;seguridad 24 horas;área social,activa,2026-11-21
+P-00331,apartamento,venta,Evaristo Morales,243000,108,1,gimnasio;parqueo;área social,cerrada,2026-10-23
+P-00332,apartamento,venta,La Esperilla,204000,97,2,piscina;planta eléctrica;seguridad 24 horas;terraza;área social,cerrada,2026-11-10
+P-00333,casa,venta,La Esperilla,658000,287,3,ascensor;gimnasio;piscina;seguridad 24 horas;área social,activa,2026-10-20
+P-00334,apartamento,venta,Piantini,546000,159,1,piscina;área social,activa,2026-10-12
+P-00335,apartamento,venta,Naco,197000,75,1,planta eléctrica,activa,2026-10-28
+P-00336,apartamento,venta,Gazcue,204000,123,2,ascensor;parqueo;piscina;planta eléctrica;seguridad 24 horas,activa,2026-11-01
+P-00337,casa,venta,Arroyo Hondo,508000,281,2,gimnasio;terraza,activa,2026-11-14
+P-00338,apartamento,venta,Gazcue,233000,153,2,gimnasio;seguridad 24 horas,activa,2026-10-03
+P-00339,apartamento,alquiler,Arroyo Hondo,1660,126,2,ascensor;gimnasio;piscina;planta eléctrica;terraza,activa,2026-11-20
+P-00340,casa,venta,Mirador Norte,201000,121,2,seguridad 24 horas;área social,cerrada,2026-11-19
+P-00341,casa,venta,Ensanche Ozama,107000,118,2,piscina;área social,activa,2026-11-13
+P-00342,local,venta,Los Prados,97000,80,0,ascensor,activa,2026-10-24
+P-00343,apartamento,venta,Serrallés,210000,78,2,seguridad 24 horas,activa,2026-11-28
+P-00344,apartamento,venta,Los Prados,172000,123,1,gimnasio;área social,activa,2026-10-01
+P-00345,oficina,venta,Arroyo Hondo,223000,98,0,gimnasio;parqueo;piscina,activa,2026-10-16
+P-00346,apartamento,alquiler,Serrallés,2150,161,2,piscina;área social,activa,2026-11-26
+P-00347,oficina,venta,Ensanche Ozama,161000,155,0,ascensor;gimnasio;piscina;área social,cerrada,2026-11-27
+P-00348,oficina,alquiler,Mirador Norte,1130,126,0,seguridad 24 horas,activa,2026-11-10
+P-00349,apartamento,alquiler,Piantini,2310,125,2,ascensor;gimnasio,activa,2026-10-04
+P-00350,apartamento,venta,Ensanche Ozama,187000,184,2,ascensor;área social,activa,2026-10-03
+P-00351,oficina,alquiler,Mirador Norte,1090,125,0,gimnasio;piscina;seguridad 24 horas;terraza,activa,2026-10-10
+P-00352,apartamento,alquiler,Bella Vista,1830,123,1,ascensor;piscina;seguridad 24 horas,activa,2026-11-17
+P-00353,apartamento,venta,Mirador Norte,199000,98,1,gimnasio;parqueo;piscina;planta eléctrica;terraza,activa,2026-11-15
+P-00354,local,venta,Mirador Norte,186000,91,0,ascensor;gimnasio;piscina;planta eléctrica,activa,2026-11-03
+P-00355,oficina,alquiler,Piantini,1790,97,0,gimnasio;parqueo;planta eléctrica;seguridad 24 horas;área social,activa,2026-10-27
+P-00356,casa,alquiler,Villa Mella,1010,172,3,ascensor;parqueo;seguridad 24 horas,activa,2026-11-03
+P-00357,apartamento,venta,Piantini,587000,165,1,gimnasio;parqueo;piscina;seguridad 24 horas;terraza,cerrada,2026-10-19
+P-00358,apartamento,venta,Bella Vista,353000,141,1,gimnasio;piscina;planta eléctrica;seguridad 24 horas;terraza,activa,2026-09-29
+P-00359,apartamento,alquiler,Evaristo Morales,2950,202,3,ascensor;terraza,cerrada,2026-11-10
+P-00360,apartamento,alquiler,Los Prados,1360,128,2,ascensor;piscina;planta eléctrica,activa,2026-11-17
+P-00361,casa,venta,Naco,481000,213,2,ascensor;parqueo;piscina;planta eléctrica;terraza,activa,2026-11-25
+P-00362,apartamento,alquiler,Piantini,2740,129,2,parqueo;piscina,activa,2026-10-14
+P-00363,apartamento,venta,Mirador Norte,233000,160,1,parqueo,activa,2026-10-20
+P-00364,apartamento,alquiler,Serrallés,1870,125,1,ascensor;piscina;seguridad 24 horas,activa,2026-10-23
+P-00365,oficina,venta,Naco,546000,192,0,ascensor;parqueo;seguridad 24 horas,cerrada,2026-11-03
+P-00366,apartamento,venta,Naco,264000,111,1,gimnasio;piscina;planta eléctrica,cerrada,2026-11-23
+P-00367,casa,alquiler,Mirador Norte,3630,328,2,parqueo;planta eléctrica,activa,2026-11-04
+P-00368,apartamento,venta,Gazcue,106000,63,1,ascensor;gimnasio;piscina;terraza;área social,activa,2026-11-15
+P-00369,apartamento,venta,Serrallés,252000,100,2,gimnasio;parqueo;piscina;terraza,activa,2026-10-28
+P-00370,casa,venta,Bella Vista,459000,179,4,piscina;seguridad 24 horas;área social,activa,2026-11-21
+P-00371,local,venta,Naco,203000,93,0,ascensor;parqueo;planta eléctrica;seguridad 24 horas;área social,activa,2026-11-06
+P-00372,apartamento,venta,Arroyo Hondo,257000,144,3,parqueo;seguridad 24 horas;terraza,activa,2026-09-30
+P-00373,apartamento,venta,Evaristo Morales,242000,100,3,piscina;planta eléctrica;seguridad 24 horas;terraza,activa,2026-11-10
+P-00374,casa,alquiler,Bella Vista,4070,273,2,gimnasio;parqueo;seguridad 24 horas;terraza,activa,2026-11-07
+P-00375,apartamento,venta,Piantini,514000,144,2,ascensor;gimnasio;piscina;área social,cerrada,2026-10-15
+P-00376,local,venta,Villa Mella,70000,96,0,ascensor;piscina;terraza,cerrada,2026-10-19
+P-00377,apartamento,venta,Naco,278000,108,1,parqueo;piscina,activa,2026-11-03
+P-00378,apartamento,alquiler,Piantini,1930,93,1,área social,cerrada,2026-10-19
+P-00379,apartamento,alquiler,Piantini,2380,131,1,gimnasio;piscina;planta eléctrica;seguridad 24 horas;área social,activa,2026-10-11
+P-00380,apartamento,venta,Zona Colonial,215000,124,1,ascensor;gimnasio;planta eléctrica;área social,activa,2026-11-23
+P-00381,apartamento,venta,Piantini,357000,123,4,parqueo;planta eléctrica;terraza,cerrada,2026-10-31
+P-00382,apartamento,venta,La Esperilla,273000,111,1,ascensor;gimnasio;piscina;seguridad 24 horas;área social,activa,2026-10-07
+P-00383,apartamento,alquiler,Piantini,480,35,3,gimnasio;seguridad 24 horas;terraza;área social,activa,2026-11-06
+P-00384,apartamento,venta,La Esperilla,266000,150,2,ascensor;gimnasio;parqueo;seguridad 24 horas;terraza,activa,2026-10-15
+P-00385,apartamento,venta,Los Cacicazgos,329000,101,1,ascensor;parqueo;piscina;área social,activa,2026-10-01
+P-00386,apartamento,venta,Bella Vista,220000,112,1,terraza,activa,2026-10-07
+P-00387,apartamento,venta,Los Cacicazgos,200000,85,3,piscina;seguridad 24 horas,activa,2026-10-22
+P-00388,apartamento,alquiler,Zona Colonial,1030,100,2,piscina,activa,2026-09-29
+P-00389,oficina,venta,Ensanche Ozama,163000,159,0,gimnasio;parqueo;piscina,cerrada,2026-11-25
+P-00390,apartamento,alquiler,Bella Vista,1640,120,1,ascensor;parqueo;piscina;seguridad 24 horas,activa,2026-11-14
+P-00391,apartamento,alquiler,Zona Colonial,490,43,2,ascensor;parqueo;piscina;planta eléctrica;seguridad 24 horas,cerrada,2026-11-11
+P-00392,apartamento,alquiler,Arroyo Hondo,1050,108,2,ascensor;gimnasio;piscina;terraza;área social,cerrada,2026-10-22
+P-00393,local,alquiler,Piantini,1260,91,0,parqueo,activa,2026-10-20
+P-00394,apartamento,alquiler,Los Prados,1160,124,2,gimnasio;terraza;área social,activa,2026-11-27
+P-00395,apartamento,alquiler,Los Cacicazgos,2480,138,1,parqueo;planta eléctrica,cerrada,2026-10-16
+P-00396,casa,venta,Villa Mella,311000,348,3,ascensor;planta eléctrica;terraza,activa,2026-09-29
+P-00397,apartamento,venta,Bella Vista,280000,134,2,parqueo,activa,2026-11-19
+P-00398,local,venta,Piantini,197000,68,0,ascensor;gimnasio;parqueo;área social,cerrada,2026-10-13
+P-00399,apartamento,venta,Piantini,146000,60,1,piscina;planta eléctrica;seguridad 24 horas;terraza,activa,2026-10-02
+P-00400,oficina,venta,Naco,313000,117,0,ascensor;piscina;planta eléctrica;seguridad 24 horas,activa,2026-11-26
+P-00401,local,alquiler,Gazcue,840,94,0,piscina;planta eléctrica;terraza,cerrada,2026-10-16
+P-00402,apartamento,venta,Naco,292000,129,1,ascensor;parqueo;piscina;terraza;área social,activa,2026-11-25
+P-00403,oficina,venta,Piantini,321000,117,0,gimnasio,activa,2026-10-15
+P-00404,oficina,venta,Gazcue,132000,103,0,gimnasio;terraza,activa,2026-10-04
+P-00405,local,alquiler,Ensanche Ozama,780,113,0,ascensor,activa,2026-11-11
+P-00406,casa,alquiler,Arroyo Hondo,2750,279,1,ascensor;gimnasio;seguridad 24 horas;terraza;área social,activa,2026-11-18
+P-00407,apartamento,venta,Arroyo Hondo,337000,142,1,parqueo,activa,2026-10-28
+P-00408,casa,venta,Los Cacicazgos,746000,240,3,parqueo;planta eléctrica;seguridad 24 horas,activa,2026-11-14
+P-00409,apartamento,venta,Los Prados,175000,120,1,seguridad 24 horas;área social,activa,2026-10-02
+P-00410,apartamento,venta,Evaristo Morales,345000,141,2,ascensor;seguridad 24 horas,activa,2026-11-03
+P-00411,oficina,alquiler,Mirador Norte,1510,131,0,gimnasio;piscina,activa,2026-11-21
+P-00412,oficina,venta,Bella Vista,357000,156,0,gimnasio;piscina;planta eléctrica;terraza;área social,activa,2026-11-23
+P-00413,oficina,alquiler,Los Prados,1120,159,0,ascensor;parqueo;seguridad 24 horas;terraza,activa,2026-10-01
+P-00414,apartamento,venta,Bella Vista,156000,85,2,parqueo;área social,activa,2026-10-19
+P-00415,oficina,alquiler,Piantini,1560,86,0,ascensor;parqueo,activa,2026-11-17
+P-00416,apartamento,venta,Evaristo Morales,404000,155,3,gimnasio;seguridad 24 horas;terraza,activa,2026-10-12
+P-00417,apartamento,alquiler,Mirador Norte,980,122,1,parqueo;planta eléctrica,cerrada,2026-11-28
+P-00418,apartamento,venta,Piantini,376000,120,1,parqueo;piscina;planta eléctrica;seguridad 24 horas,activa,2026-10-25
+P-00419,apartamento,venta,Evaristo Morales,304000,129,2,gimnasio;parqueo;planta eléctrica;área social,activa,2026-10-20
+P-00420,casa,alquiler,Zona Colonial,3660,313,2,ascensor;planta eléctrica;seguridad 24 horas;terraza,activa,2026-10-26
+P-00421,apartamento,venta,Bella Vista,247000,109,2,ascensor;parqueo;piscina;terraza,activa,2026-09-30
+P-00422,apartamento,venta,La Esperilla,257000,120,2,ascensor;área social,activa,2026-10-16
+P-00423,casa,venta,Naco,352000,175,3,parqueo;piscina;seguridad 24 horas;terraza;área social,cerrada,2026-10-06
+P-00424,apartamento,alquiler,Zona Colonial,1220,144,2,gimnasio;parqueo;piscina;seguridad 24 horas;área social,activa,2026-10-11
+P-00425,apartamento,alquiler,Bella Vista,1080,84,2,gimnasio;piscina,cerrada,2026-11-25
+P-00426,apartamento,alquiler,Naco,1530,110,2,ascensor;piscina;área social,cerrada,2026-10-24
+P-00427,oficina,alquiler,La Esperilla,510,40,0,ascensor;seguridad 24 horas;terraza;área social,activa,2026-10-22
+P-00428,apartamento,venta,Ensanche Ozama,110000,98,1,gimnasio;seguridad 24 horas;terraza;área social,activa,2026-11-27
+P-00429,apartamento,venta,Gazcue,141000,86,1,parqueo;piscina;seguridad 24 horas;área social,activa,2026-10-12
+P-00430,apartamento,venta,Piantini,284000,91,1,gimnasio;piscina;seguridad 24 horas;terraza;área social,activa,2026-11-19
+P-00431,oficina,alquiler,Arroyo Hondo,1800,162,0,ascensor;gimnasio;seguridad 24 horas,activa,2026-11-23
+P-00432,apartamento,venta,Arroyo Hondo,164000,70,1,gimnasio;planta eléctrica,activa,2026-10-28
+P-00433,local,alquiler,Evaristo Morales,1070,103,0,gimnasio,activa,2026-10-28
+P-00434,apartamento,venta,Zona Colonial,321000,171,3,ascensor;gimnasio;parqueo,activa,2026-10-26
+P-00435,apartamento,venta,Piantini,334000,102,3,gimnasio;planta eléctrica;terraza,cerrada,2026-10-15
+P-00436,local,alquiler,Gazcue,330,39,0,planta eléctrica;área social,cerrada,2026-11-13
+P-00437,apartamento,alquiler,Naco,1810,115,2,ascensor,activa,2026-10-05
+P-00438,apartamento,venta,Los Cacicazgos,361000,131,2,gimnasio;planta eléctrica;terraza,activa,2026-11-19
+P-00439,apartamento,venta,Bella Vista,291000,149,3,ascensor;piscina,activa,2026-10-01
+P-00440,casa,venta,Piantini,622000,173,2,gimnasio;parqueo;planta eléctrica,cerrada,2026-11-22
+P-00441,casa,venta,Naco,754000,331,3,piscina;terraza;área social,activa,2026-11-22
+P-00442,casa,alquiler,Evaristo Morales,1270,116,3,ascensor;gimnasio;planta eléctrica;seguridad 24 horas;área social,activa,2026-11-25
+P-00443,apartamento,venta,Zona Colonial,155000,99,2,parqueo;piscina;área social,activa,2026-11-16
+P-00444,apartamento,venta,Los Cacicazgos,541000,188,2,gimnasio,activa,2026-10-03
+P-00445,apartamento,alquiler,Evaristo Morales,1490,140,1,gimnasio;parqueo;terraza,activa,2026-10-28
+P-00446,oficina,venta,Mirador Norte,286000,144,0,ascensor;parqueo;seguridad 24 horas;terraza,cerrada,2026-10-26
+P-00447,apartamento,alquiler,Los Cacicazgos,1540,115,1,ascensor;parqueo;planta eléctrica;seguridad 24 horas,activa,2026-11-04
+P-00448,casa,alquiler,Serrallés,4570,286,2,ascensor;parqueo;piscina;planta eléctrica;seguridad 24 horas,activa,2026-10-23
+P-00449,apartamento,venta,Piantini,245000,67,2,ascensor;seguridad 24 horas,activa,2026-11-16
+P-00450,apartamento,alquiler,Naco,2720,165,1,gimnasio;parqueo;planta eléctrica;área social,activa,2026-10-14
+P-00451,apartamento,alquiler,Naco,2850,180,2,ascensor;parqueo;planta eléctrica;seguridad 24 horas;área social,activa,2026-11-27
+P-00452,casa,venta,Naco,784000,379,3,ascensor;parqueo;planta eléctrica;terraza,activa,2026-10-02
+P-00453,casa,alquiler,Naco,2540,164,4,ascensor;parqueo;seguridad 24 horas;terraza;área social,activa,2026-11-15
+P-00454,local,alquiler,Arroyo Hondo,1230,87,0,planta eléctrica,activa,2026-11-08
+P-00455,local,alquiler,Gazcue,730,70,0,ascensor;área social,activa,2026-10-26
+P-00456,oficina,venta,Bella Vista,420000,192,0,parqueo;terraza,activa,2026-11-14
+P-00457,casa,venta,Los Cacicazgos,775000,283,3,piscina;terraza,activa,2026-10-22
+P-00458,local,venta,Mirador Norte,47000,35,0,gimnasio;seguridad 24 horas,cerrada,2026-09-30
+P-00459,local,venta,Ensanche Ozama,98000,86,0,parqueo;planta eléctrica;seguridad 24 horas;terraza,activa,2026-11-11
+P-00460,local,venta,Piantini,443000,139,0,ascensor;gimnasio;piscina;planta eléctrica;terraza,cerrada,2026-11-03
+P-00461,casa,venta,Villa Mella,175000,259,1,ascensor;gimnasio;seguridad 24 horas;terraza,activa,2026-10-27
+P-00462,apartamento,venta,La Esperilla,343000,145,2,gimnasio;planta eléctrica;seguridad 24 horas;terraza;área social,activa,2026-11-23
+P-00463,casa,venta,Los Prados,384000,264,3,gimnasio;parqueo;planta eléctrica;área social,activa,2026-11-09
+P-00464,apartamento,venta,Naco,405000,148,1,parqueo,activa,2026-11-08
+P-00465,apartamento,alquiler,Bella Vista,1250,107,1,ascensor;planta eléctrica;área social,activa,2026-10-19
+P-00466,apartamento,alquiler,Evaristo Morales,1620,111,2,parqueo;piscina;terraza;área social,activa,2026-10-05
+P-00467,casa,venta,Zona Colonial,392000,225,4,ascensor;gimnasio;parqueo;piscina;área social,activa,2026-11-28
+P-00468,apartamento,venta,Naco,211000,106,1,ascensor;gimnasio;parqueo;planta eléctrica;terraza,activa,2026-11-24
+P-00469,apartamento,alquiler,Piantini,1660,97,1,parqueo;piscina;planta eléctrica,activa,2026-10-17
+P-00470,casa,venta,Arroyo Hondo,84000,35,3,ascensor;parqueo;seguridad 24 horas;terraza,activa,2026-10-17
+P-00471,oficina,alquiler,Gazcue,1850,177,0,planta eléctrica;seguridad 24 horas;terraza,activa,2026-10-10
+P-00472,casa,alquiler,Naco,2550,153,2,gimnasio;parqueo;planta eléctrica;seguridad 24 horas;área social,activa,2026-11-20
+P-00473,apartamento,alquiler,Piantini,1230,58,3,terraza;área social,activa,2026-10-22
+P-00474,casa,venta,Naco,596000,220,2,planta eléctrica;área social,activa,2026-10-27
+P-00475,apartamento,alquiler,Zona Colonial,1400,149,2,gimnasio;planta eléctrica;terraza;área social,activa,2026-10-31
+P-00476,apartamento,alquiler,Ensanche Ozama,370,63,1,planta eléctrica;terraza,activa,2026-10-09
+P-00477,apartamento,alquiler,Arroyo Hondo,1030,99,1,gimnasio;parqueo;piscina;seguridad 24 horas,activa,2026-11-10
+P-00478,apartamento,alquiler,Serrallés,1820,159,1,ascensor;seguridad 24 horas,activa,2026-10-13
+P-00479,apartamento,venta,Piantini,348000,108,1,área social,activa,2026-10-28
+P-00480,local,venta,Piantini,275000,92,0,ascensor;gimnasio;piscina;seguridad 24 horas;terraza,activa,2026-11-23
+P-00481,local,venta,Naco,353000,119,0,parqueo,activa,2026-10-31
+P-00482,oficina,venta,Piantini,390000,108,0,parqueo;seguridad 24 horas;terraza,activa,2026-11-06
+P-00483,apartamento,alquiler,Los Cacicazgos,1750,123,1,planta eléctrica,activa,2026-09-30
+P-00484,apartamento,venta,Los Cacicazgos,325000,111,2,ascensor;planta eléctrica,activa,2026-10-05
+P-00485,casa,venta,Gazcue,410000,234,1,ascensor;parqueo;planta eléctrica;seguridad 24 horas;terraza,cerrada,2026-10-17
+P-00486,apartamento,venta,Evaristo Morales,136000,64,1,gimnasio,activa,2026-10-28
+P-00487,oficina,alquiler,Ensanche Ozama,1020,153,0,planta eléctrica;seguridad 24 horas,cerrada,2026-10-18
+P-00488,casa,alquiler,Los Cacicazgos,2520,164,2,terraza,activa,2026-10-13
+P-00489,casa,venta,Evaristo Morales,250000,135,3,ascensor;planta eléctrica;seguridad 24 horas;área social,cerrada,2026-11-09
+P-00490,apartamento,venta,Gazcue,196000,116,1,gimnasio;terraza,activa,2026-11-16
+P-00491,apartamento,alquiler,Serrallés,1980,123,2,planta eléctrica,activa,2026-09-30
+P-00492,local,venta,Piantini,301000,107,0,piscina,activa,2026-10-01
+P-00493,oficina,alquiler,Piantini,2130,110,0,gimnasio;parqueo;piscina;terraza,activa,2026-10-17
+P-00494,apartamento,alquiler,Evaristo Morales,1240,98,2,gimnasio;terraza,activa,2026-10-01
+P-00495,apartamento,venta,Piantini,90000,35,2,ascensor;gimnasio;piscina,activa,2026-10-10
+P-00496,oficina,alquiler,Bella Vista,1300,110,0,gimnasio;parqueo;seguridad 24 horas;terraza,activa,2026-10-29
+P-00497,apartamento,venta,Mirador Norte,131000,78,1,ascensor;piscina;seguridad 24 horas,activa,2026-10-29
+P-00498,apartamento,alquiler,Piantini,1440,81,1,gimnasio;parqueo;planta eléctrica;seguridad 24 horas;terraza,activa,2026-11-12
+P-00499,apartamento,venta,Bella Vista,239000,113,2,gimnasio;planta eléctrica;seguridad 24 horas;área social,activa,2026-10-27
+P-00500,local,alquiler,Naco,950,70,0,seguridad 24 horas;terraza,activa,2026-10-08
+P-00501,oficina,venta,Arroyo Hondo,288000,121,0,ascensor;planta eléctrica;seguridad 24 horas;terraza,activa,2026-11-26
+P-00502,apartamento,venta,Evaristo Morales,149000,81,2,ascensor;gimnasio;parqueo;área social,activa,2026-10-29
+P-00503,apartamento,alquiler,Serrallés,1180,84,1,ascensor;parqueo;planta eléctrica,cerrada,2026-11-22
+P-00504,apartamento,venta,Piantini,354000,130,1,ascensor;gimnasio;planta eléctrica;seguridad 24 horas;terraza,activa,2026-11-14
+P-00505,casa,venta,Zona Colonial,239000,116,3,piscina;planta eléctrica,activa,2026-10-13
+P-00506,apartamento,venta,Piantini,390000,127,4,gimnasio;parqueo;piscina;terraza;área social,activa,2026-10-26
+P-00507,apartamento,venta,Los Cacicazgos,463000,145,2,ascensor;gimnasio;parqueo;seguridad 24 horas;terraza,activa,2026-10-24
+P-00508,local,venta,Piantini,128000,35,0,parqueo,activa,2026-10-28
+P-00509,apartamento,venta,Naco,269000,97,2,ascensor;gimnasio;parqueo;piscina;planta eléctrica,activa,2026-10-12
+P-00510,apartamento,alquiler,Gazcue,990,111,2,gimnasio;parqueo;piscina;terraza,activa,2026-10-27
+P-00511,casa,alquiler,Ensanche Ozama,390,65,2,gimnasio;parqueo;seguridad 24 horas,activa,2026-11-07
+P-00512,apartamento,alquiler,Naco,700,48,1,ascensor;planta eléctrica;terraza;área social,cerrada,2026-11-01
+P-00513,casa,venta,Naco,631000,252,3,parqueo;seguridad 24 horas;terraza;área social,activa,2026-11-24
+P-00514,local,venta,Evaristo Morales,77000,35,0,gimnasio;parqueo;piscina;seguridad 24 horas;área social,activa,2026-10-21
+P-00515,apartamento,alquiler,Zona Colonial,1050,95,1,gimnasio;planta eléctrica;terraza,activa,2026-10-02
+P-00516,apartamento,venta,Zona Colonial,222000,139,1,gimnasio;piscina;seguridad 24 horas;área social,activa,2026-10-16
+P-00517,casa,alquiler,Mirador Norte,1190,108,3,gimnasio;piscina;planta eléctrica,cerrada,2026-11-20
+P-00518,apartamento,venta,Los Cacicazgos,263000,120,2,área social,activa,2026-11-22
+P-00519,oficina,venta,Mirador Norte,203000,135,0,ascensor;parqueo;planta eléctrica;seguridad 24 horas,activa,2026-09-30
+P-00520,casa,venta,Zona Colonial,461000,212,1,ascensor;gimnasio;planta eléctrica;terraza;área social,activa,2026-11-14
+P-00521,apartamento,venta,Serrallés,176000,91,1,área social,activa,2026-10-18
+P-00522,local,alquiler,Piantini,810,39,0,parqueo,activa,2026-11-02
+P-00523,apartamento,alquiler,Los Cacicazgos,1110,74,1,planta eléctrica;seguridad 24 horas,cerrada,2026-10-29
+P-00524,casa,alquiler,La Esperilla,3710,317,2,ascensor;gimnasio;planta eléctrica;seguridad 24 horas,activa,2026-11-26
+P-00525,apartamento,venta,Mirador Norte,168000,119,1,ascensor;área social,activa,2026-11-16
+P-00526,oficina,venta,Evaristo Morales,368000,139,0,seguridad 24 horas;área social,activa,2026-10-26
+P-00527,apartamento,venta,Los Cacicazgos,331000,142,1,parqueo;piscina;terraza;área social,activa,2026-11-05
+P-00528,oficina,alquiler,Los Prados,1080,144,0,ascensor;parqueo;área social,cerrada,2026-11-24
+P-00529,apartamento,venta,Evaristo Morales,204000,111,1,área social,activa,2026-11-13
+P-00530,local,alquiler,Piantini,1080,57,0,gimnasio;piscina;planta eléctrica,activa,2026-11-23
+P-00531,apartamento,venta,Villa Mella,82000,84,3,gimnasio;seguridad 24 horas;área social,cerrada,2026-10-19
+P-00532,local,venta,Naco,237000,89,0,gimnasio;piscina;planta eléctrica;terraza;área social,activa,2026-09-30
+P-00533,casa,alquiler,Ensanche Ozama,1840,274,3,parqueo;piscina;planta eléctrica;área social,activa,2026-11-28
+P-00534,apartamento,alquiler,Zona Colonial,1580,140,2,gimnasio;planta eléctrica,activa,2026-11-11
+P-00535,apartamento,venta,Serrallés,147000,75,3,piscina;seguridad 24 horas;área social,activa,2026-10-17
+P-00536,local,alquiler,Gazcue,650,79,0,piscina;planta eléctrica,activa,2026-11-16
+P-00537,casa,venta,Serrallés,409000,190,1,parqueo;planta eléctrica,activa,2026-11-25
+P-00538,apartamento,venta,Los Cacicazgos,260000,84,2,ascensor;parqueo;terraza,activa,2026-09-29
+P-00539,oficina,venta,La Esperilla,281000,175,0,ascensor;parqueo;piscina;terraza;área social,cerrada,2026-11-05
+P-00540,apartamento,venta,Evaristo Morales,388000,151,1,ascensor;terraza,activa,2026-11-01
+P-00541,apartamento,venta,Villa Mella,70000,104,1,área social,activa,2026-11-01
+P-00542,apartamento,venta,Zona Colonial,295000,137,1,ascensor,activa,2026-11-11
+P-00543,local,venta,Naco,220000,102,0,gimnasio;piscina;área social,activa,2026-11-16
+P-00544,apartamento,alquiler,La Esperilla,2500,233,3,ascensor;gimnasio;planta eléctrica;terraza;área social,cerrada,2026-11-08
+P-00545,apartamento,venta,Arroyo Hondo,191000,110,1,gimnasio;parqueo;planta eléctrica;terraza,activa,2026-10-29
+P-00546,local,venta,Gazcue,167000,124,0,ascensor;gimnasio;parqueo;seguridad 24 horas;área social,activa,2026-11-25
+P-00547,apartamento,alquiler,Evaristo Morales,1040,90,2,área social,activa,2026-11-23
+P-00548,apartamento,alquiler,Serrallés,1080,72,1,planta eléctrica;seguridad 24 horas,activa,2026-11-27
+P-00549,apartamento,alquiler,Gazcue,610,82,2,piscina;planta eléctrica;seguridad 24 horas;terraza;área social,activa,2026-10-12
+P-00550,apartamento,venta,Gazcue,142000,108,1,planta eléctrica;terraza,cerrada,2026-10-27
+P-00551,casa,venta,Zona Colonial,392000,217,2,ascensor;gimnasio;parqueo;área social,cerrada,2026-10-29
+P-00552,apartamento,venta,Arroyo Hondo,447000,190,1,seguridad 24 horas;área social,activa,2026-11-18
+P-00553,casa,venta,La Esperilla,573000,277,2,gimnasio;seguridad 24 horas;terraza;área social,activa,2026-10-06
+P-00554,apartamento,venta,Arroyo Hondo,232000,97,1,ascensor;parqueo;piscina;planta eléctrica,activa,2026-11-11
+P-00555,apartamento,alquiler,Bella Vista,1360,99,1,ascensor,activa,2026-10-11
+P-00556,casa,venta,Arroyo Hondo,422000,176,1,gimnasio;planta eléctrica;seguridad 24 horas;terraza;área social,activa,2026-10-12
+P-00557,apartamento,alquiler,Bella Vista,2090,176,1,terraza,activa,2026-10-08
+P-00558,apartamento,alquiler,Zona Colonial,1050,116,2,ascensor;parqueo;planta eléctrica;seguridad 24 horas;área social,cerrada,2026-11-06
+P-00559,apartamento,alquiler,Naco,1870,110,1,gimnasio;parqueo;seguridad 24 horas,activa,2026-10-12
+P-00560,apartamento,venta,Naco,308000,102,1,parqueo;piscina;planta eléctrica,activa,2026-11-16
+P-00561,casa,alquiler,Bella Vista,2530,193,4,ascensor;gimnasio;terraza,cerrada,2026-10-29
+P-00562,apartamento,alquiler,Evaristo Morales,1600,118,1,gimnasio;piscina;planta eléctrica;área social,activa,2026-10-16
+P-00563,oficina,venta,Bella Vista,271000,157,0,gimnasio;parqueo;piscina;seguridad 24 horas;área social,activa,2026-10-08
+P-00564,local,venta,Piantini,279000,98,0,ascensor;seguridad 24 horas;área social,cerrada,2026-10-17
+P-00565,casa,venta,Piantini,767000,264,2,gimnasio;piscina,activa,2026-11-02
+P-00566,local,venta,Gazcue,134000,90,0,gimnasio;piscina;planta eléctrica;seguridad 24 horas,activa,2026-10-03
+P-00567,apartamento,venta,Piantini,298000,83,1,seguridad 24 horas,activa,2026-11-03
+P-00568,apartamento,venta,Serrallés,175000,92,2,parqueo;seguridad 24 horas;área social,activa,2026-10-22
+P-00569,apartamento,venta,Naco,71000,35,2,ascensor;piscina;planta eléctrica,cerrada,2026-10-08
+P-00570,apartamento,venta,Arroyo Hondo,249000,102,1,ascensor;gimnasio;piscina;planta eléctrica;seguridad 24 horas,activa,2026-10-24
+P-00571,apartamento,alquiler,Mirador Norte,720,67,2,seguridad 24 horas;terraza,activa,2026-10-21
+P-00572,local,venta,Piantini,183000,75,0,piscina,activa,2026-10-25
+P-00573,apartamento,alquiler,Piantini,2310,151,2,planta eléctrica,activa,2026-11-11
+P-00574,local,venta,Bella Vista,250000,109,0,planta eléctrica;terraza,cerrada,2026-11-21
+P-00575,apartamento,alquiler,Piantini,3010,154,2,gimnasio;parqueo;piscina,activa,2026-11-12
+P-00576,casa,venta,Piantini,1008000,277,3,gimnasio;parqueo;piscina;seguridad 24 horas;terraza,activa,2026-10-12
+P-00577,apartamento,venta,La Esperilla,146000,83,1,piscina;planta eléctrica;área social,cerrada,2026-11-28
+P-00578,oficina,alquiler,Zona Colonial,1550,121,0,ascensor;gimnasio;planta eléctrica;seguridad 24 horas,activa,2026-11-03
+P-00579,apartamento,alquiler,Los Prados,1370,142,1,ascensor;seguridad 24 horas,activa,2026-10-03
+P-00580,oficina,alquiler,La Esperilla,1640,116,0,piscina;área social,activa,2026-10-25
+P-00581,local,venta,Piantini,126000,51,0,ascensor;gimnasio;planta eléctrica;terraza,activa,2026-11-10
+P-00582,apartamento,alquiler,Ensanche Ozama,730,125,2,parqueo,activa,2026-10-23
+P-00583,apartamento,alquiler,Ensanche Ozama,410,75,3,gimnasio;piscina;planta eléctrica,activa,2026-10-30
+P-00584,local,venta,Mirador Norte,199000,114,0,planta eléctrica,activa,2026-10-18
+P-00585,casa,venta,Serrallés,405000,187,1,ascensor;planta eléctrica;terraza;área social,activa,2026-11-05
+P-00586,apartamento,alquiler,Arroyo Hondo,1170,88,1,gimnasio;planta eléctrica;seguridad 24 horas,activa,2026-11-10
+P-00587,apartamento,venta,Evaristo Morales,159000,65,2,área social,activa,2026-10-16
+P-00588,apartamento,venta,Naco,321000,144,2,ascensor;parqueo;terraza,activa,2026-11-04
+P-00589,local,venta,Los Prados,135000,108,0,área social,activa,2026-11-03
+P-00590,apartamento,venta,Piantini,262000,90,1,gimnasio;planta eléctrica;terraza;área social,activa,2026-10-10
+P-00591,casa,alquiler,Villa Mella,1300,224,3,terraza,cerrada,2026-10-20
+P-00592,oficina,venta,Piantini,348000,109,0,gimnasio;piscina;planta eléctrica;terraza,activa,2026-10-02
+P-00593,casa,alquiler,Piantini,2100,139,2,planta eléctrica;terraza;área social,activa,2026-10-27
+P-00594,oficina,alquiler,Evaristo Morales,1790,137,0,ascensor;gimnasio;parqueo;seguridad 24 horas,activa,2026-10-06
+P-00595,apartamento,venta,Arroyo Hondo,82000,38,1,ascensor;parqueo;planta eléctrica;seguridad 24 horas,activa,2026-10-19
+P-00596,apartamento,venta,Gazcue,166000,122,3,parqueo;planta eléctrica;terraza,activa,2026-11-19
+P-00597,casa,alquiler,Naco,2910,193,4,gimnasio,activa,2026-11-20
+P-00598,local,alquiler,Mirador Norte,660,56,0,ascensor,activa,2026-10-02
+P-00599,apartamento,venta,Los Cacicazgos,234000,94,1,área social,cerrada,2026-11-17
+P-00600,apartamento,alquiler,Evaristo Morales,2020,168,1,planta eléctrica;seguridad 24 horas,activa,2026-11-04
+P-00601,apartamento,alquiler,Piantini,3080,158,2,parqueo;seguridad 24 horas;terraza,activa,2026-11-13
+P-00602,oficina,alquiler,Evaristo Morales,1240,81,0,parqueo;planta eléctrica;terraza;área social,activa,2026-10-07
+P-00603,apartamento,alquiler,Evaristo Morales,1430,130,1,ascensor;piscina;planta eléctrica;seguridad 24 horas,activa,2026-11-04
+P-00604,local,alquiler,Evaristo Morales,1270,107,0,ascensor;piscina;área social,activa,2026-11-27
+P-00605,apartamento,alquiler,Gazcue,810,88,2,parqueo,activa,2026-11-22
+P-00606,apartamento,venta,Piantini,323000,97,1,área social,activa,2026-10-16
+P-00607,local,venta,Gazcue,180000,118,0,ascensor;piscina;seguridad 24 horas,cerrada,2026-10-16
+P-00608,casa,venta,Evaristo Morales,376000,210,4,ascensor;gimnasio;parqueo;piscina;seguridad 24 horas,activa,2026-10-01
+P-00609,casa,venta,Arroyo Hondo,562000,247,3,área social,activa,2026-11-18
+P-00610,oficina,alquiler,Los Prados,1400,158,0,ascensor;piscina;planta eléctrica;seguridad 24 horas;terraza,activa,2026-11-09
+P-00611,apartamento,venta,Piantini,337000,92,1,gimnasio;parqueo;piscina;planta eléctrica;área social,activa,2026-10-04
+P-00612,local,venta,Serrallés,140000,74,0,ascensor;parqueo;piscina;seguridad 24 horas,activa,2026-10-24
+P-00613,apartamento,alquiler,Arroyo Hondo,1150,102,1,área social,activa,2026-11-05
+P-00614,apartamento,alquiler,Piantini,2390,144,1,piscina;área social,activa,2026-11-26
+P-00615,oficina,venta,Piantini,237000,67,0,ascensor;gimnasio;terraza;área social,cerrada,2026-10-29
+P-00616,apartamento,alquiler,Naco,610,49,1,ascensor,activa,2026-11-08
+P-00617,oficina,venta,Los Prados,143000,102,0,ascensor;parqueo;piscina;planta eléctrica,activa,2026-11-04
+P-00618,apartamento,venta,Naco,176000,62,2,ascensor;piscina;seguridad 24 horas;terraza;área social,cerrada,2026-09-30
+P-00619,apartamento,venta,Gazcue,118000,98,2,gimnasio;piscina;seguridad 24 horas;área social,cerrada,2026-11-02
+P-00620,oficina,venta,Naco,498000,169,0,ascensor;gimnasio;seguridad 24 horas,activa,2026-10-17
+P-00621,apartamento,alquiler,Gazcue,620,66,1,gimnasio;piscina;seguridad 24 horas;terraza,activa,2026-10-05
+P-00622,apartamento,venta,Piantini,518000,153,1,piscina;planta eléctrica,cerrada,2026-10-08
+P-00623,apartamento,venta,Serrallés,414000,157,1,ascensor;gimnasio;piscina;terraza,activa,2026-10-01
+P-00624,apartamento,venta,Mirador Norte,92000,45,1,ascensor;parqueo,activa,2026-11-14
+P-00625,apartamento,venta,Evaristo Morales,234000,88,1,ascensor;parqueo;seguridad 24 horas,activa,2026-10-02
+P-00626,apartamento,alquiler,Naco,2410,136,2,piscina;seguridad 24 horas,activa,2026-11-13
+P-00627,apartamento,venta,Gazcue,137000,74,2,planta eléctrica;área social,activa,2026-11-01
+P-00628,apartamento,alquiler,Gazcue,590,67,1,piscina,cerrada,2026-10-01
+P-00629,apartamento,alquiler,Evaristo Morales,590,58,2,ascensor;gimnasio;seguridad 24 horas;terraza;área social,activa,2026-10-18
+P-00630,apartamento,alquiler,Los Cacicazgos,2600,153,3,ascensor;planta eléctrica;área social,activa,2026-10-09
+P-00631,apartamento,venta,Bella Vista,263000,104,2,gimnasio;planta eléctrica;seguridad 24 horas;terraza;área social,activa,2026-11-24
+P-00632,apartamento,venta,Piantini,501000,145,1,gimnasio,activa,2026-11-22
+P-00633,apartamento,alquiler,Bella Vista,730,48,1,ascensor;gimnasio;planta eléctrica;área social,activa,2026-10-31
+P-00634,apartamento,alquiler,Piantini,1120,59,1,gimnasio;piscina;planta eléctrica;seguridad 24 horas;terraza,activa,2026-11-09
+P-00635,apartamento,alquiler,Zona Colonial,1240,95,1,piscina,activa,2026-10-31
+P-00636,apartamento,venta,Naco,210000,105,1,gimnasio;parqueo;planta eléctrica,activa,2026-10-29
+P-00637,casa,venta,Bella Vista,793000,319,3,piscina;terraza,activa,2026-11-25
+P-00638,apartamento,alquiler,Bella Vista,690,61,2,ascensor;gimnasio;terraza;área social,activa,2026-11-12
+P-00639,apartamento,alquiler,La Esperilla,1070,114,2,parqueo;planta eléctrica;área social,activa,2026-10-23
+P-00640,apartamento,venta,Ensanche Ozama,105000,107,1,gimnasio;seguridad 24 horas,activa,2026-11-09
+P-00641,oficina,alquiler,Los Prados,1390,138,0,ascensor;parqueo;área social,activa,2026-11-22
+P-00642,casa,alquiler,Zona Colonial,2210,195,2,gimnasio;piscina;seguridad 24 horas,activa,2026-10-13
+P-00643,oficina,venta,Bella Vista,255000,143,0,gimnasio;parqueo;seguridad 24 horas;terraza;área social,activa,2026-10-17
+P-00644,apartamento,alquiler,Piantini,2340,135,2,ascensor;área social,activa,2026-11-03
+P-00645,apartamento,venta,Evaristo Morales,251000,142,1,piscina,activa,2026-11-19
+P-00646,local,alquiler,Bella Vista,1360,123,0,ascensor;gimnasio;parqueo;seguridad 24 horas,cerrada,2026-11-18
+P-00647,apartamento,alquiler,Arroyo Hondo,1730,123,1,área social,activa,2026-10-10
+P-00648,oficina,venta,Arroyo Hondo,194000,85,0,ascensor,cerrada,2026-10-11
+P-00649,local,venta,Naco,218000,72,0,parqueo;planta eléctrica;seguridad 24 horas;terraza;área social,activa,2026-10-16
+P-00650,apartamento,venta,Zona Colonial,111000,63,1,gimnasio;piscina;terraza;área social,activa,2026-10-07
+P-00651,apartamento,alquiler,Gazcue,870,98,1,ascensor;piscina;planta eléctrica;terraza;área social,activa,2026-10-17
+P-00652,casa,alquiler,Naco,3600,252,3,ascensor;gimnasio;piscina;planta eléctrica;seguridad 24 horas,activa,2026-10-03
+P-00653,casa,venta,Gazcue,238000,153,2,parqueo;planta eléctrica;terraza,activa,2026-11-12
+P-00654,apartamento,venta,Piantini,443000,141,2,gimnasio;parqueo;planta eléctrica;seguridad 24 horas,activa,2026-11-25
+P-00655,apartamento,alquiler,Naco,920,75,1,ascensor;parqueo;piscina;seguridad 24 horas;área social,activa,2026-10-01
+P-00656,apartamento,venta,Arroyo Hondo,184000,112,2,ascensor;gimnasio;seguridad 24 horas;área social,activa,2026-10-28
+P-00657,apartamento,venta,Arroyo Hondo,254000,133,3,piscina;planta eléctrica,activa,2026-11-03
+P-00658,casa,venta,Piantini,861000,311,1,ascensor;gimnasio;parqueo;piscina;terraza,cerrada,2026-10-03
+P-00659,apartamento,venta,Serrallés,252000,93,3,gimnasio;piscina;terraza,activa,2026-10-24
+P-00660,local,venta,Gazcue,171000,142,0,gimnasio;parqueo;planta eléctrica;área social,cerrada,2026-10-28
+P-00661,oficina,alquiler,Naco,2360,162,0,ascensor;gimnasio;piscina;seguridad 24 horas,activa,2026-11-17
+P-00662,casa,alquiler,Piantini,4930,328,3,planta eléctrica,activa,2026-11-28
+P-00663,apartamento,alquiler,Gazcue,1620,158,1,ascensor;gimnasio;parqueo;piscina;seguridad 24 horas,activa,2026-10-14
+P-00664,apartamento,venta,Piantini,289000,107,1,piscina,cerrada,2026-10-11
+P-00665,casa,venta,Villa Mella,213000,258,3,ascensor;piscina;planta eléctrica;área social,activa,2026-11-25
+P-00666,apartamento,venta,Bella Vista,129000,55,3,ascensor;parqueo;piscina;área social,activa,2026-10-14
+P-00667,oficina,venta,Los Cacicazgos,361000,127,0,gimnasio;seguridad 24 horas,activa,2026-11-16
+P-00668,apartamento,alquiler,Piantini,1280,72,2,terraza,activa,2026-11-04
+P-00669,oficina,alquiler,Serrallés,2420,170,0,ascensor;piscina;planta eléctrica;terraza;área social,cerrada,2026-11-15
+P-00670,casa,venta,Naco,782000,279,2,ascensor;gimnasio;piscina;planta eléctrica;seguridad 24 horas,activa,2026-11-28
+P-00671,apartamento,venta,La Esperilla,344000,147,1,ascensor;gimnasio;terraza;área social,activa,2026-10-27
+P-00672,casa,venta,Serrallés,484000,216,3,ascensor;piscina;seguridad 24 horas;terraza;área social,activa,2026-10-19
+P-00673,apartamento,alquiler,Zona Colonial,520,49,2,piscina;terraza,activa,2026-11-03
+P-00674,apartamento,venta,Bella Vista,76000,35,1,parqueo;piscina;seguridad 24 horas,activa,2026-10-16
+P-00675,apartamento,alquiler,Gazcue,930,120,1,ascensor;planta eléctrica;área social,activa,2026-10-19
+P-00676,apartamento,alquiler,Los Prados,460,56,1,ascensor;seguridad 24 horas;terraza,activa,2026-10-04
+P-00677,apartamento,alquiler,Evaristo Morales,1060,94,1,gimnasio;piscina;terraza,activa,2026-10-24
+P-00678,apartamento,venta,Serrallés,154000,69,1,ascensor;parqueo;seguridad 24 horas;terraza;área social,activa,2026-09-30
+P-00679,apartamento,alquiler,Gazcue,910,91,2,piscina,activa,2026-10-20
+P-00680,local,alquiler,Arroyo Hondo,1320,114,0,área social,activa,2026-11-02
+P-00681,apartamento,alquiler,Gazcue,1200,137,1,gimnasio;parqueo;piscina,activa,2026-09-30
+P-00682,apartamento,alquiler,Naco,2430,149,3,ascensor;gimnasio,activa,2026-10-11
+P-00683,apartamento,alquiler,Piantini,990,62,2,área social,activa,2026-10-02
+P-00684,apartamento,venta,Bella Vista,134000,65,1,parqueo;piscina;terraza;área social,activa,2026-11-18
+P-00685,apartamento,venta,Zona Colonial,59000,40,1,ascensor;parqueo;piscina;seguridad 24 horas;terraza,activa,2026-11-01
+P-00686,apartamento,alquiler,Piantini,1250,72,2,parqueo;piscina;seguridad 24 horas,activa,2026-10-28
+P-00687,apartamento,alquiler,Bella Vista,700,53,2,ascensor;piscina;terraza,activa,2026-10-20
+P-00688,apartamento,alquiler,Gazcue,550,57,1,piscina;seguridad 24 horas,activa,2026-10-28
+P-00689,apartamento,venta,Arroyo Hondo,193000,112,1,ascensor;gimnasio;área social,activa,2026-11-16
+P-00690,apartamento,venta,Bella Vista,226000,116,1,parqueo;piscina;seguridad 24 horas,activa,2026-11-26
+P-00691,local,venta,Zona Colonial,299000,141,0,seguridad 24 horas,activa,2026-11-06
+P-00692,oficina,alquiler,Evaristo Morales,1230,114,0,área social,activa,2026-11-15
+P-00693,apartamento,venta,Gazcue,52000,35,3,parqueo;planta eléctrica,activa,2026-11-09
+P-00694,apartamento,venta,Zona Colonial,74000,47,2,ascensor;gimnasio,cerrada,2026-11-12
+P-00695,apartamento,alquiler,Ensanche Ozama,650,99,1,ascensor;parqueo;piscina;planta eléctrica;área social,activa,2026-10-10
+P-00696,apartamento,venta,Evaristo Morales,164000,85,2,parqueo,activa,2026-11-18
+P-00697,oficina,venta,Bella Vista,315000,122,0,ascensor;terraza;área social,activa,2026-10-03
+P-00698,apartamento,venta,Piantini,230000,74,1,parqueo;planta eléctrica;área social,activa,2026-10-03
+P-00699,local,venta,Los Cacicazgos,272000,90,0,parqueo,activa,2026-10-14
+P-00700,casa,venta,Evaristo Morales,466000,197,2,ascensor;gimnasio;parqueo;planta eléctrica;seguridad 24 horas,activa,2026-10-04
+P-00701,apartamento,venta,Naco,298000,108,1,planta eléctrica,activa,2026-11-13
+P-00702,apartamento,venta,La Esperilla,341000,170,4,planta eléctrica,activa,2026-10-17
+P-00703,apartamento,venta,Los Prados,210000,144,1,gimnasio;terraza,activa,2026-11-18
+P-00704,casa,alquiler,Los Prados,1340,135,4,planta eléctrica;seguridad 24 horas;terraza,activa,2026-10-22
+P-00705,casa,venta,Piantini,858000,306,3,ascensor;terraza,cerrada,2026-10-19
+P-00706,apartamento,venta,Ensanche Ozama,132000,107,1,parqueo;piscina;seguridad 24 horas;terraza;área social,activa,2026-10-24
+P-00707,apartamento,venta,Naco,124000,54,1,ascensor;gimnasio;piscina;planta eléctrica,activa,2026-10-05
+P-00708,oficina,alquiler,Evaristo Morales,1210,95,0,planta eléctrica;terraza,cerrada,2026-11-28
+P-00709,apartamento,alquiler,Piantini,2160,153,2,ascensor;parqueo;planta eléctrica;terraza,activa,2026-09-30
+P-00710,apartamento,alquiler,Gazcue,820,105,2,piscina;planta eléctrica;terraza;área social,activa,2026-10-07
+P-00711,apartamento,venta,Gazcue,144000,117,1,ascensor;piscina;seguridad 24 horas;área social,activa,2026-11-09
+P-00712,apartamento,venta,Serrallés,277000,146,1,terraza;área social,activa,2026-11-18
+P-00713,local,alquiler,Evaristo Morales,690,57,0,parqueo;área social,activa,2026-10-26
+P-00714,apartamento,alquiler,Piantini,1200,77,3,gimnasio;piscina;planta eléctrica;seguridad 24 horas,activa,2026-10-08
+P-00715,apartamento,venta,La Esperilla,279000,131,2,ascensor;parqueo;planta eléctrica;seguridad 24 horas;terraza,activa,2026-11-11
+P-00716,apartamento,venta,Bella Vista,229000,95,1,ascensor;piscina,activa,2026-11-14
+P-00717,local,venta,Piantini,338000,93,0,gimnasio;parqueo;planta eléctrica;terraza,activa,2026-11-21
+P-00718,oficina,venta,La Esperilla,259000,125,0,seguridad 24 horas,activa,2026-11-25
+P-00719,casa,venta,Piantini,600000,222,3,piscina;seguridad 24 horas,activa,2026-09-29
+P-00720,apartamento,venta,Los Cacicazgos,413000,178,2,ascensor;seguridad 24 horas;terraza,activa,2026-10-29
+P-00721,apartamento,alquiler,Piantini,1810,126,2,gimnasio;parqueo;piscina;planta eléctrica,activa,2026-11-27
+P-00722,local,venta,Piantini,264000,87,0,planta eléctrica;seguridad 24 horas;área social,activa,2026-10-02
+P-00723,casa,alquiler,Evaristo Morales,1820,127,2,ascensor,activa,2026-11-02
+P-00724,apartamento,venta,Arroyo Hondo,226000,94,1,piscina;planta eléctrica,activa,2026-10-10
+P-00725,apartamento,alquiler,Evaristo Morales,1810,119,1,ascensor;planta eléctrica;seguridad 24 horas;terraza;área social,activa,2026-10-09
+P-00726,apartamento,alquiler,Bella Vista,1820,118,3,piscina,cerrada,2026-10-30
+P-00727,apartamento,venta,Bella Vista,193000,104,1,gimnasio;piscina;seguridad 24 horas;terraza;área social,activa,2026-10-01
+P-00728,apartamento,alquiler,Serrallés,1540,112,1,ascensor;parqueo;piscina;planta eléctrica;seguridad 24 horas,cerrada,2026-10-20
+P-00729,apartamento,venta,Serrallés,109000,53,1,ascensor;parqueo;seguridad 24 horas,cerrada,2026-10-11
+P-00730,oficina,venta,Mirador Norte,174000,120,0,parqueo;seguridad 24 horas;terraza;área social,activa,2026-11-01
+P-00731,apartamento,alquiler,Naco,1850,121,1,gimnasio;piscina,activa,2026-11-17
+P-00732,apartamento,venta,Naco,280000,110,1,área social,activa,2026-11-09
+P-00733,apartamento,alquiler,Piantini,1290,77,1,ascensor;gimnasio;planta eléctrica;área social,activa,2026-11-12
+P-00734,apartamento,venta,La Esperilla,315000,138,1,ascensor;parqueo;planta eléctrica;seguridad 24 horas;área social,activa,2026-11-26
+P-00735,apartamento,alquiler,Mirador Norte,930,101,1,ascensor;seguridad 24 horas,cerrada,2026-11-20
+P-00736,apartamento,venta,Mirador Norte,166000,104,2,ascensor;gimnasio;parqueo;piscina;terraza,cerrada,2026-10-02
+P-00737,apartamento,alquiler,Los Prados,1420,170,2,gimnasio;planta eléctrica;seguridad 24 horas;área social,activa,2026-11-10
+P-00738,local,alquiler,Piantini,2080,116,0,ascensor;gimnasio;parqueo;área social,activa,2026-11-15
+P-00739,casa,venta,Serrallés,581000,235,3,planta eléctrica;seguridad 24 horas,cerrada,2026-10-29
+P-00740,local,alquiler,Villa Mella,510,107,0,parqueo;planta eléctrica,cerrada,2026-11-11
+P-00741,apartamento,venta,Evaristo Morales,221000,85,1,terraza;área social,cerrada,2026-11-27
+P-00742,apartamento,alquiler,Zona Colonial,1170,99,1,terraza,activa,2026-09-29
+P-00743,apartamento,venta,Evaristo Morales,329000,132,2,gimnasio;piscina;área social,activa,2026-11-01
+P-00744,apartamento,venta,Zona Colonial,60000,35,1,seguridad 24 horas;terraza,activa,2026-10-25
+P-00745,oficina,alquiler,Ensanche Ozama,980,159,0,ascensor;parqueo;planta eléctrica;terraza;área social,activa,2026-10-13
+P-00746,casa,venta,Naco,569000,198,2,ascensor;parqueo;piscina,activa,2026-11-14
+P-00747,oficina,alquiler,Bella Vista,1170,114,0,ascensor;planta eléctrica;seguridad 24 horas,activa,2026-10-04
+P-00748,apartamento,venta,Los Cacicazgos,287000,119,1,ascensor;piscina;seguridad 24 horas;área social,activa,2026-11-11
+P-00749,apartamento,alquiler,Naco,1850,137,1,gimnasio;parqueo;seguridad 24 horas,activa,2026-10-24
+P-00750,oficina,venta,Villa Mella,66000,89,0,planta eléctrica,activa,2026-11-19
+P-00751,casa,alquiler,Piantini,3030,151,2,ascensor;piscina;planta eléctrica,activa,2026-11-09
+P-00752,apartamento,alquiler,Zona Colonial,1790,151,1,área social,activa,2026-11-02
+P-00753,apartamento,alquiler,Piantini,1940,129,3,ascensor;piscina;seguridad 24 horas,activa,2026-10-17
+P-00754,oficina,venta,Arroyo Hondo,194000,87,0,planta eléctrica,activa,2026-11-14
+P-00755,casa,alquiler,Gazcue,1620,158,2,ascensor;gimnasio;piscina;seguridad 24 horas,activa,2026-11-17
+P-00756,casa,alquiler,Piantini,3230,209,3,ascensor;gimnasio;piscina;planta eléctrica,activa,2026-11-01
+P-00757,apartamento,alquiler,Mirador Norte,1700,185,1,seguridad 24 horas;terraza;área social,activa,2026-11-14
+P-00758,local,alquiler,Evaristo Morales,890,80,0,parqueo;piscina;planta eléctrica;terraza;área social,activa,2026-10-31
+P-00759,apartamento,alquiler,Evaristo Morales,1960,129,1,parqueo;planta eléctrica;seguridad 24 horas;terraza;área social,cerrada,2026-11-20
+P-00760,local,venta,Ensanche Ozama,133000,148,0,gimnasio,cerrada,2026-11-16
+P-00761,apartamento,venta,Los Cacicazgos,438000,143,2,parqueo;área social,activa,2026-10-04
+P-00762,casa,alquiler,Naco,410,35,2,ascensor;piscina;terraza,cerrada,2026-10-22
+P-00763,apartamento,alquiler,Evaristo Morales,940,81,3,gimnasio,activa,2026-10-24
+P-00764,apartamento,venta,Naco,291000,119,2,parqueo,cerrada,2026-11-18
+P-00765,apartamento,alquiler,Serrallés,1120,69,2,ascensor;planta eléctrica;área social,activa,2026-10-22
+P-00766,casa,alquiler,Zona Colonial,2040,179,3,ascensor;gimnasio;planta eléctrica,activa,2026-10-01
+P-00767,apartamento,venta,Gazcue,130000,83,1,área social,activa,2026-11-12
+P-00768,casa,venta,Gazcue,138000,93,3,planta eléctrica;seguridad 24 horas,activa,2026-09-30
+P-00769,apartamento,venta,Arroyo Hondo,135000,73,3,ascensor;planta eléctrica;área social,activa,2026-11-01
+P-00770,apartamento,alquiler,Naco,2550,159,2,parqueo;planta eléctrica;área social,activa,2026-10-02
+P-00771,apartamento,alquiler,Los Cacicazgos,1400,109,2,ascensor;parqueo;planta eléctrica;seguridad 24 horas;área social,activa,2026-09-30
+P-00772,apartamento,alquiler,La Esperilla,1000,84,2,ascensor;gimnasio;piscina;planta eléctrica;terraza,activa,2026-09-30
+P-00773,apartamento,venta,Los Prados,139000,78,1,gimnasio;piscina;terraza;área social,cerrada,2026-10-20
+P-00774,oficina,alquiler,Naco,1460,112,0,ascensor;parqueo;piscina;seguridad 24 horas;área social,activa,2026-11-21
+P-00775,apartamento,alquiler,Arroyo Hondo,1030,90,1,seguridad 24 horas;área social,activa,2026-10-30
+P-00776,apartamento,alquiler,Los Cacicazgos,1080,67,3,gimnasio;parqueo;piscina;planta eléctrica;área social,activa,2026-10-19
+P-00777,local,venta,Ensanche Ozama,85000,87,0,ascensor;parqueo;piscina;planta eléctrica;área social,cerrada,2026-11-18
+P-00778,casa,venta,Gazcue,459000,289,3,piscina,activa,2026-11-23
+P-00779,apartamento,alquiler,Los Prados,820,109,2,ascensor;parqueo;área social,activa,2026-10-29
+P-00780,apartamento,alquiler,Bella Vista,1340,96,1,gimnasio;piscina;planta eléctrica;seguridad 24 horas,activa,2026-11-20
+P-00781,apartamento,venta,Piantini,232000,94,2,parqueo;piscina;planta eléctrica;terraza;área social,activa,2026-11-05
+P-00782,apartamento,venta,Bella Vista,214000,121,3,parqueo;terraza;área social,activa,2026-10-10
+P-00783,apartamento,alquiler,Los Prados,960,98,1,ascensor;gimnasio;parqueo;planta eléctrica;área social,activa,2026-10-26
+P-00784,casa,venta,Bella Vista,457000,215,3,piscina,activa,2026-10-03
+P-00785,apartamento,alquiler,Serrallés,1980,145,2,ascensor;piscina;planta eléctrica,cerrada,2026-09-29
+P-00786,apartamento,alquiler,Serrallés,2180,155,1,gimnasio;planta eléctrica,activa,2026-09-29
+P-00787,apartamento,alquiler,Serrallés,570,54,2,piscina,cerrada,2026-11-10
+P-00788,oficina,venta,Piantini,423000,148,0,ascensor;piscina;planta eléctrica;terraza,activa,2026-11-04
+P-00789,oficina,venta,Los Prados,170000,100,0,ascensor;gimnasio;planta eléctrica;área social,cerrada,2026-11-06
+P-00790,casa,venta,Naco,165000,74,3,ascensor;piscina;seguridad 24 horas,activa,2026-11-05
+P-00791,oficina,alquiler,Mirador Norte,1170,137,0,gimnasio;parqueo;piscina;seguridad 24 horas,activa,2026-11-07
+P-00792,apartamento,alquiler,Arroyo Hondo,1410,105,2,ascensor;parqueo,activa,2026-10-14
+P-00793,casa,alquiler,Naco,4420,267,2,ascensor;piscina;seguridad 24 horas;terraza,activa,2026-10-04
+P-00794,apartamento,venta,Los Cacicazgos,396000,127,1,parqueo;piscina;planta eléctrica;seguridad 24 horas;terraza,activa,2026-10-10
+P-00795,oficina,venta,Los Prados,229000,129,0,gimnasio;planta eléctrica;terraza,activa,2026-10-26
+P-00796,apartamento,alquiler,Ensanche Ozama,950,159,1,piscina;área social,activa,2026-11-27
+P-00797,apartamento,alquiler,Naco,1430,118,1,gimnasio;parqueo;planta eléctrica,activa,2026-10-10
+P-00798,local,venta,Los Prados,119000,86,0,seguridad 24 horas,activa,2026-10-15
+P-00799,apartamento,alquiler,Evaristo Morales,1440,100,1,gimnasio;terraza,cerrada,2026-10-07
+P-00800,apartamento,alquiler,Evaristo Morales,980,95,2,ascensor;parqueo;piscina;seguridad 24 horas,activa,2026-10-26
+P-00801,apartamento,venta,Evaristo Morales,277000,122,3,planta eléctrica;seguridad 24 horas;área social,activa,2026-10-03
+P-00802,oficina,alquiler,Gazcue,1180,116,0,ascensor;parqueo;piscina;terraza,activa,2026-10-13
+P-00803,apartamento,alquiler,Naco,1430,125,2,gimnasio;parqueo;terraza,activa,2026-10-07
+P-00804,apartamento,venta,Zona Colonial,117000,68,1,ascensor;gimnasio;parqueo;área social,activa,2026-11-16
+P-00805,apartamento,alquiler,Bella Vista,710,52,1,terraza,activa,2026-09-30
+P-00806,local,alquiler,Los Prados,1020,96,0,gimnasio;terraza;área social,cerrada,2026-10-22
+P-00807,local,alquiler,Naco,2300,144,0,ascensor;planta eléctrica;seguridad 24 horas;área social,cerrada,2026-10-27
+P-00808,oficina,venta,Los Prados,210000,121,0,planta eléctrica,cerrada,2026-11-05
+P-00809,apartamento,venta,Zona Colonial,80000,53,1,gimnasio;planta eléctrica;seguridad 24 horas;área social,activa,2026-10-27
+P-00810,apartamento,alquiler,Serrallés,1530,110,1,piscina;área social,cerrada,2026-10-20
+P-00811,oficina,venta,Los Prados,161000,98,0,ascensor;planta eléctrica;terraza;área social,cerrada,2026-10-21
+P-00812,casa,alquiler,Mirador Norte,1660,204,3,ascensor;gimnasio;parqueo;planta eléctrica,cerrada,2026-10-08
+P-00813,apartamento,alquiler,Ensanche Ozama,510,76,2,piscina,cerrada,2026-11-13
+P-00814,apartamento,alquiler,La Esperilla,1770,127,2,ascensor;planta eléctrica;área social,activa,2026-11-12
+P-00815,apartamento,alquiler,Ensanche Ozama,820,133,2,ascensor;piscina;seguridad 24 horas;terraza,activa,2026-10-21
+P-00816,apartamento,alquiler,Naco,1490,89,1,parqueo;piscina;planta eléctrica,activa,2026-10-21
+P-00817,apartamento,alquiler,Bella Vista,1430,98,1,parqueo;área social,activa,2026-10-18
+P-00818,apartamento,alquiler,Gazcue,980,124,1,piscina;planta eléctrica;seguridad 24 horas;área social,cerrada,2026-11-01
+P-00819,local,venta,Serrallés,267000,107,0,planta eléctrica;terraza,activa,2026-10-12
+P-00820,apartamento,venta,Gazcue,182000,111,2,ascensor,cerrada,2026-11-14
+P-00821,apartamento,alquiler,Piantini,2570,137,1,parqueo;planta eléctrica;terraza;área social,activa,2026-10-13
+P-00822,casa,venta,Evaristo Morales,441000,223,2,gimnasio;parqueo;planta eléctrica;seguridad 24 horas,activa,2026-11-02
+P-00823,apartamento,alquiler,Bella Vista,970,96,2,ascensor,cerrada,2026-11-11
+P-00824,apartamento,alquiler,Bella Vista,1780,151,2,gimnasio;planta eléctrica;terraza,activa,2026-11-24
+P-00825,apartamento,venta,Naco,287000,107,3,piscina,activa,2026-10-27
+P-00826,apartamento,venta,Bella Vista,218000,106,3,ascensor;parqueo,activa,2026-10-01
+P-00827,local,venta,La Esperilla,155000,89,0,gimnasio;piscina;seguridad 24 horas;área social,activa,2026-11-25
+P-00828,oficina,venta,La Esperilla,249000,142,0,parqueo;planta eléctrica;seguridad 24 horas;área social,activa,2026-11-09
+P-00829,apartamento,alquiler,Serrallés,1820,116,1,ascensor;gimnasio;parqueo;seguridad 24 horas;área social,cerrada,2026-10-28
+P-00830,apartamento,alquiler,Evaristo Morales,1060,100,1,ascensor;seguridad 24 horas;área social,activa,2026-10-04
+P-00831,apartamento,venta,Evaristo Morales,225000,122,1,planta eléctrica;seguridad 24 horas,cerrada,2026-11-06
+P-00832,casa,venta,Piantini,535000,152,2,gimnasio;planta eléctrica;seguridad 24 horas,activa,2026-10-24
+P-00833,oficina,venta,Los Cacicazgos,329000,127,0,planta eléctrica;seguridad 24 horas;área social,activa,2026-11-15
+P-00834,apartamento,alquiler,Gazcue,770,96,2,ascensor,activa,2026-11-17
+P-00835,apartamento,alquiler,Bella Vista,1810,131,1,ascensor;parqueo;piscina;seguridad 24 horas;terraza,cerrada,2026-10-11
+P-00836,apartamento,alquiler,Zona Colonial,870,102,1,parqueo,cerrada,2026-10-28
+P-00837,apartamento,venta,Mirador Norte,214000,130,2,gimnasio,activa,2026-10-24
+P-00838,apartamento,venta,Villa Mella,85000,117,2,parqueo;terraza,activa,2026-11-16
+P-00839,apartamento,venta,Evaristo Morales,201000,79,3,ascensor;parqueo;área social,activa,2026-11-06
+P-00840,apartamento,venta,Mirador Norte,202000,105,1,gimnasio;parqueo;piscina;seguridad 24 horas,activa,2026-10-03
+P-00841,apartamento,venta,Serrallés,179000,75,3,ascensor,activa,2026-10-09
+P-00842,apartamento,alquiler,Los Cacicazgos,1980,112,1,ascensor;parqueo;seguridad 24 horas;terraza,activa,2026-11-24
+P-00843,apartamento,venta,Bella Vista,332000,149,1,área social,activa,2026-10-03
+P-00844,apartamento,venta,Evaristo Morales,231000,90,1,ascensor;parqueo;piscina;terraza,activa,2026-11-17
+P-00845,local,alquiler,Piantini,1370,80,0,seguridad 24 horas;terraza;área social,activa,2026-11-09
+P-00846,apartamento,alquiler,Piantini,1670,113,1,gimnasio;piscina,cerrada,2026-11-26
+P-00847,apartamento,alquiler,Los Cacicazgos,1210,77,1,gimnasio;área social,activa,2026-11-22
+P-00848,oficina,venta,Zona Colonial,123000,68,0,gimnasio;piscina;terraza,activa,2026-11-18
+P-00849,local,venta,Naco,150000,73,0,ascensor;terraza;área social,activa,2026-11-14
+P-00850,casa,alquiler,Gazcue,1850,195,2,ascensor;piscina;planta eléctrica;terraza;área social,activa,2026-11-03
+P-00851,apartamento,alquiler,Serrallés,1160,84,3,ascensor;parqueo;seguridad 24 horas;área social,activa,2026-11-07
+P-00852,apartamento,alquiler,Los Prados,1040,104,1,parqueo;planta eléctrica,cerrada,2026-10-21
+P-00853,apartamento,alquiler,Arroyo Hondo,1500,142,1,planta eléctrica;terraza;área social,activa,2026-11-27
+P-00854,apartamento,alquiler,Arroyo Hondo,590,43,3,ascensor;parqueo;piscina;planta eléctrica;seguridad 24 horas,activa,2026-10-02
+P-00855,apartamento,alquiler,Evaristo Morales,1200,108,1,área social,activa,2026-11-08
+P-00856,oficina,venta,Zona Colonial,310000,202,0,ascensor;piscina;seguridad 24 horas;terraza;área social,activa,2026-10-08
+P-00857,casa,alquiler,Arroyo Hondo,1700,127,2,ascensor;seguridad 24 horas;terraza,activa,2026-10-14
+P-00858,apartamento,alquiler,Bella Vista,1200,82,1,ascensor,activa,2026-10-18
+P-00859,apartamento,alquiler,Zona Colonial,1130,89,1,parqueo;planta eléctrica,activa,2026-10-11
+P-00860,apartamento,venta,Los Prados,209000,141,1,ascensor;gimnasio;parqueo;seguridad 24 horas;terraza,activa,2026-10-13
+P-00861,apartamento,alquiler,La Esperilla,1430,151,2,parqueo;seguridad 24 horas,activa,2026-10-12
+P-00862,local,venta,Piantini,305000,102,0,ascensor;piscina;seguridad 24 horas;terraza;área social,activa,2026-11-17
+P-00863,local,alquiler,La Esperilla,1010,89,0,ascensor;gimnasio;parqueo;terraza,activa,2026-10-13
+P-00864,local,alquiler,Arroyo Hondo,1090,91,0,ascensor;gimnasio;piscina;seguridad 24 horas,activa,2026-10-16
+P-00865,apartamento,alquiler,Piantini,2690,175,2,parqueo,activa,2026-10-29
+P-00866,apartamento,venta,Evaristo Morales,230000,127,2,gimnasio;piscina;planta eléctrica;terraza,activa,2026-10-09
+P-00867,apartamento,alquiler,Piantini,1980,112,1,parqueo;piscina;planta eléctrica,activa,2026-10-11
+P-00868,apartamento,venta,Serrallés,284000,128,1,ascensor;terraza,activa,2026-10-30
+P-00869,apartamento,alquiler,Evaristo Morales,1420,101,2,ascensor;piscina;terraza;área social,activa,2026-11-04
+P-00870,apartamento,alquiler,Gazcue,440,43,3,ascensor;gimnasio;planta eléctrica;terraza;área social,activa,2026-11-17
+P-00871,apartamento,alquiler,Zona Colonial,880,75,1,piscina,activa,2026-11-23
+P-00872,apartamento,alquiler,Gazcue,610,80,1,piscina;planta eléctrica;seguridad 24 horas,activa,2026-10-09
+P-00873,casa,venta,Arroyo Hondo,375000,167,3,ascensor;gimnasio;parqueo,activa,2026-11-13
+P-00874,apartamento,alquiler,Los Prados,870,112,1,área social,activa,2026-11-21
+P-00875,apartamento,venta,Zona Colonial,195000,119,1,ascensor;piscina;planta eléctrica;seguridad 24 horas;área social,activa,2026-11-14
+P-00876,apartamento,venta,Piantini,335000,126,1,piscina,activa,2026-11-02
+P-00877,oficina,alquiler,Piantini,1650,101,0,gimnasio,activa,2026-10-28
+P-00878,local,venta,Zona Colonial,157000,103,0,área social,activa,2026-10-16
+P-00879,apartamento,alquiler,Los Cacicazgos,1000,79,1,piscina;terraza,activa,2026-11-14
+P-00880,apartamento,venta,Mirador Norte,168000,110,2,ascensor;piscina;planta eléctrica;seguridad 24 horas;terraza,activa,2026-11-08
+P-00881,oficina,venta,Evaristo Morales,266000,121,0,ascensor;seguridad 24 horas,cerrada,2026-10-10
+P-00882,apartamento,venta,Los Prados,133000,99,3,ascensor;parqueo;terraza,activa,2026-11-18
+P-00883,oficina,venta,Arroyo Hondo,241000,124,0,gimnasio;terraza,activa,2026-11-22
+P-00884,oficina,venta,Ensanche Ozama,153000,143,0,planta eléctrica;seguridad 24 horas,activa,2026-10-15
+P-00885,apartamento,alquiler,Zona Colonial,810,72,1,ascensor;gimnasio;piscina;seguridad 24 horas,activa,2026-10-26
+P-00886,apartamento,venta,Los Prados,201000,123,2,seguridad 24 horas,activa,2026-10-21
+P-00887,apartamento,venta,Serrallés,204000,97,1,gimnasio;parqueo;planta eléctrica;área social,activa,2026-11-08
+P-00888,oficina,alquiler,Evaristo Morales,2090,165,0,seguridad 24 horas,activa,2026-11-13
+P-00889,apartamento,venta,Naco,240000,103,3,terraza,cerrada,2026-11-07
+P-00890,oficina,venta,Los Cacicazgos,323000,150,0,ascensor;planta eléctrica;área social,activa,2026-10-24
+P-00891,local,alquiler,Naco,770,65,0,planta eléctrica;seguridad 24 horas,activa,2026-10-11
+P-00892,casa,alquiler,Mirador Norte,2930,248,1,planta eléctrica;seguridad 24 horas;terraza;área social,activa,2026-10-19
+P-00893,oficina,alquiler,Arroyo Hondo,1180,114,0,ascensor;parqueo;área social,activa,2026-10-26
+P-00894,casa,alquiler,Villa Mella,1390,240,4,ascensor;parqueo;piscina;seguridad 24 horas;terraza,activa,2026-11-03
+P-00895,apartamento,venta,Naco,318000,116,1,terraza,activa,2026-11-09
+P-00896,apartamento,alquiler,Gazcue,1340,130,2,ascensor;parqueo;seguridad 24 horas;terraza,activa,2026-09-29
+P-00897,casa,venta,Bella Vista,584000,262,2,ascensor;gimnasio;terraza,activa,2026-10-24
+P-00898,apartamento,venta,Ensanche Ozama,117000,121,1,gimnasio;piscina;planta eléctrica;seguridad 24 horas;terraza,activa,2026-10-04
+P-00899,apartamento,alquiler,Mirador Norte,1300,129,1,parqueo,activa,2026-10-08
+P-00900,apartamento,alquiler,Naco,1830,148,1,ascensor;terraza;área social,activa,2026-10-02
+P-00901,oficina,venta,Gazcue,96000,66,0,gimnasio;parqueo;piscina;planta eléctrica;área social,activa,2026-10-20
+P-00902,apartamento,alquiler,Evaristo Morales,1400,106,1,parqueo;planta eléctrica;seguridad 24 horas;área social,activa,2026-11-27
+P-00903,apartamento,venta,Los Prados,175000,122,1,parqueo;seguridad 24 horas,cerrada,2026-11-20
+P-00904,apartamento,venta,Arroyo Hondo,159000,76,2,gimnasio;seguridad 24 horas,activa,2026-11-24
+P-00905,local,alquiler,Gazcue,530,75,0,ascensor;parqueo;planta eléctrica,activa,2026-10-29
+P-00906,apartamento,venta,Bella Vista,251000,140,2,ascensor;piscina;seguridad 24 horas;terraza;área social,activa,2026-10-19
+P-00907,oficina,venta,Evaristo Morales,69000,35,0,piscina,cerrada,2026-11-11
+P-00908,apartamento,alquiler,Evaristo Morales,2000,189,1,ascensor;gimnasio,cerrada,2026-11-20
+P-00909,apartamento,venta,Piantini,374000,132,2,ascensor;gimnasio;terraza,activa,2026-11-21
+P-00910,local,venta,Mirador Norte,82000,51,0,parqueo,cerrada,2026-10-31
+P-00911,apartamento,alquiler,Naco,2450,139,2,ascensor;piscina;planta eléctrica;área social,cerrada,2026-10-12
+P-00912,oficina,venta,Serrallés,488000,170,0,seguridad 24 horas,activa,2026-10-18
+P-00913,apartamento,venta,Naco,476000,176,1,parqueo;piscina;planta eléctrica;seguridad 24 horas;área social,cerrada,2026-10-11
+P-00914,apartamento,alquiler,Bella Vista,2330,154,1,piscina;terraza,cerrada,2026-10-09
+P-00915,casa,venta,Piantini,726000,300,1,área social,cerrada,2026-11-26
+P-00916,apartamento,alquiler,Bella Vista,1970,131,1,ascensor;seguridad 24 horas,activa,2026-11-14
+P-00917,apartamento,venta,Evaristo Morales,205000,105,1,ascensor;gimnasio;parqueo;terraza,activa,2026-10-05
+P-00918,casa,venta,Mirador Norte,519000,260,3,ascensor;gimnasio;parqueo;terraza;área social,activa,2026-11-12
+P-00919,oficina,venta,Arroyo Hondo,211000,105,0,ascensor;piscina;seguridad 24 horas;área social,activa,2026-11-13
+P-00920,apartamento,venta,Piantini,272000,86,1,área social,activa,2026-10-11
+P-00921,apartamento,venta,Villa Mella,75000,101,2,ascensor;gimnasio;seguridad 24 horas,cerrada,2026-10-09
+P-00922,local,alquiler,Los Cacicazgos,1410,75,0,terraza,activa,2026-10-08
+P-00923,apartamento,alquiler,Serrallés,1540,96,1,parqueo,activa,2026-11-02
+P-00924,apartamento,alquiler,Naco,1610,118,1,piscina,activa,2026-10-13
+P-00925,local,alquiler,Piantini,740,49,0,seguridad 24 horas;terraza;área social,activa,2026-11-05
+P-00926,oficina,venta,Naco,354000,138,0,ascensor;piscina;terraza,activa,2026-10-21
+P-00927,apartamento,venta,Naco,208000,84,2,piscina;seguridad 24 horas,activa,2026-11-11
+P-00928,apartamento,alquiler,Zona Colonial,1190,108,1,terraza;área social,cerrada,2026-10-31
+P-00929,apartamento,alquiler,Bella Vista,1650,131,1,piscina;terraza,cerrada,2026-11-04
+P-00930,apartamento,venta,Naco,244000,83,2,piscina;seguridad 24 horas;terraza,activa,2026-11-13
+P-00931,apartamento,alquiler,Los Prados,970,100,2,piscina,activa,2026-10-20
+P-00932,oficina,venta,Los Cacicazgos,328000,142,0,ascensor,activa,2026-10-19
+P-00933,apartamento,alquiler,Piantini,1720,107,1,ascensor;gimnasio;piscina;planta eléctrica;terraza,activa,2026-10-29
+P-00934,apartamento,venta,Naco,575000,195,2,ascensor,cerrada,2026-11-23
+P-00935,apartamento,alquiler,Piantini,1430,101,1,ascensor;planta eléctrica;seguridad 24 horas;terraza,cerrada,2026-11-04
+P-00936,apartamento,venta,Los Prados,185000,122,3,ascensor;gimnasio;planta eléctrica;seguridad 24 horas;terraza,activa,2026-11-09
+P-00937,apartamento,alquiler,Mirador Norte,1020,93,2,planta eléctrica,cerrada,2026-11-17
+P-00938,oficina,venta,Arroyo Hondo,309000,184,0,parqueo;seguridad 24 horas,activa,2026-10-07
+P-00939,apartamento,venta,Mirador Norte,103000,66,1,gimnasio;parqueo;planta eléctrica;seguridad 24 horas;terraza,activa,2026-10-24
+P-00940,local,alquiler,Evaristo Morales,1080,74,0,gimnasio;parqueo;planta eléctrica;área social,activa,2026-10-22
+P-00941,apartamento,alquiler,Evaristo Morales,1630,140,3,seguridad 24 horas;terraza,activa,2026-10-07
+P-00942,oficina,alquiler,Serrallés,2100,136,0,parqueo;planta eléctrica,cerrada,2026-10-24
+P-00943,oficina,venta,Naco,263000,87,0,planta eléctrica;terraza,activa,2026-10-27
+P-00944,apartamento,venta,Mirador Norte,287000,167,2,ascensor;piscina;planta eléctrica;seguridad 24 horas;terraza,activa,2026-10-21
+P-00945,oficina,venta,Serrallés,358000,144,0,terraza;área social,activa,2026-10-03
+P-00946,apartamento,venta,Evaristo Morales,188000,109,2,parqueo;seguridad 24 horas;terraza,activa,2026-10-01
+P-00947,apartamento,alquiler,Los Prados,830,83,2,terraza,activa,2026-11-08
+P-00948,apartamento,venta,Los Prados,180000,108,2,ascensor;gimnasio;parqueo;planta eléctrica;seguridad 24 horas,activa,2026-10-20
+P-00949,apartamento,venta,Los Prados,155000,98,2,ascensor;gimnasio;planta eléctrica;seguridad 24 horas,activa,2026-10-06
+P-00950,apartamento,alquiler,Mirador Norte,750,86,2,gimnasio;terraza,activa,2026-10-08
+P-00951,oficina,venta,Zona Colonial,149000,74,0,gimnasio;parqueo,activa,2026-10-05
+P-00952,casa,venta,La Esperilla,448000,252,3,ascensor;gimnasio;seguridad 24 horas;terraza;área social,cerrada,2026-10-31
+P-00953,apartamento,alquiler,Zona Colonial,1480,124,2,ascensor,activa,2026-11-03
+P-00954,apartamento,venta,Serrallés,323000,121,1,gimnasio;parqueo;piscina;seguridad 24 horas;terraza,activa,2026-10-24
+P-00955,apartamento,alquiler,Los Prados,1420,150,2,planta eléctrica;seguridad 24 horas;área social,activa,2026-10-09
+P-00956,local,venta,Zona Colonial,230000,117,0,ascensor;parqueo;planta eléctrica;seguridad 24 horas,activa,2026-11-01
+P-00957,apartamento,venta,Los Prados,201000,131,1,ascensor;seguridad 24 horas;terraza,activa,2026-10-15
+P-00958,local,venta,Evaristo Morales,296000,112,0,ascensor;piscina;terraza,cerrada,2026-11-07
+P-00959,apartamento,alquiler,Gazcue,1200,115,1,ascensor;gimnasio;área social,activa,2026-11-12
+P-00960,apartamento,venta,Piantini,367000,115,2,gimnasio;piscina,activa,2026-10-04
+P-00961,casa,alquiler,Ensanche Ozama,760,132,3,planta eléctrica;terraza,activa,2026-10-12
+P-00962,apartamento,alquiler,Arroyo Hondo,1470,125,1,piscina;terraza,activa,2026-11-15
+P-00963,casa,alquiler,Bella Vista,1580,126,4,área social,activa,2026-11-01
+P-00964,apartamento,alquiler,Naco,1280,91,2,ascensor,activa,2026-11-13
+P-00965,apartamento,venta,Serrallés,219000,110,2,gimnasio;planta eléctrica;seguridad 24 horas;terraza;área social,activa,2026-10-26
+P-00966,oficina,alquiler,Piantini,1640,84,0,ascensor;gimnasio;parqueo;planta eléctrica;terraza,activa,2026-11-10
+P-00967,casa,venta,Piantini,1087000,300,4,gimnasio;parqueo;piscina;planta eléctrica,activa,2026-10-17
+P-00968,apartamento,venta,Piantini,303000,127,2,piscina,activa,2026-10-06
+P-00969,apartamento,alquiler,Piantini,1840,111,1,parqueo,activa,2026-10-11
+P-00970,apartamento,alquiler,Arroyo Hondo,1060,90,2,planta eléctrica,activa,2026-10-06
+P-00971,apartamento,venta,Arroyo Hondo,234000,119,2,piscina;seguridad 24 horas,activa,2026-11-21
+P-00972,oficina,venta,Los Prados,101000,76,0,planta eléctrica,activa,2026-11-23
+P-00973,apartamento,venta,Piantini,464000,133,1,piscina;planta eléctrica;seguridad 24 horas;área social,activa,2026-11-28
+P-00974,apartamento,alquiler,Los Prados,690,84,2,seguridad 24 horas,activa,2026-10-11
+P-00975,apartamento,venta,Los Prados,151000,109,1,ascensor;gimnasio;parqueo;seguridad 24 horas;terraza,activa,2026-11-24
+P-00976,apartamento,alquiler,Los Prados,690,90,1,parqueo;planta eléctrica;terraza,activa,2026-10-26
+P-00977,apartamento,venta,Evaristo Morales,371000,148,1,ascensor;parqueo;seguridad 24 horas;área social,activa,2026-11-02
+P-00978,oficina,alquiler,Serrallés,850,64,0,ascensor;piscina,activa,2026-11-22
+P-00979,apartamento,alquiler,Villa Mella,740,164,2,ascensor;gimnasio;parqueo;seguridad 24 horas,activa,2026-11-15
+P-00980,apartamento,venta,Gazcue,114000,63,1,ascensor;gimnasio;planta eléctrica;seguridad 24 horas,activa,2026-11-08
+P-00981,apartamento,alquiler,Bella Vista,1790,127,2,gimnasio;parqueo;planta eléctrica;seguridad 24 horas;terraza,cerrada,2026-11-16
+P-00982,apartamento,venta,Piantini,224000,75,1,gimnasio;piscina,activa,2026-11-21
+P-00983,apartamento,alquiler,Bella Vista,2530,183,2,gimnasio;parqueo;piscina;terraza;área social,activa,2026-10-08
+P-00984,local,alquiler,Arroyo Hondo,1370,106,0,ascensor;parqueo;planta eléctrica;seguridad 24 horas,activa,2026-11-09
+P-00985,apartamento,alquiler,Serrallés,1920,135,1,ascensor;gimnasio;planta eléctrica;terraza,activa,2026-11-11
+P-00986,casa,alquiler,Gazcue,1590,221,4,planta eléctrica;terraza,activa,2026-10-04
+P-00987,apartamento,alquiler,Evaristo Morales,1160,83,1,ascensor;seguridad 24 horas;área social,activa,2026-10-26
+P-00988,apartamento,alquiler,Ensanche Ozama,630,93,3,ascensor;piscina;planta eléctrica;terraza;área social,cerrada,2026-11-11
+P-00989,apartamento,alquiler,Bella Vista,860,64,1,ascensor;gimnasio,activa,2026-10-07
+P-00990,local,alquiler,Bella Vista,820,72,0,gimnasio;planta eléctrica,cerrada,2026-10-03
+P-00991,oficina,alquiler,Bella Vista,1330,128,0,gimnasio;parqueo;seguridad 24 horas;terraza,activa,2026-11-26
+P-00992,local,venta,Bella Vista,123000,66,0,ascensor;planta eléctrica,activa,2026-11-10
+P-00993,apartamento,venta,Los Cacicazgos,349000,116,3,ascensor;parqueo;piscina,activa,2026-11-07
+P-00994,apartamento,alquiler,Bella Vista,1990,182,1,parqueo,activa,2026-10-07
+P-00995,apartamento,alquiler,Piantini,2930,169,2,parqueo;área social,activa,2026-10-26
+P-00996,apartamento,alquiler,Los Cacicazgos,870,53,1,ascensor;parqueo;seguridad 24 horas;terraza,activa,2026-11-25
+P-00997,apartamento,venta,Los Cacicazgos,325000,102,1,terraza,activa,2026-11-20
+P-00998,apartamento,venta,Mirador Norte,115000,59,1,ascensor;gimnasio;planta eléctrica;seguridad 24 horas;área social,activa,2026-10-01
+P-00999,apartamento,venta,Bella Vista,154000,81,2,ascensor;planta eléctrica;seguridad 24 horas;terraza,activa,2026-11-01
+P-01000,apartamento,alquiler,Los Prados,1230,132,2,parqueo;planta eléctrica;seguridad 24 horas;terraza,activa,2026-11-04
+P-01001,apartamento,alquiler,Serrallés,890,81,2,planta eléctrica;seguridad 24 horas;terraza,activa,2026-11-07
+P-01002,apartamento,venta,Los Prados,214000,117,2,gimnasio;piscina;planta eléctrica,activa,2026-11-10
+P-01003,apartamento,venta,Mirador Norte,116000,83,3,ascensor;gimnasio;parqueo;planta eléctrica;seguridad 24 horas,activa,2026-11-26
+P-01004,apartamento,venta,Los Prados,229000,124,1,gimnasio;parqueo;planta eléctrica;terraza;área social,activa,2026-11-03
+P-01005,oficina,alquiler,Mirador Norte,1760,175,0,parqueo;área social,activa,2026-10-08
+P-01006,local,alquiler,Ensanche Ozama,530,115,0,gimnasio;terraza,activa,2026-11-13
+P-01007,casa,venta,Evaristo Morales,606000,302,4,ascensor;gimnasio,activa,2026-10-12
+P-01008,apartamento,alquiler,Piantini,1120,77,3,ascensor;piscina;planta eléctrica;terraza;área social,activa,2026-10-30
+P-01009,apartamento,venta,Serrallés,162000,76,2,gimnasio;planta eléctrica;terraza,cerrada,2026-11-28
+P-01010,oficina,venta,Zona Colonial,202000,100,0,parqueo;terraza,activa,2026-10-12
+P-01011,apartamento,venta,Naco,297000,114,1,gimnasio;parqueo;planta eléctrica;seguridad 24 horas,activa,2026-10-28
+P-01012,local,venta,Naco,216000,102,0,gimnasio;piscina;seguridad 24 horas;terraza,activa,2026-10-24
+P-01013,casa,venta,Piantini,788000,238,3,seguridad 24 horas;área social,activa,2026-10-05
+P-01014,local,alquiler,Los Prados,820,98,0,ascensor;gimnasio;área social,activa,2026-10-03
+P-01015,apartamento,venta,Bella Vista,173000,67,1,parqueo;terraza;área social,activa,2026-10-05
+P-01016,oficina,venta,Bella Vista,159000,86,0,ascensor,activa,2026-10-26
+P-01017,apartamento,alquiler,Los Prados,1360,163,1,ascensor;piscina;planta eléctrica;seguridad 24 horas;área social,activa,2026-11-22
+P-01018,apartamento,alquiler,Naco,1630,92,1,ascensor;gimnasio;planta eléctrica;terraza,activa,2026-10-15
+P-01019,casa,venta,Gazcue,197000,145,3,parqueo;piscina;planta eléctrica;terraza,activa,2026-11-20
+P-01020,apartamento,alquiler,Evaristo Morales,790,63,1,gimnasio;piscina;planta eléctrica;seguridad 24 horas;área social,activa,2026-09-30
+P-01021,apartamento,alquiler,Zona Colonial,1530,122,2,ascensor;parqueo;planta eléctrica;terraza,cerrada,2026-11-16
+P-01022,apartamento,alquiler,Naco,1000,81,2,gimnasio;piscina;planta eléctrica;terraza,cerrada,2026-10-20
+P-01023,apartamento,alquiler,Naco,1450,99,2,ascensor;gimnasio;planta eléctrica;seguridad 24 horas;área social,activa,2026-11-25
+P-01024,apartamento,venta,Arroyo Hondo,145000,77,1,gimnasio;parqueo,activa,2026-10-07
+P-01025,apartamento,venta,Arroyo Hondo,228000,114,2,área social,activa,2026-10-16
+P-01026,oficina,venta,Arroyo Hondo,435000,194,0,seguridad 24 horas,cerrada,2026-10-01
+P-01027,apartamento,alquiler,Mirador Norte,1560,139,1,ascensor;área social,cerrada,2026-10-30
+P-01028,casa,venta,Zona Colonial,618000,288,3,gimnasio;planta eléctrica;seguridad 24 horas;terraza,activa,2026-11-06
+P-01029,oficina,venta,Gazcue,213000,136,0,ascensor;gimnasio;parqueo;planta eléctrica;área social,cerrada,2026-11-05
+P-01030,oficina,venta,Serrallés,128000,65,0,ascensor;planta eléctrica;área social,activa,2026-10-18
+P-01031,apartamento,alquiler,Gazcue,550,66,2,terraza,activa,2026-11-01
+P-01032,apartamento,alquiler,Arroyo Hondo,820,81,1,gimnasio;parqueo;terraza;área social,activa,2026-11-06
+P-01033,apartamento,venta,Arroyo Hondo,182000,114,2,parqueo;terraza,activa,2026-10-02
+P-01034,apartamento,venta,Gazcue,220000,121,2,parqueo;área social,cerrada,2026-10-04
+P-01035,oficina,venta,Naco,224000,104,0,ascensor;gimnasio;parqueo;piscina;área social,activa,2026-10-12
+P-01036,casa,venta,Gazcue,388000,228,4,ascensor;gimnasio;parqueo;terraza;área social,activa,2026-11-06
+P-01037,apartamento,venta,Ensanche Ozama,67000,84,2,ascensor;parqueo;piscina;área social,activa,2026-11-15
+P-01038,casa,alquiler,Evaristo Morales,2160,200,1,ascensor;piscina;área social,activa,2026-10-18
+P-01039,apartamento,venta,Bella Vista,231000,88,1,ascensor;gimnasio;piscina;planta eléctrica,activa,2026-10-21
+P-01040,casa,venta,Serrallés,644000,301,3,planta eléctrica,activa,2026-11-08
+P-01041,oficina,venta,Piantini,287000,119,0,gimnasio;seguridad 24 horas;terraza,activa,2026-11-27
+P-01042,casa,venta,Bella Vista,466000,213,4,piscina;seguridad 24 horas,activa,2026-10-30
+P-01043,apartamento,venta,La Esperilla,268000,166,1,ascensor;gimnasio;terraza,activa,2026-10-06
+P-01044,apartamento,alquiler,Los Cacicazgos,2030,160,1,parqueo;piscina;terraza;área social,cerrada,2026-11-20
+P-01045,casa,venta,Los Prados,391000,218,1,gimnasio;piscina;terraza;área social,activa,2026-10-23
+P-01046,casa,venta,Bella Vista,573000,247,4,ascensor;gimnasio;parqueo;piscina;planta eléctrica,activa,2026-10-01
+P-01047,casa,alquiler,Serrallés,2530,204,3,ascensor;parqueo;planta eléctrica;seguridad 24 horas;área social,activa,2026-11-17
+P-01048,oficina,alquiler,Arroyo Hondo,1620,114,0,área social,activa,2026-10-03
+P-01049,local,alquiler,Piantini,1950,93,0,ascensor;piscina;terraza;área social,activa,2026-10-06
+P-01050,apartamento,venta,Piantini,491000,157,1,ascensor;gimnasio,cerrada,2026-11-21
+P-01051,apartamento,alquiler,Arroyo Hondo,1520,110,2,planta eléctrica;seguridad 24 horas;terraza;área social,activa,2026-10-24
+P-01052,apartamento,alquiler,Los Prados,1260,121,1,seguridad 24 horas,activa,2026-10-12
+P-01053,apartamento,venta,Naco,235000,95,2,planta eléctrica,activa,2026-10-01
+P-01054,oficina,venta,Naco,450000,169,0,ascensor;parqueo;planta eléctrica;seguridad 24 horas;terraza,cerrada,2026-10-16
+P-01055,oficina,venta,Los Prados,162000,118,0,parqueo,activa,2026-10-19
+P-01056,apartamento,alquiler,Naco,1570,102,2,terraza,activa,2026-10-09
+P-01057,apartamento,alquiler,Piantini,3010,148,2,planta eléctrica,activa,2026-10-23
+P-01058,casa,alquiler,Bella Vista,1690,169,1,gimnasio;piscina;planta eléctrica;seguridad 24 horas;terraza,activa,2026-10-28
+P-01059,casa,alquiler,La Esperilla,3140,294,2,gimnasio;parqueo;piscina;área social,activa,2026-10-07
+P-01060,casa,venta,Ensanche Ozama,248000,266,3,parqueo,activa,2026-11-15
+P-01061,casa,venta,Los Prados,204000,133,2,terraza,cerrada,2026-11-03
+P-01062,casa,venta,Piantini,690000,216,2,parqueo,cerrada,2026-10-31
+P-01063,apartamento,alquiler,Piantini,2640,192,3,ascensor;planta eléctrica;área social,activa,2026-11-06
+P-01064,apartamento,alquiler,Gazcue,840,92,1,gimnasio;planta eléctrica;seguridad 24 horas;terraza,activa,2026-11-06
+P-01065,apartamento,venta,Piantini,218000,70,3,ascensor;gimnasio;parqueo,activa,2026-09-30
+P-01066,apartamento,venta,Gazcue,221000,128,1,piscina;terraza,activa,2026-10-23
+P-01067,casa,venta,Serrallés,500000,239,3,planta eléctrica;terraza;área social,activa,2026-11-01
+P-01068,casa,venta,La Esperilla,459000,230,3,gimnasio,activa,2026-10-24
+P-01069,apartamento,alquiler,Zona Colonial,1160,94,2,parqueo;piscina;planta eléctrica;terraza,cerrada,2026-10-08
+P-01070,apartamento,venta,Evaristo Morales,176000,96,1,parqueo;piscina;planta eléctrica;seguridad 24 horas,activa,2026-10-17
+P-01071,apartamento,venta,Bella Vista,215000,119,1,ascensor;gimnasio;parqueo;seguridad 24 horas;terraza,activa,2026-10-01
+P-01072,casa,venta,Piantini,617000,202,3,ascensor;parqueo;seguridad 24 horas;terraza,activa,2026-10-27
+P-01073,apartamento,venta,Serrallés,156000,71,2,terraza,activa,2026-10-30
+P-01074,casa,alquiler,Naco,2850,242,1,piscina,activa,2026-10-10
+P-01075,local,alquiler,Zona Colonial,630,72,0,ascensor;planta eléctrica;terraza,cerrada,2026-10-15
+P-01076,casa,venta,Bella Vista,383000,184,3,planta eléctrica,activa,2026-10-16
+P-01077,apartamento,venta,Gazcue,189000,126,2,piscina;planta eléctrica;área social,activa,2026-10-01
+P-01078,local,venta,Los Prados,68000,56,0,ascensor;gimnasio;parqueo;seguridad 24 horas;terraza,activa,2026-10-12
+P-01079,casa,alquiler,Serrallés,1770,156,3,área social,cerrada,2026-10-04
+P-01080,apartamento,alquiler,Villa Mella,600,110,2,ascensor;gimnasio;piscina;seguridad 24 horas;área social,activa,2026-11-05
+P-01081,apartamento,alquiler,Naco,1930,114,2,ascensor;gimnasio;seguridad 24 horas;área social,cerrada,2026-11-24
+P-01082,apartamento,venta,Los Prados,213000,164,3,ascensor;gimnasio;planta eléctrica;terraza,activa,2026-10-04
+P-01083,casa,alquiler,Zona Colonial,3020,312,1,piscina;planta eléctrica;área social,activa,2026-10-02
+P-01084,oficina,venta,Piantini,276000,100,0,parqueo;piscina;área social,activa,2026-10-21
+P-01085,apartamento,alquiler,Los Cacicazgos,2640,153,2,ascensor,activa,2026-10-07
+P-01086,casa,venta,Naco,621000,228,3,ascensor;gimnasio;parqueo;planta eléctrica;seguridad 24 horas,activa,2026-10-29
+P-01087,oficina,alquiler,Bella Vista,1860,158,0,ascensor;gimnasio;terraza;área social,activa,2026-11-14
+P-01088,apartamento,venta,Naco,324000,128,2,ascensor;gimnasio;piscina;planta eléctrica,activa,2026-10-24
+P-01089,apartamento,alquiler,Serrallés,1300,86,2,ascensor;seguridad 24 horas;área social,cerrada,2026-11-03
+P-01090,apartamento,venta,Gazcue,111000,90,2,gimnasio;parqueo;terraza;área social,activa,2026-09-30
+P-01091,local,venta,Serrallés,216000,106,0,seguridad 24 horas,activa,2026-11-24
+P-01092,apartamento,alquiler,Mirador Norte,340,35,1,gimnasio;parqueo;planta eléctrica;terraza,cerrada,2026-11-09
+P-01093,local,alquiler,Evaristo Morales,1000,86,0,ascensor;parqueo;piscina;área social,activa,2026-10-21
+P-01094,local,alquiler,Mirador Norte,1120,108,0,piscina;área social,activa,2026-11-06
+P-01095,apartamento,alquiler,Serrallés,1430,105,2,ascensor,cerrada,2026-10-16
+P-01096,local,venta,Evaristo Morales,181000,72,0,ascensor;gimnasio;piscina;planta eléctrica;área social,activa,2026-10-22
+P-01097,apartamento,venta,Zona Colonial,124000,75,2,ascensor;parqueo;piscina;seguridad 24 horas,activa,2026-11-17
+P-01098,apartamento,alquiler,La Esperilla,1230,113,1,gimnasio;seguridad 24 horas,activa,2026-10-24
+P-01099,casa,venta,Los Cacicazgos,310000,111,3,ascensor;gimnasio;planta eléctrica;seguridad 24 horas,cerrada,2026-11-04
+P-01100,apartamento,venta,Mirador Norte,299000,156,3,ascensor;piscina;terraza;área social,activa,2026-10-07
+P-01101,oficina,venta,La Esperilla,388000,164,0,ascensor;parqueo;planta eléctrica,cerrada,2026-10-23
+P-01102,oficina,venta,Naco,330000,127,0,gimnasio;seguridad 24 horas,activa,2026-10-11
+P-01103,apartamento,venta,Evaristo Morales,283000,112,1,ascensor;planta eléctrica;área social,cerrada,2026-11-24
+P-01104,apartamento,venta,Naco,269000,95,2,gimnasio;parqueo;planta eléctrica;seguridad 24 horas;área social,activa,2026-10-11
+P-01105,apartamento,alquiler,Piantini,2690,126,1,ascensor;gimnasio;parqueo;terraza,cerrada,2026-11-02
+P-01106,apartamento,venta,Los Prados,165000,134,2,parqueo;planta eléctrica;terraza,activa,2026-10-14
+P-01107,oficina,alquiler,Naco,1380,84,0,seguridad 24 horas,activa,2026-10-18
+P-01108,casa,venta,Bella Vista,678000,295,1,piscina;seguridad 24 horas,activa,2026-10-27
+P-01109,apartamento,alquiler,Piantini,1750,114,1,gimnasio;parqueo;seguridad 24 horas;terraza;área social,activa,2026-10-20
+P-01110,apartamento,alquiler,Bella Vista,820,59,2,ascensor;gimnasio;seguridad 24 horas;terraza,cerrada,2026-11-13
+P-01111,oficina,venta,Evaristo Morales,346000,142,0,planta eléctrica;seguridad 24 horas,activa,2026-10-01
+P-01112,apartamento,venta,Naco,221000,102,2,gimnasio;parqueo;planta eléctrica;seguridad 24 horas;área social,cerrada,2026-11-09
+P-01113,local,venta,Evaristo Morales,266000,141,0,piscina,cerrada,2026-11-20
+P-01114,apartamento,alquiler,Serrallés,1730,104,1,ascensor;gimnasio;parqueo;piscina;terraza,activa,2026-10-16
+P-01115,apartamento,venta,Naco,406000,147,1,gimnasio;piscina;área social,activa,2026-10-14
+P-01116,apartamento,alquiler,Serrallés,1160,89,2,ascensor;parqueo,activa,2026-11-15
+P-01117,local,venta,Ensanche Ozama,114000,98,0,ascensor;gimnasio;parqueo;piscina;seguridad 24 horas,cerrada,2026-11-14
+P-01118,apartamento,venta,Naco,327000,145,1,ascensor;piscina;planta eléctrica;terraza;área social,activa,2026-11-27
+P-01119,apartamento,venta,Bella Vista,124000,67,3,parqueo;área social,activa,2026-10-11
+P-01120,apartamento,alquiler,Serrallés,1180,91,2,planta eléctrica,cerrada,2026-10-16
+P-01121,apartamento,venta,Evaristo Morales,259000,133,1,gimnasio;parqueo;planta eléctrica;terraza,cerrada,2026-11-17
+P-01122,apartamento,venta,Gazcue,265000,152,1,ascensor;gimnasio;parqueo;piscina;área social,cerrada,2026-10-28
+P-01123,apartamento,venta,Arroyo Hondo,199000,101,1,gimnasio;parqueo;piscina;terraza,activa,2026-10-09
+P-01124,local,venta,Piantini,367000,109,0,ascensor;parqueo;piscina;área social,activa,2026-10-23
+P-01125,local,venta,Zona Colonial,184000,86,0,gimnasio,activa,2026-10-09
+P-01126,apartamento,alquiler,Piantini,2070,136,1,parqueo;piscina;planta eléctrica;área social,activa,2026-11-19
+P-01127,apartamento,venta,Gazcue,153000,113,1,terraza;área social,activa,2026-10-02
+P-01128,apartamento,alquiler,Los Cacicazgos,1410,103,1,ascensor;parqueo;seguridad 24 horas;área social,activa,2026-11-07
+P-01129,casa,venta,Villa Mella,143000,209,2,piscina;planta eléctrica;seguridad 24 horas;terraza,activa,2026-10-14
+P-01130,apartamento,alquiler,Mirador Norte,950,101,1,ascensor;parqueo;piscina;seguridad 24 horas;terraza,activa,2026-10-09
+P-01131,casa,alquiler,Naco,5060,306,3,gimnasio,activa,2026-11-10
+P-01132,apartamento,alquiler,Serrallés,1260,88,2,ascensor;gimnasio,activa,2026-10-05
+P-01133,apartamento,venta,Los Prados,140000,116,1,parqueo;seguridad 24 horas;terraza;área social,activa,2026-11-03
+P-01134,casa,alquiler,Los Prados,1260,163,2,piscina;planta eléctrica;seguridad 24 horas;área social,activa,2026-11-18
+P-01135,apartamento,venta,Gazcue,127000,96,2,planta eléctrica;seguridad 24 horas;terraza,cerrada,2026-11-28
+P-01136,casa,alquiler,Bella Vista,2830,197,3,terraza,activa,2026-10-20
+P-01137,apartamento,venta,Arroyo Hondo,344000,169,1,parqueo;piscina;planta eléctrica;seguridad 24 horas;área social,cerrada,2026-10-23
+P-01138,apartamento,alquiler,Zona Colonial,1040,107,1,gimnasio;piscina,cerrada,2026-10-28
+P-01139,apartamento,venta,Los Cacicazgos,296000,109,1,ascensor;seguridad 24 horas,activa,2026-09-29
+P-01140,oficina,venta,Los Cacicazgos,491000,167,0,gimnasio;planta eléctrica;área social,activa,2026-11-10
+P-01141,apartamento,venta,Piantini,357000,111,2,ascensor;gimnasio;seguridad 24 horas,activa,2026-11-03
+P-01142,apartamento,alquiler,Evaristo Morales,610,59,1,ascensor;parqueo;piscina;seguridad 24 horas,activa,2026-10-28
+P-01143,oficina,alquiler,Arroyo Hondo,1560,141,0,piscina;planta eléctrica,activa,2026-10-14
+P-01144,apartamento,venta,Bella Vista,249000,106,1,seguridad 24 horas;área social,activa,2026-11-05
+P-01145,local,venta,Arroyo Hondo,288000,122,0,ascensor;gimnasio;parqueo;planta eléctrica;seguridad 24 horas,cerrada,2026-11-02
+P-01146,apartamento,venta,Bella Vista,204000,80,2,ascensor;parqueo;seguridad 24 horas;terraza;área social,activa,2026-10-24
+P-01147,apartamento,venta,Mirador Norte,117000,69,2,ascensor;parqueo;seguridad 24 horas,activa,2026-11-04
+P-01148,oficina,venta,Evaristo Morales,242000,136,0,ascensor;gimnasio;piscina;planta eléctrica,cerrada,2026-10-20
+P-01149,apartamento,alquiler,Gazcue,630,60,2,gimnasio;parqueo;piscina;planta eléctrica,activa,2026-11-06
+P-01150,apartamento,alquiler,Bella Vista,2080,148,2,ascensor;gimnasio;parqueo,activa,2026-10-06
+P-01151,apartamento,venta,La Esperilla,215000,99,3,ascensor;gimnasio;parqueo;piscina;terraza,activa,2026-10-19
+P-01152,apartamento,venta,Naco,363000,126,1,ascensor,activa,2026-10-13
+P-01153,apartamento,alquiler,Los Cacicazgos,1810,98,2,gimnasio,activa,2026-11-19
+P-01154,apartamento,alquiler,Mirador Norte,1560,161,2,parqueo;piscina;planta eléctrica;terraza;área social,cerrada,2026-11-12
+P-01155,apartamento,alquiler,Los Cacicazgos,860,53,1,planta eléctrica,activa,2026-10-23
+P-01156,apartamento,venta,Evaristo Morales,139000,81,2,gimnasio;parqueo;piscina;planta eléctrica;área social,activa,2026-11-05
+P-01157,oficina,alquiler,Serrallés,1160,71,0,ascensor;piscina;seguridad 24 horas,activa,2026-11-21
+P-01158,casa,alquiler,Los Cacicazgos,2840,152,3,gimnasio;parqueo;planta eléctrica;seguridad 24 horas;área social,activa,2026-10-10
+P-01159,apartamento,alquiler,Zona Colonial,630,73,1,gimnasio;seguridad 24 horas,activa,2026-10-28
+P-01160,apartamento,alquiler,Mirador Norte,1140,98,1,ascensor;gimnasio,activa,2026-11-16
+P-01161,apartamento,alquiler,Villa Mella,730,164,2,parqueo;área social,activa,2026-11-10
+P-01162,apartamento,alquiler,Bella Vista,1520,136,2,ascensor;piscina;seguridad 24 horas;terraza;área social,cerrada,2026-11-25
+P-01163,apartamento,alquiler,Evaristo Morales,1460,124,2,ascensor;piscina;seguridad 24 horas;terraza,activa,2026-10-01
+P-01164,apartamento,venta,Serrallés,159000,59,1,ascensor;piscina;planta eléctrica;terraza;área social,activa,2026-11-19
+P-01165,apartamento,alquiler,Naco,1930,148,1,gimnasio;seguridad 24 horas;terraza,activa,2026-09-30
+P-01166,apartamento,alquiler,Bella Vista,1190,83,2,parqueo;piscina;seguridad 24 horas,activa,2026-11-08
+P-01167,local,alquiler,Piantini,930,45,0,gimnasio;seguridad 24 horas;área social,activa,2026-11-01
+P-01168,apartamento,alquiler,Piantini,2290,124,2,ascensor;gimnasio;parqueo;seguridad 24 horas;terraza,activa,2026-10-06
+P-01169,oficina,alquiler,Piantini,2400,145,0,gimnasio;parqueo;área social,activa,2026-11-26
+P-01170,apartamento,alquiler,Arroyo Hondo,1420,113,3,ascensor;seguridad 24 horas,activa,2026-11-21
+P-01171,local,alquiler,Piantini,1260,68,0,ascensor;parqueo;área social,activa,2026-11-13
+P-01172,apartamento,alquiler,Bella Vista,840,62,3,ascensor;parqueo;piscina;seguridad 24 horas,activa,2026-10-02
+P-01173,apartamento,alquiler,Naco,1770,125,3,parqueo,activa,2026-10-09
+P-01174,local,alquiler,Evaristo Morales,580,58,0,área social,activa,2026-11-01
+P-01175,apartamento,venta,Naco,269000,106,1,gimnasio;parqueo;piscina;planta eléctrica;área social,activa,2026-11-26
+P-01176,casa,alquiler,Naco,4070,254,2,piscina;planta eléctrica,activa,2026-10-27
+P-01177,local,alquiler,Arroyo Hondo,1560,125,0,gimnasio;área social,activa,2026-10-17
+P-01178,apartamento,venta,Bella Vista,293000,128,2,gimnasio;parqueo;planta eléctrica;seguridad 24 horas,activa,2026-11-06
+P-01179,apartamento,venta,Piantini,371000,111,2,gimnasio;parqueo;seguridad 24 horas;área social,activa,2026-10-08
+P-01180,apartamento,alquiler,Ensanche Ozama,430,89,1,gimnasio;piscina;planta eléctrica;área social,activa,2026-10-20
+P-01181,local,venta,Los Cacicazgos,244000,79,0,gimnasio,activa,2026-11-27
+P-01182,apartamento,alquiler,Arroyo Hondo,710,56,1,parqueo;seguridad 24 horas,activa,2026-10-18
+P-01183,apartamento,venta,Piantini,212000,70,2,seguridad 24 horas,activa,2026-11-18
+P-01184,casa,alquiler,Arroyo Hondo,2490,254,3,terraza;área social,activa,2026-11-19
+P-01185,apartamento,alquiler,Los Prados,1210,114,2,ascensor;planta eléctrica,activa,2026-10-06
+P-01186,casa,venta,Piantini,741000,271,1,seguridad 24 horas,activa,2026-10-05
+P-01187,apartamento,venta,Bella Vista,154000,85,1,piscina,cerrada,2026-10-30
+P-01188,casa,alquiler,Piantini,4690,284,2,gimnasio;piscina;planta eléctrica;seguridad 24 horas,activa,2026-11-14
+P-01189,casa,alquiler,Arroyo Hondo,2770,260,2,ascensor;piscina;planta eléctrica,activa,2026-10-27
+P-01190,apartamento,venta,Piantini,291000,113,2,piscina;planta eléctrica;área social,cerrada,2026-10-05
+P-01191,apartamento,venta,Naco,201000,98,1,seguridad 24 horas,activa,2026-11-05
+P-01192,apartamento,venta,Naco,402000,152,2,ascensor;parqueo;piscina;planta eléctrica;seguridad 24 horas,activa,2026-10-03
+P-01193,local,venta,Gazcue,218000,121,0,ascensor;gimnasio;piscina;terraza,activa,2026-10-03
+P-01194,oficina,venta,Piantini,565000,159,0,parqueo;piscina;planta eléctrica;seguridad 24 horas,activa,2026-10-17
+P-01195,local,venta,Piantini,256000,94,0,ascensor;gimnasio;parqueo;planta eléctrica,activa,2026-11-02
+P-01196,apartamento,venta,Los Prados,194000,122,1,seguridad 24 horas,activa,2026-11-01
+P-01197,apartamento,alquiler,Los Prados,970,103,1,seguridad 24 horas,activa,2026-11-16
+P-01198,local,venta,Mirador Norte,81000,58,0,piscina,activa,2026-11-26
+P-01199,oficina,alquiler,Arroyo Hondo,1380,99,0,parqueo;piscina;seguridad 24 horas;terraza;área social,activa,2026-10-22
+P-01200,apartamento,venta,Piantini,338000,119,2,gimnasio;parqueo;piscina;planta eléctrica;área social,activa,2026-11-12
+P-01201,casa,alquiler,Mirador Norte,2350,235,4,ascensor;parqueo,activa,2026-10-03
+P-01202,apartamento,alquiler,Naco,2380,154,1,parqueo,activa,2026-09-30
+P-01203,casa,alquiler,Piantini,2210,118,3,seguridad 24 horas,cerrada,2026-11-17
+P-01204,oficina,alquiler,Serrallés,1580,136,0,gimnasio;seguridad 24 horas,activa,2026-11-21
+P-01205,casa,venta,Naco,523000,219,3,área social,activa,2026-11-06
+P-01206,apartamento,alquiler,Serrallés,1960,150,2,ascensor;gimnasio;parqueo;piscina,activa,2026-11-20
+P-01207,local,alquiler,Bella Vista,1090,103,0,planta eléctrica,cerrada,2026-11-28
+P-01208,apartamento,alquiler,Piantini,1990,126,2,planta eléctrica,activa,2026-10-13
+P-01209,apartamento,alquiler,Evaristo Morales,2440,162,1,ascensor,activa,2026-10-10
+P-01210,apartamento,venta,Mirador Norte,197000,138,2,gimnasio;área social,activa,2026-10-14
+P-01211,apartamento,alquiler,Naco,1330,108,1,piscina;seguridad 24 horas,activa,2026-10-25
+P-01212,local,alquiler,Evaristo Morales,960,88,0,piscina,cerrada,2026-10-24
+P-01213,casa,alquiler,Los Prados,960,140,3,piscina;planta eléctrica;área social,activa,2026-09-29
+P-01214,oficina,alquiler,Los Prados,1100,110,0,gimnasio;piscina;planta eléctrica;terraza,activa,2026-11-18
+P-01215,apartamento,venta,Zona Colonial,196000,87,2,ascensor;parqueo;piscina;seguridad 24 horas;área social,activa,2026-11-13
+P-01216,apartamento,alquiler,Gazcue,990,105,1,ascensor;parqueo;piscina,activa,2026-10-04
+P-01217,apartamento,alquiler,Zona Colonial,830,87,1,ascensor;gimnasio;seguridad 24 horas;terraza;área social,cerrada,2026-11-01
+P-01218,local,venta,Evaristo Morales,270000,145,0,ascensor;parqueo,activa,2026-10-04
+P-01219,apartamento,venta,Los Prados,168000,139,2,planta eléctrica;seguridad 24 horas,cerrada,2026-10-22
+P-01220,oficina,venta,Gazcue,167000,101,0,parqueo;piscina;seguridad 24 horas,activa,2026-10-24
+P-01221,apartamento,venta,Piantini,234000,81,3,gimnasio;seguridad 24 horas;área social,activa,2026-10-20
+P-01222,oficina,alquiler,Mirador Norte,660,76,0,piscina;planta eléctrica;seguridad 24 horas;terraza;área social,cerrada,2026-11-27
+P-01223,oficina,alquiler,Mirador Norte,1890,167,0,planta eléctrica;seguridad 24 horas;área social,activa,2026-10-01
+P-01224,apartamento,venta,Piantini,260000,100,1,terraza;área social,activa,2026-11-26
+P-01225,apartamento,venta,Villa Mella,139000,143,1,gimnasio;parqueo;piscina;planta eléctrica;seguridad 24 horas,activa,2026-10-16
+P-01226,apartamento,alquiler,Los Cacicazgos,3480,196,1,planta eléctrica,activa,2026-10-31
+P-01227,apartamento,alquiler,Serrallés,1250,114,1,piscina,activa,2026-11-13
+P-01228,casa,venta,Serrallés,525000,257,3,piscina;seguridad 24 horas,activa,2026-11-06
+P-01229,apartamento,venta,Evaristo Morales,317000,131,2,piscina;planta eléctrica,activa,2026-09-30
+P-01230,apartamento,alquiler,Evaristo Morales,2210,154,2,gimnasio,activa,2026-11-27
+P-01231,apartamento,alquiler,Serrallés,690,62,2,área social,activa,2026-10-31
+P-01232,casa,alquiler,Ensanche Ozama,1920,341,1,terraza,activa,2026-11-06
+P-01233,apartamento,venta,Evaristo Morales,165000,89,1,área social,activa,2026-10-26
+P-01234,apartamento,alquiler,Los Cacicazgos,1940,103,1,planta eléctrica;área social,cerrada,2026-11-16
+P-01235,apartamento,alquiler,Naco,780,64,2,gimnasio;planta eléctrica;seguridad 24 horas;terraza;área social,activa,2026-10-05
+P-01236,apartamento,alquiler,Evaristo Morales,920,81,1,ascensor;planta eléctrica;terraza;área social,cerrada,2026-11-04
+P-01237,oficina,venta,Serrallés,183000,96,0,área social,activa,2026-10-12
+P-01238,apartamento,venta,Gazcue,137000,98,2,terraza,activa,2026-11-08
+P-01239,local,venta,Evaristo Morales,167000,78,0,ascensor;parqueo,activa,2026-11-22
+P-01240,apartamento,venta,La Esperilla,158000,92,1,gimnasio;piscina;seguridad 24 horas;área social,activa,2026-11-11
+P-01241,apartamento,venta,Zona Colonial,256000,122,2,ascensor;planta eléctrica,activa,2026-10-23
+P-01242,apartamento,venta,Ensanche Ozama,65000,82,2,ascensor;parqueo;planta eléctrica;terraza;área social,activa,2026-11-01
+P-01243,apartamento,alquiler,Piantini,1230,82,1,gimnasio;planta eléctrica;terraza;área social,activa,2026-11-24
+P-01244,casa,alquiler,Naco,960,80,2,ascensor;gimnasio;piscina;seguridad 24 horas,cerrada,2026-10-07
+P-01245,local,venta,Bella Vista,115000,64,0,gimnasio;seguridad 24 horas,activa,2026-10-13
+P-01246,apartamento,alquiler,Naco,2490,160,3,ascensor;gimnasio;piscina;planta eléctrica;seguridad 24 horas,activa,2026-10-24
+P-01247,apartamento,venta,Ensanche Ozama,108000,104,1,parqueo;terraza;área social,activa,2026-10-30
+P-01248,apartamento,venta,Zona Colonial,194000,97,1,ascensor;piscina;seguridad 24 horas;terraza,activa,2026-10-16
+P-01249,apartamento,alquiler,Piantini,2200,106,1,seguridad 24 horas;área social,activa,2026-11-26
+P-01250,apartamento,alquiler,Bella Vista,900,71,3,parqueo;piscina;planta eléctrica;terraza,activa,2026-10-29
+P-01251,apartamento,venta,Arroyo Hondo,241000,114,2,piscina;área social,activa,2026-11-26
+P-01252,apartamento,venta,Piantini,274000,82,2,ascensor;gimnasio;parqueo;piscina;área social,activa,2026-11-24
+P-01253,apartamento,venta,Evaristo Morales,187000,103,1,ascensor;planta eléctrica;seguridad 24 horas;terraza;área social,activa,2026-10-26
+P-01254,apartamento,alquiler,La Esperilla,2150,152,1,ascensor;piscina;seguridad 24 horas;terraza;área social,activa,2026-11-04
+P-01255,apartamento,venta,Naco,362000,135,1,ascensor;piscina;planta eléctrica;terraza;área social,cerrada,2026-10-10
+P-01256,apartamento,venta,Los Prados,141000,109,2,gimnasio;parqueo;seguridad 24 horas,cerrada,2026-11-10
+P-01257,oficina,alquiler,Mirador Norte,1230,128,0,piscina,activa,2026-11-11
+P-01258,apartamento,venta,Mirador Norte,229000,114,2,ascensor,activa,2026-10-26
+P-01259,apartamento,alquiler,Naco,1580,129,1,ascensor;gimnasio;área social,activa,2026-10-03
+P-01260,apartamento,venta,Ensanche Ozama,151000,124,2,gimnasio;parqueo;piscina;planta eléctrica;terraza,activa,2026-11-14
+P-01261,oficina,venta,Naco,284000,137,0,ascensor;seguridad 24 horas,activa,2026-11-14
+P-01262,oficina,alquiler,Los Prados,1210,144,0,ascensor;gimnasio;piscina;terraza,activa,2026-11-04
+P-01263,apartamento,venta,Naco,226000,106,1,parqueo,cerrada,2026-10-24
+P-01264,apartamento,alquiler,Zona Colonial,940,104,1,planta eléctrica;terraza,cerrada,2026-11-09
+P-01265,apartamento,venta,La Esperilla,204000,107,3,ascensor;planta eléctrica;seguridad 24 horas,activa,2026-11-05
+P-01266,oficina,venta,Arroyo Hondo,234000,136,0,ascensor;piscina;planta eléctrica;seguridad 24 horas;terraza,activa,2026-10-27
+P-01267,casa,alquiler,Los Prados,1460,155,2,gimnasio;parqueo,activa,2026-11-26
+P-01268,oficina,alquiler,Gazcue,1000,97,0,área social,activa,2026-11-08
+P-01269,oficina,venta,Gazcue,153000,124,0,gimnasio;piscina;terraza,activa,2026-10-02
+P-01270,casa,venta,Ensanche Ozama,245000,251,2,parqueo;área social,cerrada,2026-10-02
+P-01271,apartamento,venta,La Esperilla,308000,125,1,parqueo;terraza;área social,activa,2026-10-22
+P-01272,local,alquiler,Bella Vista,1210,86,0,ascensor;gimnasio;planta eléctrica;seguridad 24 horas,activa,2026-11-20
+P-01273,local,alquiler,Piantini,2180,112,0,ascensor;piscina;planta eléctrica,activa,2026-10-15
+P-01274,apartamento,alquiler,Bella Vista,1490,149,2,parqueo;área social,activa,2026-11-09
+P-01275,apartamento,venta,Evaristo Morales,293000,116,1,gimnasio;parqueo;planta eléctrica;terraza;área social,activa,2026-11-13
+P-01276,apartamento,venta,Evaristo Morales,156000,84,1,gimnasio,activa,2026-10-06
+P-01277,apartamento,alquiler,Zona Colonial,930,72,1,ascensor,activa,2026-11-21
+P-01278,apartamento,alquiler,Piantini,2760,152,2,piscina;planta eléctrica;área social,activa,2026-11-27
+P-01279,oficina,venta,Ensanche Ozama,78000,98,0,piscina;seguridad 24 horas;terraza;área social,activa,2026-10-16
+P-01280,apartamento,alquiler,Serrallés,620,54,2,gimnasio;piscina;seguridad 24 horas,activa,2026-11-10
+P-01281,casa,venta,Piantini,615000,180,3,ascensor;piscina;seguridad 24 horas;área social,activa,2026-11-24
+P-01282,casa,venta,Arroyo Hondo,476000,296,1,piscina;terraza,cerrada,2026-11-08
+P-01283,oficina,alquiler,Arroyo Hondo,960,81,0,gimnasio;parqueo;piscina;seguridad 24 horas;área social,activa,2026-10-04
+P-01284,apartamento,alquiler,Piantini,2910,173,2,seguridad 24 horas,cerrada,2026-11-15
+P-01285,apartamento,venta,Arroyo Hondo,303000,157,1,ascensor;seguridad 24 horas,activa,2026-10-04
+P-01286,apartamento,alquiler,Zona Colonial,1340,133,2,gimnasio;seguridad 24 horas;terraza,activa,2026-11-12
+P-01287,casa,alquiler,Evaristo Morales,2680,206,2,piscina;terraza,activa,2026-10-10
+P-01288,apartamento,alquiler,Serrallés,2150,141,1,ascensor;gimnasio;planta eléctrica;área social,activa,2026-10-07
+P-01289,local,alquiler,Bella Vista,1490,98,0,ascensor;gimnasio;parqueo;piscina;área social,activa,2026-11-09
+P-01290,apartamento,venta,Mirador Norte,151000,92,1,piscina,activa,2026-11-16
+P-01291,apartamento,alquiler,Gazcue,830,84,1,gimnasio;parqueo,activa,2026-10-04
+P-01292,local,venta,Naco,139000,60,0,seguridad 24 horas,activa,2026-11-19
+P-01293,casa,alquiler,Piantini,2430,119,3,piscina;terraza,activa,2026-11-16
+P-01294,oficina,venta,Arroyo Hondo,291000,133,0,seguridad 24 horas,activa,2026-11-18
+P-01295,apartamento,venta,Naco,200000,94,2,piscina,activa,2026-09-30
+P-01296,apartamento,venta,Gazcue,136000,86,1,ascensor;gimnasio;planta eléctrica;área social,activa,2026-10-08
+P-01297,casa,venta,Gazcue,302000,247,4,ascensor;parqueo;piscina;seguridad 24 horas;terraza,activa,2026-10-24
+P-01298,apartamento,alquiler,Piantini,2350,119,3,ascensor;piscina;seguridad 24 horas;área social,activa,2026-09-29
+P-01299,apartamento,alquiler,Arroyo Hondo,1480,151,2,ascensor;piscina;planta eléctrica;terraza,cerrada,2026-10-17
+P-01300,apartamento,venta,Piantini,194000,68,1,ascensor,activa,2026-11-26
+P-01301,apartamento,venta,Zona Colonial,210000,130,2,ascensor;área social,activa,2026-10-04
+P-01302,apartamento,alquiler,Arroyo Hondo,800,64,2,parqueo;seguridad 24 horas;área social,activa,2026-11-21
+P-01303,apartamento,venta,Piantini,305000,115,1,piscina;seguridad 24 horas,activa,2026-10-21
+P-01304,apartamento,alquiler,Gazcue,660,85,2,ascensor;parqueo;piscina;seguridad 24 horas;terraza,activa,2026-09-29
+P-01305,oficina,venta,Zona Colonial,294000,135,0,ascensor;gimnasio;planta eléctrica;terraza;área social,activa,2026-10-24
+P-01306,apartamento,alquiler,Gazcue,880,112,1,parqueo;piscina;terraza;área social,activa,2026-10-18
+P-01307,casa,alquiler,Gazcue,1320,129,2,seguridad 24 horas;área social,activa,2026-11-14
+P-01308,casa,alquiler,Los Prados,2150,224,3,ascensor;gimnasio;parqueo;seguridad 24 horas;área social,activa,2026-11-12
+P-01309,local,venta,Arroyo Hondo,332000,140,0,gimnasio;parqueo;terraza,activa,2026-10-15
+P-01310,casa,venta,La Esperilla,400000,237,4,ascensor;gimnasio;planta eléctrica,activa,2026-10-24
+P-01311,local,alquiler,Mirador Norte,770,73,0,ascensor;parqueo;piscina;planta eléctrica;terraza,activa,2026-11-14
+P-01312,apartamento,alquiler,Serrallés,1710,103,2,seguridad 24 horas,cerrada,2026-11-03
+P-01313,casa,venta,Gazcue,322000,241,3,ascensor;gimnasio;parqueo,activa,2026-10-30
+P-01314,casa,alquiler,Piantini,1120,57,2,planta eléctrica;área social,cerrada,2026-11-28
+P-01315,casa,venta,Piantini,872000,351,2,parqueo;piscina;planta eléctrica,activa,2026-11-12
+P-01316,apartamento,alquiler,Evaristo Morales,1140,99,1,seguridad 24 horas,activa,2026-10-04
+P-01317,oficina,alquiler,Piantini,1340,79,0,ascensor;gimnasio;piscina;terraza,activa,2026-10-14
+P-01318,apartamento,venta,Los Prados,165000,125,2,ascensor;terraza,activa,2026-10-10
+P-01319,apartamento,alquiler,Bella Vista,1140,109,1,ascensor;gimnasio;planta eléctrica;terraza,activa,2026-10-22
+P-01320,oficina,venta,Evaristo Morales,411000,168,0,ascensor;parqueo;área social,activa,2026-10-29
+P-01321,apartamento,venta,Naco,217000,108,1,ascensor;gimnasio;parqueo;piscina,cerrada,2026-10-30
+P-01322,apartamento,venta,Bella Vista,212000,114,1,terraza,activa,2026-10-22
+P-01323,apartamento,alquiler,Mirador Norte,1370,123,1,ascensor,activa,2026-10-09
+P-01324,apartamento,alquiler,Zona Colonial,1770,140,3,piscina;planta eléctrica,activa,2026-11-09
+P-01325,casa,venta,Piantini,1013000,286,2,ascensor;gimnasio;planta eléctrica;terraza,cerrada,2026-11-04
+P-01326,local,venta,Arroyo Hondo,141000,63,0,ascensor;parqueo;seguridad 24 horas;área social,activa,2026-10-22
+P-01327,local,venta,Bella Vista,159000,86,0,ascensor;piscina;planta eléctrica;terraza,activa,2026-10-17
+P-01328,oficina,venta,Arroyo Hondo,109000,61,0,ascensor;planta eléctrica;terraza;área social,cerrada,2026-11-15
+P-01329,oficina,venta,Serrallés,102000,42,0,gimnasio;parqueo;área social,activa,2026-11-10
+P-01330,apartamento,venta,Mirador Norte,182000,134,2,piscina,activa,2026-10-27
+P-01331,apartamento,venta,Zona Colonial,230000,145,1,planta eléctrica;terraza;área social,activa,2026-11-03
+P-01332,local,venta,Naco,364000,152,0,piscina;seguridad 24 horas;área social,activa,2026-11-13
+P-01333,apartamento,venta,Bella Vista,118000,61,2,ascensor;parqueo;planta eléctrica,cerrada,2026-10-25
+P-01334,apartamento,alquiler,Zona Colonial,1070,108,1,planta eléctrica;seguridad 24 horas;terraza;área social,activa,2026-10-14
+P-01335,local,alquiler,Evaristo Morales,820,63,0,parqueo,activa,2026-10-08
+P-01336,apartamento,alquiler,Bella Vista,920,92,2,gimnasio;parqueo;piscina;planta eléctrica;área social,activa,2026-11-18
+P-01337,apartamento,venta,Arroyo Hondo,214000,131,1,área social,activa,2026-11-07
+P-01338,apartamento,venta,Bella Vista,279000,114,1,ascensor;parqueo;planta eléctrica;seguridad 24 horas;terraza,activa,2026-10-21
+P-01339,apartamento,alquiler,Arroyo Hondo,1340,123,1,gimnasio,activa,2026-10-08
+P-01340,casa,alquiler,Mirador Norte,1170,118,2,ascensor;gimnasio;parqueo;área social,activa,2026-10-29
+P-01341,apartamento,alquiler,Piantini,2610,145,2,parqueo,activa,2026-10-04
+P-01342,oficina,alquiler,Naco,810,60,0,gimnasio;planta eléctrica;seguridad 24 horas;terraza;área social,cerrada,2026-11-14
+P-01343,local,venta,Villa Mella,75000,94,0,piscina;planta eléctrica;área social,cerrada,2026-11-23
+P-01344,apartamento,alquiler,Serrallés,1510,122,2,planta eléctrica;seguridad 24 horas,activa,2026-10-19
+P-01345,apartamento,venta,La Esperilla,150000,88,1,gimnasio,activa,2026-11-03
+P-01346,casa,venta,Los Prados,583000,327,3,gimnasio;parqueo;seguridad 24 horas;terraza;área social,activa,2026-11-09
+P-01347,apartamento,alquiler,Los Prados,1570,157,1,ascensor;parqueo;seguridad 24 horas,cerrada,2026-10-26
+P-01348,casa,alquiler,Piantini,4180,265,4,ascensor;área social,activa,2026-11-07
+P-01349,casa,alquiler,Bella Vista,2150,211,3,ascensor;seguridad 24 horas,activa,2026-11-10
+P-01350,casa,venta,Naco,153000,68,1,ascensor;planta eléctrica;terraza;área social,activa,2026-11-26
+P-01351,apartamento,alquiler,Gazcue,1010,120,2,terraza;área social,activa,2026-11-02
+P-01352,apartamento,venta,Bella Vista,128000,73,3,ascensor;gimnasio;seguridad 24 horas;área social,activa,2026-10-10
+P-01353,apartamento,alquiler,Los Prados,770,98,2,gimnasio,activa,2026-10-18
+P-01354,casa,alquiler,Serrallés,2010,133,2,área social,activa,2026-10-29
+P-01355,apartamento,alquiler,Naco,1480,113,1,ascensor;gimnasio;planta eléctrica,activa,2026-10-18
+P-01356,oficina,alquiler,Piantini,700,35,0,piscina,activa,2026-11-13
+P-01357,apartamento,venta,Los Prados,139000,82,1,gimnasio;parqueo;piscina;planta eléctrica;terraza,activa,2026-11-20
+P-01358,apartamento,venta,Bella Vista,332000,154,1,ascensor;parqueo;piscina;seguridad 24 horas,activa,2026-11-28
+P-01359,apartamento,venta,Los Cacicazgos,285000,91,1,seguridad 24 horas,activa,2026-10-29
+P-01360,apartamento,alquiler,Serrallés,2060,136,1,área social,activa,2026-10-24
+P-01361,local,venta,Naco,348000,126,0,parqueo;piscina,activa,2026-11-24
+P-01362,apartamento,alquiler,Los Cacicazgos,2260,121,2,planta eléctrica;terraza;área social,activa,2026-10-06
+P-01363,apartamento,venta,La Esperilla,244000,105,1,ascensor;gimnasio;parqueo;terraza,activa,2026-11-03
+P-01364,oficina,alquiler,Arroyo Hondo,810,77,0,gimnasio;terraza,activa,2026-10-29
+P-01365,apartamento,venta,Piantini,394000,120,2,planta eléctrica;seguridad 24 horas,activa,2026-09-30
+P-01366,oficina,venta,Bella Vista,327000,157,0,ascensor;gimnasio;piscina;área social,activa,2026-10-28
+P-01367,apartamento,venta,Mirador Norte,136000,90,2,piscina;área social,activa,2026-11-28
+P-01368,casa,venta,Mirador Norte,419000,310,3,seguridad 24 horas;terraza;área social,activa,2026-10-21
+P-01369,oficina,alquiler,Naco,2200,170,0,gimnasio,cerrada,2026-10-17
+P-01370,local,venta,Bella Vista,113000,56,0,gimnasio;seguridad 24 horas,activa,2026-11-04
+P-01371,casa,alquiler,Piantini,3030,211,3,parqueo;seguridad 24 horas;terraza;área social,activa,2026-10-30
+P-01372,apartamento,venta,Zona Colonial,386000,181,1,planta eléctrica;seguridad 24 horas,activa,2026-10-27
+P-01373,local,alquiler,Serrallés,1220,82,0,ascensor;piscina;seguridad 24 horas;terraza,activa,2026-10-07
+P-01374,casa,alquiler,Gazcue,1550,190,2,parqueo;piscina;seguridad 24 horas;terraza,activa,2026-11-02
+P-01375,oficina,venta,Naco,397000,191,0,gimnasio;parqueo;planta eléctrica;terraza,activa,2026-10-23
+P-01376,apartamento,alquiler,Zona Colonial,1020,101,1,parqueo;planta eléctrica;área social,activa,2026-10-16
+P-01377,apartamento,venta,Bella Vista,172000,74,1,piscina;área social,activa,2026-10-31
+P-01378,apartamento,venta,Piantini,265000,92,2,ascensor;parqueo;piscina;seguridad 24 horas;terraza,activa,2026-10-30
+P-01379,casa,venta,Los Prados,459000,289,3,ascensor;planta eléctrica;terraza,activa,2026-11-07
+P-01380,apartamento,venta,Evaristo Morales,283000,137,1,gimnasio;parqueo;seguridad 24 horas;área social,activa,2026-10-14
+P-01381,apartamento,alquiler,Gazcue,1200,115,3,ascensor,activa,2026-10-28
+P-01382,casa,venta,Serrallés,381000,183,3,ascensor;parqueo;planta eléctrica;seguridad 24 horas;terraza,activa,2026-10-20
+P-01383,apartamento,venta,Zona Colonial,172000,102,1,gimnasio;piscina;planta eléctrica;terraza;área social,activa,2026-10-26
+P-01384,apartamento,alquiler,Naco,2010,121,1,gimnasio;parqueo,activa,2026-11-10
+P-01385,apartamento,venta,Gazcue,147000,87,2,gimnasio;piscina;planta eléctrica;terraza,activa,2026-10-29
+P-01386,apartamento,venta,La Esperilla,147000,86,2,ascensor;parqueo;terraza,activa,2026-10-14
+P-01387,oficina,alquiler,Ensanche Ozama,710,107,0,seguridad 24 horas,activa,2026-11-08
+P-01388,casa,venta,Zona Colonial,181000,89,2,ascensor;gimnasio;parqueo;piscina;área social,activa,2026-11-06
+P-01389,apartamento,venta,Gazcue,200000,129,2,piscina;seguridad 24 horas;terraza,activa,2026-10-09
+P-01390,casa,venta,Los Prados,363000,264,2,piscina;terraza;área social,cerrada,2026-10-01
+P-01391,apartamento,venta,Evaristo Morales,282000,117,2,gimnasio;parqueo;terraza,activa,2026-11-19
+P-01392,apartamento,alquiler,Piantini,2800,146,1,parqueo;área social,cerrada,2026-11-27
+P-01393,apartamento,venta,Serrallés,284000,109,1,gimnasio;parqueo;piscina;planta eléctrica;seguridad 24 horas,activa,2026-10-25
+P-01394,apartamento,alquiler,Naco,1800,118,1,ascensor;gimnasio;piscina;terraza,activa,2026-10-30
+P-01395,apartamento,alquiler,Naco,1340,80,2,gimnasio;parqueo;piscina;planta eléctrica;área social,activa,2026-11-16
+P-01396,apartamento,alquiler,Bella Vista,1300,99,4,gimnasio;piscina;seguridad 24 horas;terraza,activa,2026-11-04
+P-01397,apartamento,alquiler,Los Prados,1330,125,2,parqueo,activa,2026-11-05
+P-01398,apartamento,venta,Piantini,226000,66,1,gimnasio,activa,2026-11-16
+P-01399,apartamento,alquiler,Arroyo Hondo,1070,115,1,parqueo;seguridad 24 horas;terraza;área social,activa,2026-10-06
+P-01400,apartamento,venta,Piantini,320000,114,1,planta eléctrica;seguridad 24 horas;terraza,activa,2026-11-22
+P-01401,casa,alquiler,Piantini,4730,282,3,parqueo;piscina;planta eléctrica;terraza,activa,2026-11-15
+P-01402,apartamento,alquiler,Mirador Norte,1140,114,1,parqueo;piscina;terraza,activa,2026-11-17
+P-01403,apartamento,alquiler,Zona Colonial,1170,114,1,piscina;seguridad 24 horas;terraza;área social,cerrada,2026-11-21
+P-01404,local,alquiler,Arroyo Hondo,950,79,0,gimnasio;planta eléctrica;seguridad 24 horas;área social,activa,2026-11-11
+P-01405,oficina,venta,Los Prados,151000,114,0,gimnasio;piscina;planta eléctrica;seguridad 24 horas,activa,2026-10-31
+P-01406,apartamento,alquiler,Evaristo Morales,1550,103,1,ascensor;terraza,activa,2026-10-11
+P-01407,apartamento,venta,Mirador Norte,164000,110,2,planta eléctrica;terraza;área social,activa,2026-11-03
+P-01408,apartamento,venta,Gazcue,167000,135,1,ascensor;planta eléctrica;seguridad 24 horas,activa,2026-10-21
+P-01409,local,venta,Arroyo Hondo,256000,114,0,parqueo;planta eléctrica,activa,2026-11-28
+P-01410,apartamento,venta,Mirador Norte,269000,140,1,ascensor;parqueo,activa,2026-11-25
+P-01411,apartamento,venta,Arroyo Hondo,210000,106,2,parqueo;piscina,activa,2026-10-04
+P-01412,oficina,venta,Serrallés,167000,88,0,gimnasio;seguridad 24 horas;terraza;área social,cerrada,2026-10-26
+P-01413,local,venta,Evaristo Morales,179000,87,0,seguridad 24 horas,cerrada,2026-10-24
+P-01414,casa,alquiler,Naco,2770,223,3,gimnasio;parqueo;planta eléctrica;terraza,activa,2026-09-30
+P-01415,apartamento,venta,Bella Vista,286000,108,1,ascensor;parqueo;piscina;planta eléctrica;seguridad 24 horas,cerrada,2026-09-30
+P-01416,apartamento,alquiler,Bella Vista,2300,206,1,piscina;planta eléctrica;seguridad 24 horas;terraza,activa,2026-11-17
+P-01417,casa,venta,Evaristo Morales,759000,321,2,terraza,activa,2026-11-19
+P-01418,apartamento,alquiler,Serrallés,1100,84,2,piscina,activa,2026-10-16
+P-01419,apartamento,venta,La Esperilla,255000,134,1,piscina,activa,2026-10-26
+P-01420,apartamento,venta,Bella Vista,201000,114,1,ascensor,cerrada,2026-11-15
+P-01421,apartamento,venta,Zona Colonial,175000,83,1,ascensor,activa,2026-10-04
+P-01422,apartamento,venta,Bella Vista,143000,55,2,gimnasio;parqueo;piscina;seguridad 24 horas;área social,activa,2026-11-10
+P-01423,local,alquiler,Evaristo Morales,1110,94,0,parqueo;piscina;planta eléctrica;seguridad 24 horas;área social,activa,2026-10-19
+P-01424,local,alquiler,Evaristo Morales,1080,71,0,gimnasio;planta eléctrica;seguridad 24 horas;terraza;área social,activa,2026-11-28
+P-01425,apartamento,alquiler,Piantini,1740,103,2,gimnasio;planta eléctrica;seguridad 24 horas;terraza,activa,2026-10-01
+P-01426,casa,venta,Piantini,831000,243,2,parqueo;piscina;planta eléctrica,activa,2026-11-18
+P-01427,apartamento,venta,Arroyo Hondo,170000,72,2,gimnasio;parqueo;piscina;planta eléctrica;área social,activa,2026-10-15
+P-01428,casa,alquiler,Evaristo Morales,1990,167,2,ascensor;gimnasio;piscina;planta eléctrica;terraza,activa,2026-11-19
+P-01429,apartamento,venta,Los Prados,195000,110,3,ascensor;gimnasio;planta eléctrica;seguridad 24 horas;terraza,cerrada,2026-10-12
+P-01430,casa,venta,Los Prados,397000,296,3,ascensor;gimnasio;terraza,activa,2026-11-01
+P-01431,apartamento,venta,Naco,205000,88,1,parqueo;seguridad 24 horas,activa,2026-11-22
+P-01432,casa,alquiler,Gazcue,2290,236,2,piscina;seguridad 24 horas;área social,activa,2026-10-12
+P-01433,casa,venta,Serrallés,757000,278,3,planta eléctrica;seguridad 24 horas;área social,cerrada,2026-10-21
+P-01434,apartamento,alquiler,Piantini,2920,148,2,piscina;seguridad 24 horas;terraza;área social,cerrada,2026-10-13
+P-01435,oficina,venta,Arroyo Hondo,255000,139,0,gimnasio;planta eléctrica;seguridad 24 horas;área social,activa,2026-11-26
+P-01436,local,venta,Los Cacicazgos,191000,63,0,gimnasio;piscina;planta eléctrica;área social,activa,2026-11-24
+P-01437,apartamento,venta,La Esperilla,91000,52,1,ascensor;planta eléctrica,activa,2026-11-25
+P-01438,apartamento,alquiler,Piantini,2530,132,1,ascensor;piscina;área social,activa,2026-10-15
+P-01439,apartamento,alquiler,Arroyo Hondo,1130,85,1,gimnasio;piscina;terraza;área social,activa,2026-10-18
+P-01440,casa,venta,Bella Vista,408000,231,2,piscina;seguridad 24 horas;área social,activa,2026-10-15
+P-01441,casa,alquiler,Los Prados,2900,279,3,área social,cerrada,2026-11-12
+P-01442,apartamento,alquiler,Piantini,2190,138,3,ascensor;piscina;seguridad 24 horas;área social,activa,2026-10-14
+P-01443,apartamento,venta,Ensanche Ozama,109000,106,1,ascensor;piscina;terraza,activa,2026-10-14
+P-01444,apartamento,venta,Gazcue,217000,176,2,planta eléctrica,activa,2026-10-17
+P-01445,apartamento,venta,Los Cacicazgos,219000,82,2,terraza,activa,2026-11-24
+P-01446,oficina,venta,Serrallés,244000,127,0,gimnasio;seguridad 24 horas;terraza;área social,activa,2026-11-19
+P-01447,apartamento,venta,Ensanche Ozama,96000,113,1,planta eléctrica,activa,2026-10-30
+P-01448,casa,venta,Gazcue,422000,232,2,ascensor;gimnasio;terraza;área social,activa,2026-11-27
+P-01449,apartamento,alquiler,Piantini,1570,93,2,seguridad 24 horas;área social,activa,2026-11-19
+P-01450,apartamento,venta,Villa Mella,76000,82,1,parqueo,cerrada,2026-10-24
+P-01451,apartamento,venta,Piantini,278000,76,2,seguridad 24 horas;terraza,cerrada,2026-10-17
+P-01452,apartamento,venta,Los Cacicazgos,412000,129,1,ascensor;seguridad 24 horas,activa,2026-11-26
+P-01453,local,alquiler,Serrallés,690,51,0,piscina;terraza,activa,2026-10-14
+P-01454,local,alquiler,Naco,2030,124,0,ascensor;piscina;seguridad 24 horas;terraza,cerrada,2026-10-27
+P-01455,apartamento,venta,Bella Vista,283000,115,1,gimnasio;parqueo;área social,activa,2026-10-29
+P-01456,apartamento,venta,Piantini,324000,89,1,seguridad 24 horas;área social,activa,2026-10-11
+P-01457,casa,venta,Evaristo Morales,551000,219,3,terraza,activa,2026-11-15
+P-01458,apartamento,alquiler,Evaristo Morales,1120,94,3,área social,activa,2026-10-19
+P-01459,apartamento,venta,Piantini,390000,133,1,piscina;terraza,activa,2026-11-01
+P-01460,apartamento,venta,Los Prados,201000,136,1,área social,cerrada,2026-11-27
+P-01461,apartamento,alquiler,La Esperilla,1560,110,1,ascensor;terraza,activa,2026-10-28
+P-01462,apartamento,alquiler,Gazcue,920,104,2,parqueo;piscina;seguridad 24 horas;terraza;área social,activa,2026-10-17
+P-01463,casa,alquiler,Serrallés,1730,152,2,ascensor;gimnasio;planta eléctrica;terraza,activa,2026-11-23
+P-01464,apartamento,alquiler,Arroyo Hondo,1260,101,1,ascensor;seguridad 24 horas;área social,activa,2026-10-24
+P-01465,casa,venta,Ensanche Ozama,206000,235,2,ascensor;parqueo;terraza,activa,2026-11-10
+P-01466,apartamento,alquiler,Los Prados,1140,110,2,gimnasio;piscina;terraza;área social,activa,2026-11-08
+P-01467,oficina,alquiler,Zona Colonial,490,48,0,ascensor;seguridad 24 horas;terraza,cerrada,2026-10-08
+P-01468,local,alquiler,Evaristo Morales,980,81,0,terraza,activa,2026-10-11
+P-01469,apartamento,alquiler,Mirador Norte,690,60,2,piscina;terraza;área social,activa,2026-10-07
+P-01470,apartamento,alquiler,Zona Colonial,2130,177,2,ascensor;gimnasio;parqueo;piscina;seguridad 24 horas,activa,2026-11-06
+P-01471,casa,alquiler,La Esperilla,3510,248,4,ascensor;gimnasio;parqueo;planta eléctrica;terraza,cerrada,2026-11-12
+P-01472,apartamento,alquiler,Mirador Norte,1280,126,1,gimnasio;parqueo;piscina,activa,2026-11-21
+P-01473,apartamento,alquiler,Naco,1100,96,1,gimnasio;seguridad 24 horas;área social,activa,2026-10-03
+P-01474,local,alquiler,Los Prados,440,57,0,gimnasio;parqueo;seguridad 24 horas;terraza;área social,activa,2026-10-14
+P-01475,apartamento,alquiler,Los Prados,990,133,1,piscina;seguridad 24 horas;área social,activa,2026-10-19
+P-01476,local,venta,Bella Vista,185000,85,0,planta eléctrica;seguridad 24 horas;área social,activa,2026-11-27
+P-01477,apartamento,venta,Naco,444000,145,1,planta eléctrica;seguridad 24 horas,cerrada,2026-10-15
+P-01478,oficina,venta,Bella Vista,351000,182,0,ascensor;gimnasio;parqueo;terraza;área social,cerrada,2026-10-01
+P-01479,casa,venta,Piantini,911000,293,3,ascensor;parqueo;piscina;planta eléctrica;área social,activa,2026-10-21
+P-01480,apartamento,alquiler,Naco,1460,114,2,gimnasio;piscina,activa,2026-10-10
+P-01481,apartamento,venta,Ensanche Ozama,85000,103,1,parqueo,cerrada,2026-11-21
+P-01482,apartamento,venta,Serrallés,356000,187,2,parqueo;planta eléctrica,activa,2026-10-30
+P-01483,local,alquiler,Naco,1630,135,0,ascensor;gimnasio;parqueo;piscina,activa,2026-10-09
+P-01484,oficina,alquiler,Arroyo Hondo,640,61,0,parqueo;planta eléctrica;seguridad 24 horas;terraza,cerrada,2026-10-16
+P-01485,apartamento,alquiler,Bella Vista,2760,191,1,gimnasio;piscina;área social,cerrada,2026-11-22
+P-01486,casa,venta,Arroyo Hondo,407000,240,3,parqueo;planta eléctrica;terraza,activa,2026-11-19
+P-01487,apartamento,venta,Bella Vista,133000,69,2,ascensor;gimnasio;terraza;área social,activa,2026-10-14
+P-01488,apartamento,venta,Arroyo Hondo,263000,118,1,gimnasio;seguridad 24 horas;área social,cerrada,2026-11-01
+P-01489,apartamento,alquiler,Arroyo Hondo,2070,148,1,ascensor,activa,2026-11-19
+P-01490,apartamento,alquiler,Los Cacicazgos,2060,127,2,parqueo;piscina;seguridad 24 horas;terraza;área social,cerrada,2026-10-20
+P-01491,apartamento,venta,Serrallés,302000,130,1,planta eléctrica;seguridad 24 horas;terraza;área social,cerrada,2026-11-16
+P-01492,oficina,alquiler,La Esperilla,1000,78,0,ascensor;piscina;seguridad 24 horas;área social,activa,2026-11-01
+P-01493,oficina,alquiler,Bella Vista,920,73,0,ascensor;piscina;seguridad 24 horas;área social,activa,2026-10-13
+P-01494,apartamento,venta,Naco,424000,172,1,gimnasio;parqueo;piscina;terraza,activa,2026-10-07
+P-01495,local,venta,Zona Colonial,203000,127,0,gimnasio;planta eléctrica;terraza,activa,2026-10-15
+P-01496,apartamento,alquiler,Evaristo Morales,1610,122,1,piscina;planta eléctrica,activa,2026-11-21
+P-01497,apartamento,alquiler,Los Cacicazgos,1570,116,1,ascensor;gimnasio;piscina;planta eléctrica;área social,activa,2026-11-25
+P-01498,local,venta,Naco,297000,142,0,seguridad 24 horas;área social,activa,2026-09-29
+P-01499,apartamento,venta,Gazcue,217000,148,2,parqueo;seguridad 24 horas;terraza,activa,2026-10-07
+P-01500,apartamento,alquiler,Mirador Norte,1210,145,2,parqueo;seguridad 24 horas;área social,activa,2026-10-29
+P-01501,apartamento,venta,Bella Vista,304000,119,1,área social,activa,2026-11-23
+P-01502,apartamento,venta,Bella Vista,205000,115,2,área social,activa,2026-11-23
+P-01503,oficina,alquiler,Mirador Norte,1200,113,0,ascensor;piscina;seguridad 24 horas,activa,2026-10-19
+P-01504,apartamento,venta,Naco,218000,87,1,planta eléctrica;terraza,activa,2026-11-04
+P-01505,apartamento,alquiler,Piantini,1850,100,4,gimnasio;piscina,activa,2026-11-20
+P-01506,apartamento,alquiler,Los Prados,770,86,1,gimnasio;parqueo;piscina;seguridad 24 horas;área social,activa,2026-11-09
+P-01507,apartamento,alquiler,Bella Vista,530,35,2,terraza,activa,2026-11-06
+P-01508,oficina,alquiler,Arroyo Hondo,1900,153,0,gimnasio;piscina;planta eléctrica,activa,2026-11-13
+P-01509,apartamento,venta,Arroyo Hondo,203000,113,2,ascensor;gimnasio;piscina;terraza,cerrada,2026-11-22
+P-01510,apartamento,alquiler,Los Prados,1620,152,1,ascensor;terraza,activa,2026-10-07
+P-01511,casa,venta,Gazcue,111000,82,4,terraza,activa,2026-11-26
+P-01512,local,alquiler,Bella Vista,1850,152,0,parqueo,activa,2026-11-19
+P-01513,apartamento,alquiler,Serrallés,1220,84,1,ascensor,activa,2026-11-17
+P-01514,apartamento,venta,Los Prados,111000,72,1,ascensor;gimnasio;planta eléctrica;terraza,activa,2026-10-16
+P-01515,local,alquiler,Piantini,1180,81,0,planta eléctrica;seguridad 24 horas;terraza;área social,cerrada,2026-10-01
+P-01516,oficina,alquiler,Evaristo Morales,1660,116,0,parqueo;planta eléctrica;seguridad 24 horas;terraza;área social,activa,2026-11-03
+P-01517,casa,venta,Piantini,473000,155,3,parqueo;terraza;área social,cerrada,2026-11-02
+P-01518,apartamento,venta,Serrallés,119000,57,2,ascensor;piscina;planta eléctrica;terraza;área social,cerrada,2026-10-07
+P-01519,apartamento,alquiler,Evaristo Morales,2090,159,2,gimnasio;piscina;planta eléctrica,activa,2026-10-24
+P-01520,apartamento,alquiler,Naco,1930,132,1,ascensor;piscina;seguridad 24 horas,activa,2026-11-03
+P-01521,apartamento,alquiler,Serrallés,1190,87,1,parqueo;piscina;planta eléctrica;seguridad 24 horas;terraza,cerrada,2026-11-04
+P-01522,apartamento,venta,Evaristo Morales,334000,140,2,piscina;seguridad 24 horas;terraza,activa,2026-10-30
+P-01523,casa,venta,Naco,576000,264,2,ascensor;planta eléctrica,activa,2026-10-03
+P-01524,apartamento,alquiler,Los Prados,960,131,2,parqueo;terraza;área social,activa,2026-10-13
+P-01525,apartamento,venta,Naco,301000,109,2,parqueo;área social,activa,2026-10-30
+P-01526,casa,alquiler,Mirador Norte,2580,279,3,ascensor;piscina;área social,activa,2026-10-08
+P-01527,oficina,alquiler,Piantini,890,52,0,parqueo;piscina;seguridad 24 horas;área social,activa,2026-10-22
+P-01528,casa,venta,La Esperilla,397000,206,3,ascensor;gimnasio,activa,2026-11-10
+P-01529,apartamento,venta,Piantini,377000,140,2,parqueo,activa,2026-11-09
+P-01530,apartamento,venta,Evaristo Morales,99000,42,1,ascensor,activa,2026-10-15
+P-01531,apartamento,venta,Serrallés,239000,111,4,ascensor,cerrada,2026-11-11
+P-01532,apartamento,alquiler,Naco,2440,145,1,parqueo;piscina;terraza,activa,2026-11-21
+P-01533,apartamento,venta,Gazcue,232000,163,2,ascensor;gimnasio;planta eléctrica;seguridad 24 horas;terraza,activa,2026-11-12
+P-01534,apartamento,venta,Zona Colonial,137000,78,1,terraza,activa,2026-11-19
+P-01535,apartamento,alquiler,Zona Colonial,800,91,1,ascensor;gimnasio;parqueo;piscina;área social,activa,2026-11-26
+P-01536,local,alquiler,Naco,1920,119,0,ascensor;gimnasio;piscina;seguridad 24 horas;área social,activa,2026-11-28
+P-01537,apartamento,alquiler,Naco,2170,154,2,parqueo;área social,activa,2026-10-27
+P-01538,local,venta,Evaristo Morales,168000,74,0,gimnasio;piscina,activa,2026-11-06
+P-01539,local,venta,Arroyo Hondo,113000,66,0,ascensor;gimnasio;terraza,activa,2026-11-27
+P-01540,apartamento,alquiler,Gazcue,710,103,3,ascensor;terraza,activa,2026-11-27
+P-01541,oficina,venta,Zona Colonial,187000,124,0,gimnasio;seguridad 24 horas,activa,2026-10-11
+P-01542,apartamento,venta,Evaristo Morales,300000,140,1,planta eléctrica;área social,activa,2026-10-31
+P-01543,oficina,venta,Piantini,244000,99,0,gimnasio;terraza,activa,2026-10-17
+P-01544,apartamento,alquiler,Piantini,1860,115,1,piscina,activa,2026-10-26
+P-01545,apartamento,venta,Arroyo Hondo,265000,156,1,piscina;seguridad 24 horas,activa,2026-10-04
+P-01546,apartamento,venta,Gazcue,163000,118,1,ascensor;gimnasio;parqueo;piscina;seguridad 24 horas,activa,2026-11-02
+P-01547,apartamento,venta,Evaristo Morales,232000,130,1,gimnasio;piscina;planta eléctrica;seguridad 24 horas;área social,activa,2026-10-06
+P-01548,apartamento,alquiler,Gazcue,1070,102,2,planta eléctrica;terraza,activa,2026-11-26
+P-01549,apartamento,alquiler,Evaristo Morales,1290,120,1,ascensor;piscina,activa,2026-10-18
+P-01550,apartamento,alquiler,Piantini,3060,156,2,ascensor;parqueo;seguridad 24 horas,cerrada,2026-10-29
+P-01551,casa,venta,La Esperilla,349000,179,5,ascensor;planta eléctrica;seguridad 24 horas;área social,activa,2026-10-15
+P-01552,oficina,venta,Mirador Norte,161000,120,0,ascensor;gimnasio;planta eléctrica;terraza;área social,activa,2026-11-24
+P-01553,apartamento,venta,Bella Vista,274000,114,2,planta eléctrica,activa,2026-11-10
+P-01554,apartamento,venta,Los Cacicazgos,496000,169,1,ascensor;terraza;área social,activa,2026-11-26
+P-01555,local,venta,Mirador Norte,235000,115,0,gimnasio;parqueo;planta eléctrica;seguridad 24 horas,cerrada,2026-11-25
+P-01556,apartamento,alquiler,Naco,1700,111,2,gimnasio;piscina;planta eléctrica;seguridad 24 horas;área social,activa,2026-10-09
+P-01557,apartamento,venta,Villa Mella,83000,89,1,ascensor;parqueo,cerrada,2026-11-17
+P-01558,apartamento,venta,Piantini,299000,120,2,planta eléctrica;terraza,activa,2026-11-23
+P-01559,apartamento,alquiler,Villa Mella,680,162,1,ascensor;piscina;seguridad 24 horas;terraza;área social,activa,2026-11-27
+P-01560,apartamento,alquiler,Evaristo Morales,980,81,1,ascensor;gimnasio;seguridad 24 horas;área social,activa,2026-11-08
+P-01561,oficina,venta,Naco,180000,70,0,gimnasio,activa,2026-10-01
+P-01562,apartamento,alquiler,Piantini,2620,152,2,ascensor;parqueo;planta eléctrica;seguridad 24 horas;área social,activa,2026-10-02
+P-01563,apartamento,venta,Naco,129000,62,2,piscina;seguridad 24 horas,activa,2026-11-25
+P-01564,apartamento,venta,Piantini,504000,156,2,ascensor,activa,2026-11-07
+P-01565,oficina,alquiler,Naco,2350,147,0,planta eléctrica;área social,activa,2026-10-31
+P-01566,apartamento,alquiler,Bella Vista,2350,190,3,ascensor;piscina,activa,2026-11-21
+P-01567,apartamento,venta,Naco,386000,146,2,ascensor;gimnasio;parqueo;seguridad 24 horas,activa,2026-11-03
+P-01568,casa,alquiler,Los Prados,1660,224,2,planta eléctrica,activa,2026-10-27
+P-01569,local,venta,Naco,186000,75,0,ascensor;gimnasio;planta eléctrica;seguridad 24 horas,activa,2026-11-20
+P-01570,casa,venta,Naco,432000,189,2,ascensor;planta eléctrica;seguridad 24 horas,cerrada,2026-10-17
+P-01571,apartamento,alquiler,Piantini,1990,127,1,ascensor;parqueo;terraza,activa,2026-09-30
+P-01572,apartamento,venta,Los Prados,212000,130,3,parqueo,cerrada,2026-11-11
+P-01573,apartamento,venta,Naco,78000,35,1,área social,activa,2026-10-17
+P-01574,apartamento,alquiler,Evaristo Morales,1400,102,2,ascensor,activa,2026-10-26
+P-01575,local,alquiler,Bella Vista,860,80,0,gimnasio;parqueo;terraza,activa,2026-10-19
+P-01576,apartamento,venta,Arroyo Hondo,226000,106,1,gimnasio;parqueo;planta eléctrica;seguridad 24 horas;terraza,activa,2026-11-14
+P-01577,casa,venta,Los Cacicazgos,349000,111,3,ascensor;área social,activa,2026-11-24
+P-01578,apartamento,venta,Mirador Norte,187000,105,1,ascensor;piscina,cerrada,2026-11-04
+P-01579,oficina,venta,Evaristo Morales,390000,160,0,parqueo;seguridad 24 horas,activa,2026-11-13
+P-01580,apartamento,alquiler,Zona Colonial,1410,126,3,planta eléctrica;seguridad 24 horas;área social,activa,2026-11-09
+P-01581,oficina,alquiler,Naco,2190,132,0,ascensor;parqueo;planta eléctrica;seguridad 24 horas;área social,activa,2026-10-17
+P-01582,oficina,alquiler,Naco,2330,143,0,ascensor;gimnasio;planta eléctrica;seguridad 24 horas,activa,2026-11-22
+P-01583,apartamento,alquiler,Arroyo Hondo,980,83,1,parqueo;terraza,activa,2026-10-03
+P-01584,local,alquiler,Arroyo Hondo,850,73,0,piscina;planta eléctrica;terraza;área social,activa,2026-09-30
+P-01585,apartamento,venta,Los Prados,160000,98,1,ascensor;piscina;seguridad 24 horas;terraza,activa,2026-10-05
+P-01586,casa,venta,Bella Vista,384000,189,3,seguridad 24 horas;terraza;área social,activa,2026-10-22
+P-01587,casa,venta,Los Cacicazgos,675000,232,3,gimnasio;piscina;planta eléctrica;terraza;área social,activa,2026-11-15
+P-01588,apartamento,venta,Evaristo Morales,178000,72,1,ascensor;parqueo;piscina,activa,2026-11-14
+P-01589,apartamento,alquiler,Naco,1210,80,3,ascensor;gimnasio;parqueo;piscina;seguridad 24 horas,activa,2026-11-20
+P-01590,apartamento,alquiler,Mirador Norte,690,86,2,piscina;seguridad 24 horas;terraza;área social,activa,2026-10-28
+P-01591,apartamento,alquiler,Piantini,2400,117,2,gimnasio;parqueo;piscina;seguridad 24 horas;área social,cerrada,2026-09-29
+P-01592,apartamento,venta,Piantini,369000,101,2,parqueo;planta eléctrica;seguridad 24 horas;terraza;área social,activa,2026-11-25
+P-01593,apartamento,alquiler,Piantini,2190,158,1,ascensor;piscina;planta eléctrica;seguridad 24 horas,cerrada,2026-11-28
+P-01594,apartamento,venta,Arroyo Hondo,264000,134,2,piscina,activa,2026-10-09
+P-01595,apartamento,venta,Piantini,400000,165,3,parqueo,cerrada,2026-11-14
+P-01596,apartamento,alquiler,Los Cacicazgos,2350,164,2,ascensor;parqueo;área social,activa,2026-11-21
+P-01597,apartamento,alquiler,Bella Vista,1230,122,1,ascensor,cerrada,2026-10-21
+P-01598,apartamento,alquiler,Evaristo Morales,1420,106,1,terraza,cerrada,2026-10-02
+P-01599,casa,alquiler,Zona Colonial,1700,132,2,ascensor;gimnasio;parqueo;piscina;área social,activa,2026-11-20
+P-01600,casa,venta,Los Prados,210000,126,3,ascensor;piscina,activa,2026-11-11
+P-01601,apartamento,alquiler,Bella Vista,1950,178,2,planta eléctrica,activa,2026-11-16
+P-01602,apartamento,venta,Arroyo Hondo,240000,99,2,parqueo;planta eléctrica,activa,2026-11-03
+P-01603,apartamento,venta,Evaristo Morales,424000,168,2,parqueo;terraza;área social,cerrada,2026-11-15
+P-01604,apartamento,alquiler,Mirador Norte,1180,133,1,ascensor;gimnasio;parqueo;piscina;planta eléctrica,activa,2026-10-12
+P-01605,apartamento,alquiler,Naco,1910,124,1,piscina;seguridad 24 horas,activa,2026-11-24
+P-01606,apartamento,venta,Evaristo Morales,63000,35,1,seguridad 24 horas,activa,2026-11-14
+P-01607,casa,alquiler,Bella Vista,4480,360,4,ascensor;piscina;planta eléctrica;seguridad 24 horas;terraza,cerrada,2026-10-11
+P-01608,apartamento,alquiler,Piantini,1010,70,1,gimnasio;terraza;área social,activa,2026-10-14
+P-01609,apartamento,venta,Arroyo Hondo,272000,155,3,piscina;planta eléctrica;seguridad 24 horas,activa,2026-10-30
+P-01610,casa,venta,Naco,382000,138,3,ascensor;parqueo;planta eléctrica;terraza,activa,2026-10-24
+P-01611,apartamento,venta,Gazcue,92000,63,3,ascensor;parqueo;piscina;planta eléctrica;terraza,activa,2026-11-03
+P-01612,apartamento,venta,Arroyo Hondo,143000,63,1,gimnasio,activa,2026-11-18
+P-01613,oficina,alquiler,Bella Vista,1310,129,0,parqueo;piscina,activa,2026-10-01
+P-01614,oficina,alquiler,Evaristo Morales,880,71,0,ascensor;piscina;seguridad 24 horas;área social,activa,2026-11-24
+P-01615,local,venta,Naco,320000,115,0,planta eléctrica;terraza;área social,cerrada,2026-11-01
+P-01616,apartamento,venta,Naco,398000,163,1,ascensor,cerrada,2026-09-29
+P-01617,casa,alquiler,Los Prados,3310,320,2,parqueo;terraza,activa,2026-10-24
+P-01618,apartamento,venta,Zona Colonial,221000,142,1,ascensor,activa,2026-11-07
+P-01619,oficina,alquiler,Ensanche Ozama,870,182,0,ascensor;gimnasio;piscina;seguridad 24 horas,cerrada,2026-11-21
+P-01620,local,alquiler,La Esperilla,550,50,0,ascensor;piscina;planta eléctrica;seguridad 24 horas;área social,activa,2026-10-05
+P-01621,apartamento,alquiler,Naco,1410,96,2,seguridad 24 horas,activa,2026-10-31
+P-01622,local,venta,Zona Colonial,130000,67,0,planta eléctrica,activa,2026-10-27
+P-01623,apartamento,venta,Los Prados,198000,123,1,seguridad 24 horas,activa,2026-11-05
+P-01624,apartamento,venta,Arroyo Hondo,337000,141,1,terraza,activa,2026-11-24
+P-01625,apartamento,venta,Evaristo Morales,201000,77,2,ascensor;gimnasio;planta eléctrica;área social,activa,2026-10-29
+P-01626,apartamento,alquiler,Bella Vista,1700,110,1,gimnasio;parqueo;piscina,activa,2026-10-07
+P-01627,apartamento,alquiler,Mirador Norte,1960,171,1,gimnasio;parqueo;piscina;seguridad 24 horas;terraza,cerrada,2026-10-24
+P-01628,apartamento,venta,Ensanche Ozama,62000,65,1,área social,activa,2026-11-10
+P-01629,apartamento,venta,La Esperilla,115000,66,1,ascensor;piscina;planta eléctrica,activa,2026-11-03
+P-01630,local,venta,Naco,265000,93,0,gimnasio;piscina;terraza,activa,2026-10-12
+P-01631,oficina,alquiler,Los Prados,1180,125,0,gimnasio;piscina;seguridad 24 horas,activa,2026-10-19
+P-01632,apartamento,alquiler,Los Prados,760,89,1,ascensor;parqueo;piscina;seguridad 24 horas;terraza,cerrada,2026-11-27
+P-01633,apartamento,venta,Arroyo Hondo,220000,89,2,gimnasio;planta eléctrica,activa,2026-11-22
+P-01634,casa,venta,Piantini,577000,201,3,gimnasio;planta eléctrica;terraza,activa,2026-10-18
+P-01635,apartamento,venta,Serrallés,175000,85,2,ascensor;piscina;terraza;área social,activa,2026-10-14
+P-01636,oficina,venta,Los Cacicazgos,104000,43,0,piscina,activa,2026-10-24
+P-01637,apartamento,venta,Bella Vista,123000,48,2,gimnasio,activa,2026-10-06
+P-01638,oficina,alquiler,Serrallés,3090,187,0,ascensor;gimnasio;piscina;área social,activa,2026-10-12
+P-01639,oficina,venta,Villa Mella,96000,107,0,gimnasio;planta eléctrica;área social,activa,2026-10-15
+P-01640,apartamento,venta,Evaristo Morales,182000,92,1,ascensor;piscina,activa,2026-10-01
+P-01641,oficina,venta,Arroyo Hondo,200000,90,0,parqueo;seguridad 24 horas,activa,2026-09-29
+P-01642,oficina,venta,Serrallés,303000,128,0,gimnasio;seguridad 24 horas;terraza,activa,2026-10-16
+P-01643,oficina,alquiler,Bella Vista,660,46,0,ascensor;gimnasio;piscina;planta eléctrica;seguridad 24 horas,activa,2026-10-24
+P-01644,casa,venta,Naco,387000,191,2,ascensor;piscina;seguridad 24 horas;terraza,cerrada,2026-10-04
+P-01645,apartamento,venta,La Esperilla,305000,133,2,piscina;seguridad 24 horas;terraza,activa,2026-11-04
+P-01646,oficina,venta,Naco,211000,96,0,ascensor;gimnasio;piscina,activa,2026-10-25
+P-01647,apartamento,alquiler,Piantini,1390,85,2,piscina,cerrada,2026-11-27
+P-01648,apartamento,alquiler,Zona Colonial,1810,140,1,gimnasio;piscina;seguridad 24 horas;área social,cerrada,2026-11-26
+P-01649,casa,alquiler,Bella Vista,2420,167,1,gimnasio;parqueo;piscina;planta eléctrica;seguridad 24 horas,activa,2026-10-19
+P-01650,local,alquiler,Piantini,1010,58,0,ascensor;planta eléctrica;seguridad 24 horas;área social,cerrada,2026-10-10
+P-01651,apartamento,venta,Zona Colonial,222000,132,1,ascensor;piscina;planta eléctrica,activa,2026-11-08
+P-01652,apartamento,venta,Gazcue,107000,89,2,piscina,cerrada,2026-11-06
+P-01653,oficina,alquiler,Piantini,1490,104,0,gimnasio;parqueo;seguridad 24 horas,activa,2026-09-30
+P-01654,apartamento,alquiler,Mirador Norte,1700,166,1,parqueo;seguridad 24 horas,activa,2026-10-14
+P-01655,apartamento,alquiler,Villa Mella,430,82,2,ascensor;gimnasio;planta eléctrica;terraza,activa,2026-10-26
+P-01656,apartamento,venta,Naco,294000,101,2,ascensor;piscina;planta eléctrica;seguridad 24 horas;terraza,activa,2026-11-13
+P-01657,casa,alquiler,Bella Vista,1310,109,2,ascensor;piscina;terraza,activa,2026-10-15
+P-01658,local,venta,Naco,186000,73,0,ascensor;piscina;planta eléctrica;seguridad 24 horas;terraza,activa,2026-10-13
+P-01659,apartamento,alquiler,Ensanche Ozama,730,131,2,gimnasio;planta eléctrica,activa,2026-11-10
+P-01660,casa,venta,Piantini,771000,209,3,ascensor;planta eléctrica;seguridad 24 horas;área social,activa,2026-10-03
+P-01661,apartamento,venta,Los Cacicazgos,322000,100,2,piscina,activa,2026-10-04
+P-01662,apartamento,alquiler,Naco,1240,100,2,ascensor;parqueo;planta eléctrica,activa,2026-10-30
+P-01663,apartamento,venta,Los Prados,146000,117,2,ascensor;parqueo;piscina;seguridad 24 horas,cerrada,2026-10-15
+P-01664,apartamento,alquiler,Evaristo Morales,1440,115,1,piscina;planta eléctrica;seguridad 24 horas,activa,2026-10-30
+P-01665,apartamento,venta,Zona Colonial,332000,193,1,ascensor;gimnasio;parqueo;piscina;seguridad 24 horas,activa,2026-10-12
+P-01666,apartamento,alquiler,Mirador Norte,690,91,3,ascensor,activa,2026-11-22
+P-01667,casa,alquiler,Serrallés,2640,200,3,gimnasio;parqueo;piscina;terraza;área social,activa,2026-10-13
+P-01668,apartamento,alquiler,Evaristo Morales,1110,108,4,ascensor;gimnasio;piscina;terraza;área social,activa,2026-11-14
+P-01669,apartamento,venta,Bella Vista,248000,119,2,ascensor;seguridad 24 horas,activa,2026-10-25
+P-01670,apartamento,venta,Evaristo Morales,301000,159,2,ascensor;seguridad 24 horas;terraza;área social,cerrada,2026-11-02
+P-01671,casa,venta,Piantini,327000,89,2,planta eléctrica,activa,2026-10-05
+P-01672,casa,alquiler,Evaristo Morales,3040,218,2,ascensor;planta eléctrica,activa,2026-11-15
+P-01673,local,alquiler,Serrallés,700,55,0,gimnasio;seguridad 24 horas,cerrada,2026-11-14
+P-01674,apartamento,venta,Los Prados,98000,58,2,parqueo;planta eléctrica;terraza;área social,activa,2026-10-25
+P-01675,casa,venta,Los Prados,183000,147,4,piscina,activa,2026-10-02
+P-01676,apartamento,venta,Mirador Norte,318000,164,1,planta eléctrica,activa,2026-10-07
+P-01677,oficina,alquiler,Naco,2440,187,0,ascensor;gimnasio;parqueo,cerrada,2026-11-07
+P-01678,local,alquiler,Serrallés,1060,97,0,ascensor;gimnasio;piscina;planta eléctrica,activa,2026-11-15
+P-01679,local,venta,Los Cacicazgos,310000,132,0,ascensor;gimnasio;piscina;planta eléctrica;área social,activa,2026-10-23
+P-01680,apartamento,alquiler,Los Cacicazgos,2510,146,1,gimnasio;piscina;planta eléctrica;terraza;área social,activa,2026-11-10
+P-01681,apartamento,venta,Naco,262000,125,2,área social,activa,2026-10-15
+P-01682,apartamento,venta,Piantini,293000,103,1,ascensor;gimnasio;parqueo;piscina;área social,activa,2026-10-24
+P-01683,apartamento,venta,Piantini,271000,97,2,ascensor,activa,2026-10-29
+P-01684,oficina,alquiler,Los Prados,790,80,0,ascensor;parqueo;piscina;planta eléctrica;terraza,activa,2026-10-05
+P-01685,casa,alquiler,Arroyo Hondo,3380,308,1,ascensor;gimnasio;piscina,cerrada,2026-10-19
+P-01686,apartamento,alquiler,Bella Vista,970,71,1,planta eléctrica,cerrada,2026-10-12
+P-01687,apartamento,venta,Naco,198000,86,2,área social,activa,2026-10-17
+P-01688,apartamento,alquiler,Villa Mella,570,121,1,parqueo;planta eléctrica;área social,activa,2026-10-26
+P-01689,casa,alquiler,Villa Mella,1490,258,2,piscina,cerrada,2026-10-07
+P-01690,apartamento,venta,Naco,217000,75,2,piscina;seguridad 24 horas;terraza,activa,2026-10-25
+P-01691,local,alquiler,Mirador Norte,480,53,0,gimnasio,activa,2026-10-06
+P-01692,apartamento,venta,Serrallés,249000,120,1,gimnasio;parqueo;piscina;seguridad 24 horas;terraza,activa,2026-11-24
+P-01693,apartamento,venta,Bella Vista,161000,73,2,ascensor;parqueo;piscina;terraza;área social,activa,2026-10-16
+P-01694,casa,alquiler,Zona Colonial,2510,207,1,gimnasio;parqueo;planta eléctrica;área social,activa,2026-10-16
+P-01695,apartamento,venta,Arroyo Hondo,219000,89,2,parqueo;terraza,cerrada,2026-10-24
+P-01696,apartamento,venta,Zona Colonial,149000,98,2,ascensor;gimnasio;parqueo;piscina;área social,activa,2026-11-27
+P-01697,apartamento,venta,Gazcue,83000,58,2,terraza;área social,activa,2026-11-22
+P-01698,apartamento,alquiler,La Esperilla,1370,118,1,gimnasio;piscina,activa,2026-11-26
+P-01699,apartamento,venta,Evaristo Morales,360000,160,2,planta eléctrica;área social,cerrada,2026-11-14
+P-01700,oficina,alquiler,Piantini,2530,129,0,ascensor;piscina;planta eléctrica;área social,activa,2026-11-04
+P-01701,apartamento,alquiler,Evaristo Morales,890,85,1,parqueo;piscina;planta eléctrica;terraza;área social,cerrada,2026-10-02
+P-01702,casa,venta,Ensanche Ozama,325000,291,4,gimnasio;parqueo;planta eléctrica;seguridad 24 horas;terraza,activa,2026-10-12
+P-01703,apartamento,alquiler,Bella Vista,860,75,2,ascensor,activa,2026-11-02
+P-01704,apartamento,venta,Piantini,386000,127,2,ascensor;gimnasio;piscina;planta eléctrica,activa,2026-10-27
+P-01705,casa,venta,Bella Vista,441000,236,3,ascensor;parqueo;planta eléctrica;terraza,activa,2026-10-24
+P-01706,oficina,venta,Mirador Norte,196000,96,0,planta eléctrica,cerrada,2026-10-24
+P-01707,apartamento,alquiler,Los Cacicazgos,2360,127,2,piscina;planta eléctrica;seguridad 24 horas;área social,activa,2026-10-01
+P-01708,casa,alquiler,Villa Mella,860,201,2,ascensor;seguridad 24 horas;área social,activa,2026-11-26
+P-01709,apartamento,venta,Zona Colonial,203000,112,1,gimnasio;planta eléctrica,activa,2026-10-14
+P-01710,casa,alquiler,Bella Vista,3710,242,2,ascensor;seguridad 24 horas,activa,2026-10-13
+P-01711,apartamento,alquiler,Evaristo Morales,720,68,2,ascensor;parqueo;piscina;terraza,activa,2026-10-21
+P-01712,oficina,alquiler,Evaristo Morales,560,50,0,ascensor;planta eléctrica,activa,2026-10-23
+P-01713,casa,alquiler,Naco,6450,363,4,parqueo;área social,activa,2026-11-04
+P-01714,apartamento,venta,Piantini,356000,128,2,seguridad 24 horas;área social,activa,2026-11-27
+P-01715,apartamento,alquiler,Naco,660,43,2,terraza,activa,2026-10-08
+P-01716,apartamento,alquiler,Gazcue,1040,124,3,ascensor;terraza,activa,2026-11-26
+P-01717,apartamento,venta,Naco,286000,140,1,planta eléctrica;seguridad 24 horas,activa,2026-11-27
+P-01718,casa,alquiler,Naco,1840,146,3,parqueo;área social,activa,2026-10-31
+P-01719,apartamento,venta,La Esperilla,144000,79,1,gimnasio;piscina;seguridad 24 horas,activa,2026-11-20
+P-01720,oficina,alquiler,Arroyo Hondo,1700,155,0,parqueo;piscina;área social,activa,2026-10-24
+P-01721,casa,venta,Zona Colonial,394000,244,3,piscina;planta eléctrica;seguridad 24 horas,activa,2026-11-26
+P-01722,oficina,alquiler,Bella Vista,1200,110,0,planta eléctrica;seguridad 24 horas;terraza;área social,activa,2026-11-08
+P-01723,apartamento,venta,Serrallés,202000,93,1,parqueo;planta eléctrica;área social,cerrada,2026-10-03
+P-01724,apartamento,alquiler,Los Prados,1270,133,3,ascensor;piscina,cerrada,2026-11-25
+P-01725,apartamento,venta,Piantini,229000,91,1,gimnasio;planta eléctrica,activa,2026-10-19
+P-01726,apartamento,alquiler,Naco,760,66,2,piscina;planta eléctrica;seguridad 24 horas;área social,activa,2026-11-11
+P-01727,apartamento,venta,Piantini,188000,72,3,terraza,cerrada,2026-11-12
+P-01728,local,alquiler,Serrallés,1660,103,0,ascensor;gimnasio;parqueo;piscina;seguridad 24 horas,activa,2026-10-11
+P-01729,apartamento,venta,Arroyo Hondo,265000,112,1,planta eléctrica;terraza;área social,activa,2026-10-10
+P-01730,local,venta,Evaristo Morales,69000,35,0,gimnasio;parqueo;piscina;terraza,activa,2026-09-29
+P-01731,apartamento,venta,Mirador Norte,253000,139,1,parqueo;área social,activa,2026-11-13
+P-01732,local,alquiler,Gazcue,510,61,0,ascensor;piscina,activa,2026-10-28
+P-01733,oficina,venta,Naco,190000,78,0,ascensor;gimnasio;planta eléctrica;seguridad 24 horas;terraza,activa,2026-10-12
+P-01734,apartamento,alquiler,Ensanche Ozama,390,76,1,gimnasio;piscina;seguridad 24 horas;área social,activa,2026-11-14
+P-01735,apartamento,alquiler,Naco,1510,101,1,parqueo;terraza;área social,activa,2026-10-17
+P-01736,apartamento,alquiler,Bella Vista,1590,126,1,ascensor;planta eléctrica,activa,2026-10-23
+P-01737,local,venta,Los Prados,143000,79,0,parqueo;piscina;planta eléctrica;seguridad 24 horas;terraza,activa,2026-10-12
+P-01738,apartamento,venta,Piantini,144000,48,2,piscina;seguridad 24 horas;terraza,activa,2026-11-26
+P-01739,apartamento,venta,Bella Vista,174000,85,1,terraza;área social,activa,2026-10-08
+P-01740,apartamento,alquiler,Piantini,1670,121,1,seguridad 24 horas,activa,2026-10-05
+P-01741,apartamento,alquiler,Naco,2770,158,1,parqueo;piscina;planta eléctrica;terraza,activa,2026-11-20
+P-01742,apartamento,alquiler,Bella Vista,1170,76,2,gimnasio;planta eléctrica;seguridad 24 horas;terraza;área social,activa,2026-11-07
+P-01743,apartamento,alquiler,Arroyo Hondo,780,57,1,ascensor,cerrada,2026-11-26
+P-01744,apartamento,venta,Piantini,378000,115,2,ascensor;parqueo;planta eléctrica;área social,activa,2026-10-18
+P-01745,casa,venta,Evaristo Morales,347000,177,4,gimnasio;área social,activa,2026-10-02
+P-01746,local,venta,Naco,294000,98,0,ascensor;planta eléctrica,activa,2026-11-16
+P-01747,apartamento,alquiler,Piantini,1250,74,3,gimnasio;parqueo;piscina;seguridad 24 horas;área social,cerrada,2026-11-17
+P-01748,casa,alquiler,Bella Vista,3830,308,2,parqueo;piscina;seguridad 24 horas;terraza,activa,2026-10-16
+P-01749,apartamento,venta,Naco,244000,99,1,piscina;terraza;área social,activa,2026-11-14
+P-01750,casa,venta,Piantini,814000,256,2,terraza,activa,2026-09-29
+P-01751,apartamento,alquiler,Naco,1780,106,2,piscina,activa,2026-11-12
+P-01752,apartamento,alquiler,Bella Vista,1590,134,2,gimnasio;terraza,activa,2026-11-01
+P-01753,apartamento,venta,Naco,135000,49,1,gimnasio;parqueo;área social,cerrada,2026-11-15
+P-01754,apartamento,alquiler,Los Cacicazgos,990,81,1,piscina;planta eléctrica;seguridad 24 horas;terraza;área social,activa,2026-11-13
+P-01755,casa,venta,Naco,180000,79,2,ascensor,activa,2026-10-06
+P-01756,casa,venta,La Esperilla,438000,259,1,ascensor;planta eléctrica;terraza,activa,2026-10-25
+P-01757,casa,venta,Serrallés,1173000,409,3,ascensor;parqueo;planta eléctrica,activa,2026-10-19
+P-01758,apartamento,alquiler,Naco,1300,75,1,ascensor;gimnasio;piscina;terraza;área social,activa,2026-10-10
+P-01759,apartamento,alquiler,Zona Colonial,660,54,2,ascensor;seguridad 24 horas,activa,2026-10-29
+P-01760,apartamento,alquiler,Piantini,3520,179,2,piscina,cerrada,2026-11-17
+P-01761,casa,alquiler,Naco,2560,211,4,planta eléctrica,activa,2026-11-28
+P-01762,apartamento,alquiler,Arroyo Hondo,810,72,1,ascensor;gimnasio;piscina,activa,2026-10-26
+P-01763,apartamento,venta,Piantini,239000,93,2,parqueo;seguridad 24 horas;área social,activa,2026-10-28
+P-01764,apartamento,alquiler,Evaristo Morales,1400,114,2,piscina;área social,activa,2026-11-25
+P-01765,apartamento,venta,Naco,282000,104,3,piscina;terraza;área social,activa,2026-11-23
+P-01766,casa,alquiler,Zona Colonial,2090,213,4,seguridad 24 horas;área social,activa,2026-11-07
+P-01767,apartamento,alquiler,Piantini,1620,109,2,piscina;planta eléctrica;seguridad 24 horas;terraza,activa,2026-11-01
+P-01768,local,venta,Bella Vista,169000,69,0,ascensor;gimnasio;planta eléctrica;terraza;área social,activa,2026-11-21
+P-01769,casa,alquiler,Bella Vista,2630,198,2,gimnasio;seguridad 24 horas;terraza;área social,activa,2026-10-18
+P-01770,apartamento,alquiler,Gazcue,1220,158,1,gimnasio;seguridad 24 horas;terraza,cerrada,2026-10-12
+P-01771,apartamento,venta,Naco,285000,97,1,gimnasio,activa,2026-10-31
+P-01772,apartamento,alquiler,Mirador Norte,480,41,1,ascensor;gimnasio;parqueo;piscina,activa,2026-11-16
+P-01773,apartamento,venta,Los Prados,166000,113,2,ascensor;gimnasio;parqueo;piscina;seguridad 24 horas,cerrada,2026-11-19
+P-01774,apartamento,venta,Evaristo Morales,195000,104,1,terraza,activa,2026-10-31
+P-01775,apartamento,alquiler,Arroyo Hondo,960,102,1,planta eléctrica;seguridad 24 horas;área social,activa,2026-11-17
+P-01776,apartamento,venta,Arroyo Hondo,274000,156,2,ascensor;parqueo;piscina;planta eléctrica,activa,2026-10-03
+P-01777,apartamento,alquiler,Zona Colonial,1060,103,1,parqueo;piscina;área social,activa,2026-10-31
+P-01778,apartamento,alquiler,Villa Mella,320,54,2,gimnasio;piscina;terraza,activa,2026-10-05
+P-01779,apartamento,alquiler,Villa Mella,870,177,1,gimnasio;piscina;planta eléctrica;terraza,activa,2026-11-15
+P-01780,apartamento,alquiler,Evaristo Morales,1630,134,1,ascensor;planta eléctrica;terraza;área social,activa,2026-10-08
+P-01781,apartamento,alquiler,Villa Mella,370,80,4,ascensor;parqueo;planta eléctrica;seguridad 24 horas;terraza,activa,2026-10-31
+P-01782,apartamento,alquiler,Serrallés,700,58,1,piscina;planta eléctrica;seguridad 24 horas,activa,2026-10-27
+P-01783,apartamento,alquiler,Villa Mella,1150,205,1,gimnasio;piscina,activa,2026-11-03
+P-01784,apartamento,alquiler,Evaristo Morales,1190,118,1,ascensor;planta eléctrica;área social,activa,2026-10-03
+P-01785,apartamento,venta,La Esperilla,431000,183,1,piscina;seguridad 24 horas,activa,2026-11-14
+P-01786,apartamento,venta,Piantini,267000,87,1,gimnasio;seguridad 24 horas,activa,2026-11-16
+P-01787,casa,venta,Ensanche Ozama,127000,149,2,gimnasio;piscina;área social,activa,2026-10-15
+P-01788,apartamento,alquiler,Zona Colonial,1460,125,2,ascensor;parqueo;piscina;terraza,activa,2026-10-23
+P-01789,apartamento,alquiler,Piantini,2220,108,1,parqueo;seguridad 24 horas;área social,cerrada,2026-10-19
+P-01790,apartamento,alquiler,Los Prados,1120,124,1,parqueo;seguridad 24 horas;terraza;área social,activa,2026-10-21
+P-01791,oficina,venta,Ensanche Ozama,72000,76,0,gimnasio;piscina;planta eléctrica;seguridad 24 horas;terraza,activa,2026-11-26
+P-01792,casa,venta,Piantini,436000,177,3,ascensor;gimnasio;planta eléctrica;seguridad 24 horas;terraza,activa,2026-10-11
+P-01793,apartamento,alquiler,Serrallés,850,61,1,planta eléctrica,activa,2026-11-12
+P-01794,apartamento,venta,Gazcue,223000,128,1,planta eléctrica,activa,2026-11-08
+P-01795,apartamento,venta,Naco,197000,70,2,planta eléctrica;área social,activa,2026-10-08
+P-01796,apartamento,venta,Piantini,427000,120,2,ascensor;parqueo;piscina;seguridad 24 horas;área social,activa,2026-11-04
+P-01797,apartamento,alquiler,Los Prados,510,63,2,gimnasio;seguridad 24 horas;área social,cerrada,2026-10-07
+P-01798,casa,venta,Piantini,795000,261,4,ascensor;parqueo;piscina;planta eléctrica;seguridad 24 horas,activa,2026-10-24
+P-01799,oficina,venta,Los Cacicazgos,292000,115,0,piscina;seguridad 24 horas;área social,activa,2026-11-19

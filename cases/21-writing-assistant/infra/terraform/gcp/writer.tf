@@ -69,15 +69,20 @@ resource "google_secret_manager_secret_iam_member" "editor" {
   member    = each.value
 }
 
-resource "google_storage_bucket_iam_member" "editor" {
-  for_each = toset(var.editor_members)
-  bucket   = module.base.bucket_name
-  role     = "roles/storage.objectUser"
-  member   = each.value
-  condition {
-    title      = "solo-flujo-editorial"
-    expression = "resource.name.startsWith(\"projects/_/buckets/${module.base.bucket_name}/objects/writing/\")"
-  }
+# Carpeta administrada writing/: el rol permite listar, leer y escribir dentro (una condición por prefijo no autoriza listar)
+resource "google_storage_managed_folder" "editorial" {
+  count         = length(var.editor_members) > 0 ? 1 : 0
+  bucket        = module.base.bucket_name
+  name          = "writing/"
+  force_destroy = false
+}
+
+resource "google_storage_managed_folder_iam_member" "editor" {
+  for_each       = toset(var.editor_members)
+  bucket         = module.base.bucket_name
+  managed_folder = google_storage_managed_folder.editorial[0].name
+  role           = "roles/storage.objectUser"
+  member         = each.value
 }
 
 output "wordpress_secret" { value = one(google_secret_manager_secret.wordpress[*].id) }

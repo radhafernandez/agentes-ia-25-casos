@@ -13,6 +13,10 @@ El análisis estático corre con checkov (`.checkov.yaml`). Las omisiones listad
 | Red privada del runtime de AgentCore | Pública | VPC | `network_mode = "VPC"` con subredes y grupos de seguridad |
 | Funciones avanzadas de ACR (firma, retención, georreplicación) | Standard | Premium | Cambiar `sku` a `Premium` |
 | Llaves del cliente en Foundry y Storage | No | Según política | Configurar CMK en Key Vault |
+| Sitios públicos (caso 22): certificado propio y TLS 1.2 | Dominio del CDN | Dominio propio | `site_domain` y `acm_certificate_arn` (AWS); certificado administrado en Google Cloud y Azure |
+| Sitios públicos (caso 22): WAF y logs del CDN | Opcional (Azure: WAF con límite de tasa siempre) | Obligatorio | `waf_web_acl_arn` y `cdn_log_bucket_domain` (AWS); Front Door Premium para reglas administradas (Azure) |
+
+Las omisiones de checkov por recurso llevan su justificación en el mismo bloque (`# checkov:skip=<id>:<motivo>`). Las de los sitios públicos del caso 22 responden a que el contenido es público por diseño: lectura anónima del bucket del sitio en Google Cloud (el backend bucket de Cloud CDN lo exige), cifrado SSE-S3 en el bucket del sitio en AWS (no se da a CloudFront acceso a la llave de los datos) y sin restricción geográfica.
 
 Ejecución local:
 ```bash

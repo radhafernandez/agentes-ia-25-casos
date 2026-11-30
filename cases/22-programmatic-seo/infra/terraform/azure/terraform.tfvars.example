@@ -1,0 +1,19 @@
+subscription_id = "<id-de-suscripcion>"
+location        = "eastus2"
+env             = "dev"
+
+# Consulte formato, nombre y versión vigentes en el portal de Foundry > Catálogo de modelos.
+model_deployments = {
+  "principal" = { format = "<proveedor, ej. OpenAI o Anthropic>", name = "<modelo>", version = "<version>" }
+  "rapido"    = { format = "<proveedor>", name = "<modelo-rapido>", version = "<version>" }
+}
+
+# Acceso de usuarios (docs/identidad.md): grupos de seguridad de Entra ID
+# invoker_group_object_ids = ["<id-de-objeto-del-grupo>"]
+# invoker_read_prefixes    = ["<prefijo-de-salidas>/"]
+
+# Sitio, Search Console y dueño editorial (seo.tf)
+# site_domain            = "www.portal.example"
+# gsc_site_url           = "sc-domain:portal.example"
+# owner_group_object_ids = ["<id-de-objeto-del-grupo-dueño-editorial>"]
+# image_tag              = "v1"

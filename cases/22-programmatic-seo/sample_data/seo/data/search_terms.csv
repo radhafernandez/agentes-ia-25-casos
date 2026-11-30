@@ -1,0 +1,230 @@
+query,monthly_volume,difficulty
+comprar apartamento piantini,626,28
+aptos en venta piantini,608,27
+alquiler de apartamento piantini,381,22
+rentar aptos piantini,769,70
+comprar casas piantini,184,46
+casa en venta piantini,107,20
+alquiler de casas piantini,141,22
+alquiler de casa piantini,56,22
+comprar local comercial piantini,251,15
+venta de locales comerciales piantini,228,18
+local comercial en alquiler piantini,189,57
+alquiler de locales comerciales piantini,140,50
+venta de oficina piantini,244,56
+comprar oficinas piantini,250,25
+oficina en alquiler piantini,145,58
+alquiler de oficinas piantini,104,54
+apartamentos en venta naco,209,45
+comprar aptos naco,303,20
+rentar apartamento naco,645,43
+rentar apartamentos naco,610,21
+casa en venta naco,72,14
+venta de casas naco,162,26
+casa en alquiler naco,183,34
+alquiler de casas naco,212,35
+venta de locales comerciales naco,159,65
+local comercial en venta naco,210,54
+rentar local comercial naco,145,31
+locales comerciales en alquiler naco,100,14
+oficina en venta naco,180,23
+venta de oficinas naco,204,29
+rentar oficinas naco,96,26
+oficina en alquiler naco,212,27
+apartamentos en venta serrallés,266,43
+apartamento en venta serrallés,65,50
+rentar apartamentos serrallés,264,20
+aptos en alquiler serrallés,219,21
+casa en venta serrallés,20,19
+venta de casas serrallés,89,65
+casa en alquiler serrallés,56,40
+alquiler de casas serrallés,45,52
+comprar local comercial serrallés,137,27
+comprar locales comerciales serrallés,132,27
+locales comerciales en alquiler serrallés,124,38
+rentar local comercial serrallés,27,68
+venta de oficinas serrallés,68,32
+oficina en venta serrallés,22,36
+rentar oficina serrallés,121,54
+oficinas en alquiler serrallés,73,44
+apartamento en venta evaristo morales,467,27
+venta de aptos evaristo morales,185,34
+apartamento en alquiler evaristo morales,147,51
+alquiler de aptos evaristo morales,329,37
+venta de casas evaristo morales,121,54
+venta de casa evaristo morales,47,33
+alquiler de casa evaristo morales,122,19
+casas en alquiler evaristo morales,116,53
+venta de locales comerciales evaristo morales,152,16
+local comercial en venta evaristo morales,143,56
+local comercial en alquiler evaristo morales,38,22
+alquiler de locales comerciales evaristo morales,106,27
+comprar oficinas evaristo morales,62,63
+venta de oficina evaristo morales,141,49
+alquiler de oficinas evaristo morales,43,11
+rentar oficina evaristo morales,113,24
+aptos en venta bella vista,408,18
+apartamento en venta bella vista,390,32
+rentar apartamentos bella vista,97,12
+rentar aptos bella vista,242,40
+comprar casas bella vista,193,33
+venta de casa bella vista,147,64
+alquiler de casa bella vista,68,66
+alquiler de casas bella vista,49,60
+venta de locales comerciales bella vista,159,11
+local comercial en venta bella vista,109,58
+alquiler de local comercial bella vista,39,39
+alquiler de locales comerciales bella vista,56,69
+venta de oficina bella vista,170,16
+oficinas en venta bella vista,59,66
+oficinas en alquiler bella vista,45,53
+rentar oficina bella vista,60,19
+comprar apartamentos los cacicazgos,46,45
+venta de apartamento los cacicazgos,123,43
+apartamento en alquiler los cacicazgos,82,69
+alquiler de apartamentos los cacicazgos,135,12
+casas en venta los cacicazgos,43,59
+comprar casa los cacicazgos,44,43
+alquiler de casas los cacicazgos,23,14
+casa en alquiler los cacicazgos,83,58
+venta de local comercial los cacicazgos,34,34
+venta de locales comerciales los cacicazgos,51,39
+rentar locales comerciales los cacicazgos,24,20
+alquiler de local comercial los cacicazgos,76,57
+venta de oficinas los cacicazgos,30,68
+venta de oficina los cacicazgos,25,46
+rentar oficina los cacicazgos,60,41
+rentar oficinas los cacicazgos,44,29
+venta de apartamento gazcue,364,51
+apartamentos en venta gazcue,113,45
+alquiler de apartamentos gazcue,121,29
+rentar aptos gazcue,91,69
+comprar casas gazcue,110,36
+venta de casa gazcue,66,45
+alquiler de casas gazcue,23,49
+rentar casa gazcue,71,57
+local comercial en venta gazcue,108,42
+locales comerciales en venta gazcue,41,60
+local comercial en alquiler gazcue,110,46
+locales comerciales en alquiler gazcue,65,10
+venta de oficinas gazcue,59,27
+comprar oficina gazcue,117,30
+rentar oficina gazcue,63,17
+oficinas en alquiler gazcue,76,15
+apartamento en venta zona colonial,125,46
+apartamentos en venta zona colonial,298,63
+alquiler de aptos zona colonial,96,45
+alquiler de apartamento zona colonial,153,33
+comprar casas zona colonial,59,52
+venta de casa zona colonial,48,27
+alquiler de casas zona colonial,42,16
+alquiler de casa zona colonial,90,70
+comprar local comercial zona colonial,48,11
+locales comerciales en venta zona colonial,68,23
+alquiler de locales comerciales zona colonial,61,46
+local comercial en alquiler zona colonial,74,48
+oficinas en venta zona colonial,33,18
+comprar oficina zona colonial,60,14
+rentar oficina zona colonial,81,11
+oficinas en alquiler zona colonial,19,34
+venta de apartamento arroyo hondo,199,40
+apartamentos en venta arroyo hondo,120,31
+alquiler de apartamentos arroyo hondo,305,58
+apartamento en alquiler arroyo hondo,203,49
+venta de casas arroyo hondo,105,17
+venta de casa arroyo hondo,24,26
+alquiler de casa arroyo hondo,81,33
+alquiler de casas arroyo hondo,71,28
+venta de locales comerciales arroyo hondo,114,33
+comprar local comercial arroyo hondo,102,50
+rentar local comercial arroyo hondo,31,28
+locales comerciales en alquiler arroyo hondo,56,10
+venta de oficina arroyo hondo,41,69
+comprar oficinas arroyo hondo,96,39
+alquiler de oficinas arroyo hondo,118,13
+rentar oficina arroyo hondo,142,50
+comprar aptos los prados,341,19
+venta de apartamento los prados,275,57
+alquiler de apartamento los prados,300,19
+alquiler de apartamentos los prados,357,18
+venta de casa los prados,52,51
+casas en venta los prados,103,27
+rentar casa los prados,21,57
+alquiler de casas los prados,73,51
+venta de local comercial los prados,101,39
+comprar locales comerciales los prados,95,43
+rentar locales comerciales los prados,76,27
+alquiler de local comercial los prados,53,31
+oficinas en venta los prados,76,38
+venta de oficina los prados,46,61
+oficinas en alquiler los prados,34,21
+alquiler de oficina los prados,73,33
+venta de aptos mirador norte,297,40
+venta de apartamento mirador norte,253,57
+apartamento en alquiler mirador norte,223,58
+rentar apartamentos mirador norte,292,57
+venta de casa mirador norte,88,23
+venta de casas mirador norte,74,40
+rentar casa mirador norte,45,69
+casas en alquiler mirador norte,33,52
+venta de locales comerciales mirador norte,43,34
+comprar local comercial mirador norte,69,16
+rentar locales comerciales mirador norte,22,56
+alquiler de local comercial mirador norte,70,66
+comprar oficina mirador norte,34,67
+comprar oficinas mirador norte,41,65
+oficina en alquiler mirador norte,60,20
+alquiler de oficinas mirador norte,38,54
+venta de apartamento la esperilla,161,57
+apartamentos en venta la esperilla,219,28
+apartamento en alquiler la esperilla,188,56
+rentar aptos la esperilla,115,33
+venta de casas la esperilla,13,36
+comprar casa la esperilla,49,52
+rentar casa la esperilla,21,35
+alquiler de casas la esperilla,71,27
+local comercial en venta la esperilla,53,66
+comprar locales comerciales la esperilla,66,14
+alquiler de local comercial la esperilla,66,31
+locales comerciales en alquiler la esperilla,42,16
+comprar oficina la esperilla,62,23
+oficinas en venta la esperilla,44,66
+oficina en alquiler la esperilla,10,18
+alquiler de oficinas la esperilla,9,61
+venta de apartamentos ensanche ozama,61,28
+apartamento en venta ensanche ozama,84,19
+rentar apartamentos ensanche ozama,117,26
+alquiler de aptos ensanche ozama,156,69
+venta de casa ensanche ozama,15,24
+venta de casas ensanche ozama,10,31
+alquiler de casa ensanche ozama,43,56
+casas en alquiler ensanche ozama,47,10
+venta de local comercial ensanche ozama,21,24
+comprar locales comerciales ensanche ozama,12,18
+alquiler de local comercial ensanche ozama,26,55
+locales comerciales en alquiler ensanche ozama,8,55
+oficinas en venta ensanche ozama,48,29
+comprar oficina ensanche ozama,8,65
+oficinas en alquiler ensanche ozama,19,51
+rentar oficina ensanche ozama,9,31
+comprar apartamento villa mella,84,19
+comprar apartamentos villa mella,99,21
+aptos en alquiler villa mella,47,50
+alquiler de apartamento villa mella,18,11
+venta de casa villa mella,26,23
+venta de casas villa mella,18,49
+alquiler de casas villa mella,11,12
+rentar casa villa mella,30,50
+comprar locales comerciales villa mella,24,30
+venta de local comercial villa mella,7,26
+alquiler de local comercial villa mella,23,40
+rentar locales comerciales villa mella,28,36
+comprar oficinas villa mella,33,45
+venta de oficina villa mella,20,20
+oficina en alquiler villa mella,14,11
+rentar oficinas villa mella,33,57
+cuanto cuesta vivir en piantini,390,30
+mejores colegios cerca de naco,210,25
+inmobiliarias en santo domingo,1300,65
+requisitos para alquilar un apartamento en republica dominicana,480,20
+precio del metro cuadrado en bella vista,170,15

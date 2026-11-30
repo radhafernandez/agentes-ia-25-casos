@@ -21,7 +21,7 @@ resource "azurerm_role_assignment" "invoker" {
   principal_type       = "Group"
 }
 
-# Lectura limitada por prefijo con una condición ABAC sobre la ruta del blob
+# Lectura limitada por prefijo con ABAC: la ruta del blob para leer y el prefijo de la solicitud para listar (Blob.List)
 resource "azurerm_role_assignment" "invoker_read" {
   for_each             = length(var.invoker_read_prefixes) > 0 ? toset(var.invoker_group_object_ids) : toset([])
   scope                = "${module.base.storage_account_id}/blobServices/default/containers/${module.base.storage_container}"
@@ -29,5 +29,5 @@ resource "azurerm_role_assignment" "invoker_read" {
   principal_id         = each.value
   principal_type       = "Group"
   condition_version    = "2.0"
-  condition            = "((!(ActionMatches{'Microsoft.Storage/storageAccounts/blobServices/containers/blobs/read'})) OR (${join(" OR ", [for p in var.invoker_read_prefixes : "@Resource[Microsoft.Storage/storageAccounts/blobServices/containers/blobs:path] StringStartsWith '${p}'"])}))"
+  condition            = "((!(ActionMatches{'Microsoft.Storage/storageAccounts/blobServices/containers/blobs/read'} AND NOT SubOperationMatches{'Blob.List'})) OR (${join(" OR ", [for p in var.invoker_read_prefixes : "@Resource[Microsoft.Storage/storageAccounts/blobServices/containers/blobs:path] StringStartsWith '${p}'"])})) AND ((!(ActionMatches{'Microsoft.Storage/storageAccounts/blobServices/containers/blobs/read'} AND SubOperationMatches{'Blob.List'})) OR (${join(" OR ", [for p in var.invoker_read_prefixes : "@Request[Microsoft.Storage/storageAccounts/blobServices/containers/blobs:prefix] StringStartsWith '${p}'"])}))"
 }

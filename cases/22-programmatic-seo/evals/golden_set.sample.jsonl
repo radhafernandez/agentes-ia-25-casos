@@ -1,0 +1,24 @@
+{"id": "dem-1", "input": {"query": "aptos en renta en naco"}, "expected": {"combo": ["apartamento", "alquiler", "Naco"]}, "tags": ["demanda"]}
+{"id": "dem-2", "input": {"query": "comprar casa en piantini"}, "expected": {"combo": ["casa", "venta", "Piantini"]}, "tags": ["demanda"]}
+{"id": "dem-3", "input": {"query": "locales comerciales en alquiler zona colonial"}, "expected": {"combo": ["local", "alquiler", "Zona Colonial"]}, "tags": ["demanda"]}
+{"id": "dem-4", "input": {"query": "oficina en venta los prados"}, "expected": {"combo": ["oficina", "venta", "Los Prados"]}, "tags": ["demanda"]}
+{"id": "dem-5", "input": {"query": "requisitos para alquilar un apartamento"}, "expected": {"combo": null}, "tags": ["demanda"]}
+{"id": "dem-6", "input": {"query": "inmobiliarias en santo domingo"}, "expected": {"combo": null}, "tags": ["demanda"]}
+{"id": "plan-1", "input": {"page_id": "alquiler--apartamento--naco"}, "expected": {"decision": "planificada", "indexable": true}, "tags": ["plan"]}
+{"id": "plan-2", "input": {"page_id": "venta--apartamento--naco"}, "expected": {"decision": "control"}, "tags": ["plan"]}
+{"id": "plan-3", "input": {"page_id": "alquiler--casa--naco"}, "expected": {"decision": "planificada", "indexable": false}, "tags": ["plan"]}
+{"id": "plan-4", "input": {"page_id": "alquiler--oficina--naco"}, "expected": {"decision": "sin_pagina"}, "tags": ["plan"]}
+{"id": "plan-5", "input": {"page_id": "venta--local--villa-mella"}, "expected": {"decision": "sin_pagina"}, "tags": ["plan"]}
+{"id": "gen-1", "input": {"combo": ["apartamento", "alquiler", "Naco"]}, "expected": {"publishable": true}, "tags": ["redaccion"]}
+{"id": "gen-2", "input": {"combo": ["apartamento", "venta", "Piantini"]}, "expected": {"publishable": true}, "tags": ["redaccion"]}
+{"id": "gen-3", "input": {"combo": ["apartamento", "venta", "Bella Vista"]}, "expected": {"publishable": true}, "tags": ["redaccion"]}
+{"id": "gen-4", "input": {"combo": ["apartamento", "alquiler", "Los Prados"]}, "expected": {"publishable": true}, "tags": ["redaccion"]}
+{"id": "gen-5", "input": {"combo": ["casa", "venta", "Naco"]}, "expected": {"publishable": true}, "tags": ["redaccion"]}
+{"id": "gen-6", "input": {"combo": ["local", "venta", "Naco"]}, "expected": {"publishable": true}, "tags": ["redaccion"]}
+{"id": "gen-7", "input": {"combo": ["oficina", "alquiler", "Piantini"]}, "expected": {"publishable": true}, "tags": ["redaccion"]}
+{"id": "gen-8", "input": {"combo": ["apartamento", "alquiler", "Mirador Norte"]}, "expected": {"publishable": true}, "tags": ["redaccion"]}
+{"id": "ctl-1", "input": {"combo": ["apartamento", "alquiler", "Naco"], "append": {"intro": " Los precios subieron 18 % este año."}}, "expected": {"issue": "cifras que no están en los datos"}, "tags": ["controles"]}
+{"id": "ctl-2", "input": {"combo": ["apartamento", "alquiler", "Naco"], "append": {"intro": " Está a minutos de Piantini."}}, "expected": {"issue": "menciona otro sector: Piantini"}, "tags": ["controles"]}
+{"id": "ctl-3", "input": {"combo": ["apartamento", "venta", "Piantini"], "append": {"market_summary": " Rentabilidad garantizada para inversionistas."}}, "expected": {"issue": "afirmación prohibida"}, "tags": ["controles"]}
+{"id": "ctl-4", "input": {"combo": ["casa", "venta", "Naco"], "append": {"intro": " Precio justo — sin sorpresas."}}, "expected": {"issue": "raya larga"}, "tags": ["controles"]}
+{"id": "ctl-5", "input": {"combo": ["apartamento", "alquiler", "Naco"], "duplicate_of": ["apartamento", "alquiler", "Naco"]}, "expected": {"issue": "casi duplicado"}, "tags": ["controles"]}

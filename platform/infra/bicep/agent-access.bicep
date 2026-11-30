@@ -23,11 +23,17 @@ var roleAzureAIUser = '53ca6127-db72-4b80-b1b0-d745d6d5456d'
 var roleBlobReader = '2a2b9908-6ea1-4ae2-8e65-a410df84e7d1'
 var roleBlobContributor = 'ba92f5b4-2d11-453d-a403-e96b0029c9fe'
 var writePaths = [for p in writePrefixes: '@Resource[Microsoft.Storage/storageAccounts/blobServices/containers/blobs:path] StringStartsWith \'${p}\'']
-var blobActions = ['read', 'write', 'add/action', 'delete']
-var notActions = [for a in blobActions: '!(ActionMatches{\'Microsoft.Storage/storageAccounts/blobServices/containers/blobs/${a}\'})']
-var writeCondition = '((${join(notActions, ' AND ')}) OR (${join(writePaths, ' OR ')}))'
+var blobActions = ['write', 'add/action', 'delete']
+// Leer un blob (sin listar) se limita por ruta; listar (Blob.List) por el prefijo de la solicitud
+var readNoList = '!(ActionMatches{\'Microsoft.Storage/storageAccounts/blobServices/containers/blobs/read\'} AND NOT SubOperationMatches{\'Blob.List\'})'
+var listOnly = '!(ActionMatches{\'Microsoft.Storage/storageAccounts/blobServices/containers/blobs/read\'} AND SubOperationMatches{\'Blob.List\'})'
+var writeNotActions = [for a in blobActions: '!(ActionMatches{\'Microsoft.Storage/storageAccounts/blobServices/containers/blobs/${a}\'})']
+var notActions = concat([readNoList], writeNotActions)
+var writeListPrefixes = [for p in writePrefixes: '@Request[Microsoft.Storage/storageAccounts/blobServices/containers/blobs:prefix] StringStartsWith \'${p}\'']
+var readListPrefixes = [for p in readPrefixes: '@Request[Microsoft.Storage/storageAccounts/blobServices/containers/blobs:prefix] StringStartsWith \'${p}\'']
+var writeCondition = '((${join(notActions, ' AND ')}) OR (${join(writePaths, ' OR ')})) AND ((${listOnly}) OR (${join(writeListPrefixes, ' OR ')}))'
 var pathConditions = [for p in readPrefixes: '@Resource[Microsoft.Storage/storageAccounts/blobServices/containers/blobs:path] StringStartsWith \'${p}\'']
-var readCondition = '((!(ActionMatches{\'Microsoft.Storage/storageAccounts/blobServices/containers/blobs/read\'})) OR (${join(pathConditions, ' OR ')}))'
+var readCondition = '((${readNoList}) OR (${join(pathConditions, ' OR ')})) AND ((${listOnly}) OR (${join(readListPrefixes, ' OR ')}))'
 
 resource foundry 'Microsoft.CognitiveServices/accounts@2025-06-01' existing = {
   name: foundryAccountName

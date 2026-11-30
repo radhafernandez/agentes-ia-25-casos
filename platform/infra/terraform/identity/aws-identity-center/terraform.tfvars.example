@@ -21,6 +21,12 @@ assignments = {
     policy_names       = ["writing-assistant-prod-invoke", "writing-assistant-prod-editor"]
     description        = "Editores: aprobar y publicar contenido de marca"
   }
+  "AgentesIA-SEO" = {
+    group_display_name = "GRP-AgentesIA-SEO"
+    account_ids        = ["<cuenta-prod>"]
+    policy_names       = ["programmatic-seo-prod-invoke", "programmatic-seo-prod-owner"]
+    description        = "Dueño editorial del directorio: revisar muestras, aprobar lotes y aplicar retiros"
+  }
   "AgentesIA-Finanzas" = {
     group_display_name = "GRP-AgentesIA-Finanzas"
     account_ids        = ["<cuenta-prod>"]

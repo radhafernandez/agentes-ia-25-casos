@@ -38,11 +38,23 @@ Cada caso trae `infra/terraform/<nube>/access.tf` (y el equivalente en CDK y Bic
 | AWS | `invoker_read_prefixes` | Agrega lectura de esos prefijos del bucket y `kms:Decrypt` (descargar salidas). |
 | AWS | `oidc_discovery_url`, `oidc_allowed_audience` | Autorizador JWT de AgentCore con Entra ID (ruta B, ver abajo). |
 | Google Cloud | `invoker_members` | `roles/aiplatform.user` y `roles/serviceusage.serviceUsageConsumer` en el proyecto. |
-| Google Cloud | `invoker_read_prefixes` | `roles/storage.objectViewer` en el bucket con condición por prefijo. |
+| Google Cloud | `invoker_read_prefixes` | Una carpeta administrada por prefijo con `roles/storage.objectViewer` (leer y listar dentro). |
 | Azure | `invoker_group_object_ids` | `Azure AI User` en el recurso de Foundry. |
-| Azure | `invoker_read_prefixes` | `Storage Blob Data Reader` en el contenedor con condición ABAC por prefijo. |
+| Azure | `invoker_read_prefixes` | `Storage Blob Data Reader` en el contenedor con condición ABAC: ruta del blob para leer y prefijo de la solicitud para listar. |
 
-Algunos casos agregan permisos de un rol de negocio además del uso. Por ejemplo, en el caso 20 el dueño del modelo es el único que publica modelos (política `lead-scoring-<env>-model-owner`, `model_owner_members` o `model_owner_group_object_ids`): el agente puede entrenar candidatos pero no publicarlos. En el caso 21, el editor aprueba y publica (política `writing-assistant-<env>-editor`, `editor_members` o `editor_group_object_ids`). En ambos, la persona ejecuta un script con su sesión de la nube y `agentkit.whoami` registra su identidad real como aprobador.
+Algunos casos agregan permisos de un rol de negocio además del uso. Por ejemplo, en el caso 20 el dueño del modelo es el único que publica modelos (política `lead-scoring-<env>-model-owner`, `model_owner_members` o `model_owner_group_object_ids`): el agente puede entrenar candidatos pero no publicarlos. En el caso 21, el editor aprueba y publica (política `writing-assistant-<env>-editor`, `editor_members` o `editor_group_object_ids`). En el caso 22, el dueño editorial aprueba lotes por muestreo y aplica retiros (política `programmatic-seo-<env>-owner`, `owner_members` u `owner_group_object_ids`): lee `seo/` y solo escribe en `seo/batches/`, `seo/pages/` y `seo/audit/`. En todos, la persona ejecuta un script con su sesión de la nube y `agentkit.whoami` registra su identidad real como aprobador.
+
+### Permisos por prefijo: listar también
+
+Los scripts de estas personas listan objetos (lotes pendientes, modelos, piezas), y listar se autoriza distinto en cada nube:
+
+| Nube | Cómo se limita por prefijo | Por qué |
+| --- | --- | --- |
+| AWS | `s3:ListBucket` con condición `s3:prefix` y `s3:GetObject` o `s3:PutObject` sobre `<prefijo>*` | La condición de listado existe en IAM. |
+| Google Cloud | Carpetas administradas (`google_storage_managed_folder`) con el rol en la carpeta | Una condición sobre `resource.name` no autoriza listar: el listado se evalúa sobre el bucket, y el atributo de prefijo de listado solo existe en Credential Access Boundaries. |
+| Azure | ABAC con dos cláusulas: `blobs:path` para leer y escribir, y `@Request[...blobs:prefix]` para `Blob.List` | Listar es la suboperación `Blob.List` de la acción de lectura y no tiene ruta de blob; sin la segunda cláusula se niega. |
+
+El módulo `platform/infra/bicep/blob-conditional-role.bicep` asigna un rol con condición a grupos de Entra ID cuando la condición la arma el caso (caso 22).
 
 CDK: `-c invoker_read_prefixes=...`, `-c oidc_discovery_url=...`, `-c oidc_allowed_audience=...` (salida `InvokePolicyName`). Bicep: parámetros `invokerGroupObjectIds` e `invokerReadPrefixes` (módulo `platform/infra/bicep/agent-access.bicep`).
 

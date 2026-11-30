@@ -32,13 +32,19 @@ resource "google_project_iam_member" "invoker_quota" {
   member   = each.value
 }
 
-resource "google_storage_bucket_iam_member" "invoker_read" {
-  for_each = length(var.invoker_read_prefixes) > 0 ? toset(var.invoker_members) : toset([])
-  bucket   = module.base.bucket_name
-  role     = "roles/storage.objectViewer"
-  member   = each.value
-  condition {
-    title      = "solo-salidas"
-    expression = join(" || ", [for p in var.invoker_read_prefixes : "resource.name.startsWith(\"projects/_/buckets/${module.base.bucket_name}/objects/${p}\")"])
-  }
+# Lectura por prefijo con carpetas administradas: una condición sobre el nombre del objeto no autoriza listar (la
+# operación de listado se evalúa sobre el bucket); el rol en la carpeta administrada sí permite listar y leer dentro.
+resource "google_storage_managed_folder" "invoker_read" {
+  for_each      = length(var.invoker_members) > 0 ? toset(var.invoker_read_prefixes) : toset([])
+  bucket        = module.base.bucket_name
+  name          = endswith(each.value, "/") ? each.value : "${each.value}/"
+  force_destroy = false
+}
+
+resource "google_storage_managed_folder_iam_member" "invoker_read" {
+  for_each       = { for pair in setproduct(var.invoker_read_prefixes, var.invoker_members) : "${pair[0]} ${pair[1]}" => pair }
+  bucket         = module.base.bucket_name
+  managed_folder = google_storage_managed_folder.invoker_read[each.value[0]].name
+  role           = "roles/storage.objectViewer"
+  member         = each.value[1]
 }
