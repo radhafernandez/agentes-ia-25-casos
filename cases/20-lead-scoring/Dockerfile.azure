@@ -1,0 +1,21 @@
+# Imagen para hosted agents de Microsoft Foundry Agent Service (Responses API en :8088).
+# Construir desde la raíz del repositorio:
+#   docker build --platform linux/amd64 -f cases/20-lead-scoring/Dockerfile.azure -t <acr>.azurecr.io/lead-scoring:<tag> .
+FROM mcr.microsoft.com/devcontainers/python:3.12
+
+ENV PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1 PIP_NO_CACHE_DIR=1
+WORKDIR /app
+
+COPY cases/20-lead-scoring/requirements-azure.txt .
+RUN pip install -r requirements-azure.txt
+
+COPY platform/agentkit /opt/agentkit
+RUN pip install /opt/agentkit
+
+COPY cases/20-lead-scoring/src ./src
+COPY cases/20-lead-scoring/prompts ./prompts
+ENV PYTHONPATH=/app/src
+
+USER vscode
+EXPOSE 8088
+CMD ["python", "-m", "lead_agent.runtimes.azure_foundry"]

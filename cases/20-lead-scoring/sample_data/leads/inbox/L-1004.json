@@ -1,0 +1,18 @@
+{
+  "lead_id": "L-1004",
+  "created_at": "2026-11-29T11:45:00Z",
+  "name": "Ana Torres",
+  "email": "atorres@bancoandino.com.co",
+  "title": "Directora de Tecnología",
+  "country": "CO",
+  "source": "evento",
+  "pages_viewed": 9,
+  "demo_requested": true,
+  "email_engagement": 0.4,
+  "consent": {
+    "contact": true,
+    "enrichment": false
+  },
+  "opt_out": false,
+  "message": "Nos interesa conocer precios para 300 usuarios en el segundo semestre. Coordino la evaluación con el comité."
+}

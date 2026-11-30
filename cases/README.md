@@ -25,7 +25,7 @@ Cada caso trae además `access.tf` por nube (y su equivalente en CDK y Bicep) pa
 | 17 | [SOAP Notes Generator](17-soap-notes/) | Salud | Completo |
 | 18 | [Protocol Summarizer](18-protocol-summarizer/) | Salud | Completo |
 | 19 | [Contract Redlining](19-contract-redlining/) | Salud | Completo |
-| 20 | Lead Scoring Agent | Ventas y marketing | Pendiente |
+| 20 | [Lead Scoring Agent](20-lead-scoring/) | Ventas y marketing | Completo |
 | 21 | AI Writing Assistant | Ventas y marketing | Pendiente |
 | 22 | Programmatic SEO Tool | Ventas y marketing | Pendiente |
 | 23 | Video to Blog Post Generator | Ventas y marketing | Pendiente |

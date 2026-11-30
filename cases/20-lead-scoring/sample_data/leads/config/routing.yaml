@@ -1,0 +1,31 @@
+# Reglas de asignación (las aprueba la gerencia comercial; versionadas). Se evalúan en orden: verticales, territorios, defecto.
+version: "2026.11"
+control_group_pct: 10          # % de leads atendidos como siempre (sin puntuación visible): mide el efecto real y evita la profecía autocumplida
+senior_decile: 10              # el decil superior va primero a vendedores senior con capacidad
+free_email_domains: [gmail.com, hotmail.com, outlook.com, yahoo.com, icloud.com, live.com, proton.me]
+verticals:
+  - name: salud-enterprise
+    industries: [salud]
+    min_employees: 500
+    team: salud
+territories:
+  - {name: caribe, countries: [DO, PR, JM, HT, CU], team: caribe}
+  - {name: mexico, countries: [MX], team: mexico}
+  - {name: andina, countries: [CO, PE, EC, BO, VE], team: andina}
+  - {name: norteamerica, countries: [US, CA], team: norteamerica}
+default_team: inside-sales
+teams:
+  salud:
+    - {id: r-sal-1, name: Gabriela Núñez, email: gnunez@empresa.com, capacity: 40, senior: true, crm_user_id: "005A0000001"}
+    - {id: r-sal-2, name: Tomás Peralta, email: tperalta@empresa.com, capacity: 40, crm_user_id: "005A0000002"}
+  caribe:
+    - {id: r-car-1, name: Rosa Almonte, email: ralmonte@empresa.com, capacity: 60, senior: true, crm_user_id: "005A0000003"}
+    - {id: r-car-2, name: Luis Báez, email: lbaez@empresa.com, capacity: 60, crm_user_id: "005A0000004"}
+  mexico:
+    - {id: r-mex-1, name: Daniela Ortiz, email: dortiz@empresa.com, capacity: 60, senior: true, crm_user_id: "005A0000005"}
+  andina:
+    - {id: r-and-1, name: Felipe Castro, email: fcastro@empresa.com, capacity: 50, crm_user_id: "005A0000006"}
+  norteamerica:
+    - {id: r-nam-1, name: Emily Carter, email: ecarter@empresa.com, capacity: 50, senior: true, crm_user_id: "005A0000007"}
+  inside-sales:
+    - {id: r-ins-1, name: Equipo de calificación, email: calificacion@empresa.com, capacity: 500, crm_user_id: "005A0000008"}

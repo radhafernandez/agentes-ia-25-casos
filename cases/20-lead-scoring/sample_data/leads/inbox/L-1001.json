@@ -1,0 +1,17 @@
+{
+  "lead_id": "L-1001",
+  "created_at": "2026-11-28T14:05:00Z",
+  "name": "Laura Peña",
+  "email": "lpena@clinicasdelcaribe.com.do",
+  "title": "Directora Financiera",
+  "country": "DO",
+  "source": "formulario_web",
+  "pages_viewed": 14,
+  "demo_requested": true,
+  "email_engagement": 0.62,
+  "consent": {
+    "contact": true,
+    "enrichment": true
+  },
+  "message": "Somos una red de 6 clínicas. Necesitamos reemplazar la facturación a aseguradoras este trimestre. Tenemos un presupuesto aprobado de USD 80,000 y yo firmo la compra. ¿Pueden hacer una demo la próxima semana?"
+}

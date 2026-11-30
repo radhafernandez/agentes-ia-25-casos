@@ -1,0 +1,27 @@
+# Integración con el CRM: proveedor y nombres de campo (créelos antes en el CRM; ver README, fase 1).
+# provider: local | hubspot | salesforce | dynamics
+provider: local
+write_back: true               # escribe puntuación, decil, explicación y propuesta de dueño en el lead
+assign_owner: false            # false: el dueño queda como sugerencia; true: el agente asigna (solo tras el piloto)
+fields:                        # campo del agente -> campo del CRM
+  score: ai_lead_score
+  decile: ai_lead_decile
+  explanation: ai_lead_explanation
+  suggested_owner: ai_suggested_owner
+  first_message: ai_first_message_draft
+  model_version: ai_model_version
+  control_group: ai_control_group
+read:                          # campo del lead del agente -> campo del CRM
+  name: name
+  email: email
+  title: title
+  country: country
+  source: source
+  message: message
+  pages_viewed: pages_viewed
+  demo_requested: demo_requested
+  email_engagement: email_engagement
+  consent_contact: consent_contact
+  consent_enrichment: consent_enrichment
+  opt_out: opt_out
+  created_at: created_at

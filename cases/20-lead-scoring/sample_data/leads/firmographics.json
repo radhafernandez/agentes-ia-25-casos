@@ -1,0 +1,45 @@
+{
+  "clinicasdelcaribe.com.do": {
+    "company": "Clínicas del Caribe",
+    "employees": 850,
+    "industry": "salud",
+    "country": "DO",
+    "technologies": [
+      "SAP Business One"
+    ]
+  },
+  "logisticamx.com.mx": {
+    "company": "Logística MX",
+    "employees": 320,
+    "industry": "manufactura",
+    "country": "MX",
+    "technologies": [
+      "Oracle NetSuite"
+    ]
+  },
+  "bancoandino.com.co": {
+    "company": "Banco Andino",
+    "employees": 4200,
+    "industry": "finanzas",
+    "country": "CO",
+    "technologies": [
+      "Microsoft Dynamics 365"
+    ]
+  },
+  "tiendasnorte.mx": {
+    "company": "Tiendas del Norte",
+    "employees": 1200,
+    "industry": "retail",
+    "country": "MX",
+    "technologies": []
+  },
+  "medtechusa.com": {
+    "company": "MedTech USA",
+    "employees": 2300,
+    "industry": "salud",
+    "country": "US",
+    "technologies": [
+      "Salesforce"
+    ]
+  }
+}

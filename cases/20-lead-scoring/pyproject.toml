@@ -1,0 +1,23 @@
+[project]
+name = "lead-scoring"
+version = "1.0.0"
+description = "Caso 20: Lead Scoring Agent"
+requires-python = ">=3.11"
+dependencies = ["agentkit", "scikit-learn>=1.5", "numpy>=1.26", "openpyxl>=3.1", "pyyaml>=6", "httpx>=0.27"]
+
+[project.optional-dependencies]
+aws = ["agentkit[aws]"]
+gcp = ["agentkit[gcp]"]
+azure = ["agentkit[azure]"]
+dev = ["agentkit[dev]"]
+
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src", "."]

@@ -1,0 +1,19 @@
+project_id    = "<proyecto>"
+region        = "us-central1"
+env           = "dev"
+# IDs vigentes en Agent Platform > Model Garden
+model_id      = "<modelo-principal>"
+fast_model_id = "<modelo-rapido>"
+
+# Acceso de usuarios (docs/identidad.md): grupos de Entra ID por Workforce Identity Federation
+# invoker_members       = ["principalSet://iam.googleapis.com/locations/global/workforcePools/<pool>/group/<id-grupo-entra>"]
+# invoker_read_prefixes = ["<prefijo-de-salidas>/"]
+# model_location = "global"   # solo si el modelo elegido se ofrece en el endpoint global
+
+# Integraciones del caso 20 (README, fase 1). Con local se usan los datos de ejemplo del almacenamiento.
+# crm_provider        = "hubspot"          # local | hubspot | salesforce | dynamics
+# dynamics_url        = "https://<org>.crm.dynamics.com"
+# enrichment_provider = "http"             # local | http (proveedor firmográfico licenciado)
+# enrichment_url      = "https://<proveedor>/v1/companies"
+# alert_webhook_url   = "<webhook de Teams, Slack o Google Chat>"
+# model_owner_members = ["principalSet://iam.googleapis.com/locations/global/workforcePools/<pool>/group/<id-grupo-dueños-del-modelo>"]

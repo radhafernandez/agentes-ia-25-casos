@@ -1,0 +1,17 @@
+{
+  "lead_id": "L-1002",
+  "created_at": "2026-11-28T15:20:00Z",
+  "name": "Pedro Gómez",
+  "email": "pedrog.estudiante@gmail.com",
+  "title": "Estudiante",
+  "country": "DO",
+  "source": "busqueda_pagada",
+  "pages_viewed": 2,
+  "demo_requested": false,
+  "email_engagement": 0.05,
+  "consent": {
+    "contact": true,
+    "enrichment": true
+  },
+  "message": "Hola, estoy haciendo mi tesis y quería información general de la plataforma."
+}
