@@ -14,7 +14,8 @@ dependencies = [
 aws = ["boto3>=1.40", "strands-agents>=1.60", "bedrock-agentcore>=1.20"]
 gcp = ["google-genai>=1.40", "google-cloud-storage>=2.18", "google-cloud-documentai>=3.0", "google-cloud-discoveryengine>=0.13", "google-adk>=2.0", "google-cloud-aiplatform[agent_engines,adk]>=1.120"]
 azure = ["azure-ai-projects>=2.0", "azure-identity>=1.19", "azure-storage-blob>=12.23", "azure-ai-documentintelligence>=1.0", "azure-search-documents>=11.6", "agent-framework>=1.20", "agent-framework-foundry>=1.10"]
-dev = ["pytest>=8", "pytest-asyncio>=0.24", "ruff>=0.6"]
+auth = ["pyjwt[crypto]>=2.8"]
+dev = ["pytest>=8", "pytest-asyncio>=0.24", "ruff>=0.6", "pyjwt[crypto]>=2.8"]
 
 [build-system]
 requires = ["setuptools>=69"]

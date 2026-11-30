@@ -12,3 +12,7 @@ model_deployments = {
 db_admin_principal_name = "dba@empresa.com"
 # db_admin_principal_type = "Group"
 admin_ip_addresses = ["<su-ip-publica>"]
+
+# Acceso de usuarios (docs/identidad.md): grupos de seguridad de Entra ID
+# invoker_group_object_ids = ["<id-de-objeto-del-grupo>"]
+# invoker_read_prefixes    = ["<prefijo-de-salidas>/"]

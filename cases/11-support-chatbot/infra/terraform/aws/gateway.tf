@@ -116,6 +116,8 @@ resource "aws_lambda_function" "gateway" {
       ALLOWED_ORIGINS           = var.allowed_origins
       BACKEND_URL               = var.backend_url
       JWT_JWKS_URL              = var.jwt_jwks_url
+      JWT_ISSUER                = var.jwt_issuer
+      JWT_AUDIENCE              = var.jwt_audience
       HANDOFF_WEBHOOK           = var.handoff_webhook
     }, var.extra_env)
   }
@@ -151,6 +153,18 @@ variable "backend_url" {
 
 variable "jwt_jwks_url" {
   description = "JWKS del proveedor de identidad para validar JWT RS256 (vacío: HS256 con jwt-secret)"
+  type        = string
+  default     = ""
+}
+
+variable "jwt_issuer" {
+  description = "Emisor (iss) esperado en los JWT del IdP cuando se usa jwt_jwks_url (vacío: no se valida; configúrelo en producción)"
+  type        = string
+  default     = ""
+}
+
+variable "jwt_audience" {
+  description = "Audiencia (aud) esperada en los JWT (vacío: no se valida; configúrela en producción)"
   type        = string
   default     = ""
 }

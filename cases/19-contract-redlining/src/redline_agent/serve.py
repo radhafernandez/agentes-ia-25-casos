@@ -7,7 +7,8 @@ Rutas:
   GET  /healthz
 
 Identidad (obligatoria en /api/*): JWT de Microsoft Entra ID que el complemento obtiene con Office SSO
-(Office.auth.getAccessToken). Se valida firma (JWKS público del inquilino), emisor, audiencia y vencimiento.
+(Office.auth.getAccessToken), validado con agentkit.auth (docs/identidad.md): firma con el JWKS público del inquilino,
+emisor, audiencia, vencimiento e inquilino.
 No hay secretos compartidos. El equipo sale de los roles de aplicación "Equipo.<equipo>" del token; un usuario
 sin rol de equipo recibe 403. El cuerpo nunca decide el usuario ni el equipo (solo puede elegir entre sus roles).
 
@@ -27,8 +28,10 @@ import json
 import os
 import re
 from datetime import UTC, datetime
-from functools import lru_cache
 from pathlib import Path
+
+from agentkit import auth
+from agentkit.auth import AuthError
 
 ADDIN = Path(__file__).parent / "addin"
 STATIC = {"taskpane.html": "text/html; charset=utf-8", "taskpane.js": "text/javascript; charset=utf-8",
@@ -39,10 +42,6 @@ CSP = ("default-src 'self'; script-src 'self' https://appsforoffice.microsoft.co
 TEAM_ROLE = "Equipo."
 
 
-class AuthError(Exception):
-    pass
-
-
 class TooLarge(ValueError):
     pass
 
@@ -51,48 +50,14 @@ def max_bytes() -> int:
     return int(os.getenv("GATEWAY_MAX_BYTES", str(10 * 1024 * 1024)))
 
 
-@lru_cache(maxsize=4)
-def _jwks(url: str):
-    import jwt
-
-    return jwt.PyJWKClient(url, cache_keys=True, lifespan=3600)
-
-
 def identity(header: str | None) -> dict:
-    """Valida el token de Entra ID y devuelve usuario y equipos. Lanza AuthError si algo no cuadra."""
-    if not header or not header.lower().startswith("bearer "):
-        raise AuthError("falta el token")
-    import jwt
-
-    tenant = os.environ.get("ENTRA_TENANT_ID", "")
-    audience = [a.strip() for a in os.environ.get("ENTRA_AUDIENCE", "").split(",") if a.strip()]
-    if not tenant or not audience:
-        raise AuthError("gateway sin ENTRA_TENANT_ID o ENTRA_AUDIENCE")
-    token = header.split(" ", 1)[1]
-    try:
-        key = _jwks(f"https://login.microsoftonline.com/{tenant}/discovery/v2.0/keys").get_signing_key_from_jwt(token).key
-        claims = jwt.decode(token, key, algorithms=["RS256"], audience=audience,
-                            issuer=[f"https://login.microsoftonline.com/{tenant}/v2.0", f"https://sts.windows.net/{tenant}/"],
-                            options={"require": ["exp", "iat", "aud", "iss"]}, leeway=60)
-    except Exception as e:
-        raise AuthError(f"token inválido: {type(e).__name__}") from e
-    if claims.get("tid") and claims["tid"] != tenant:
-        raise AuthError("token de otro inquilino")
-    teams = sorted(r[len(TEAM_ROLE):] for r in claims.get("roles", []) if r.startswith(TEAM_ROLE))
-    user = claims.get("preferred_username") or claims.get("upn") or claims.get("unique_name") or claims.get("oid") or claims.get("sub")
-    return {"user": str(user), "oid": claims.get("oid"), "teams": teams}
+    """Valida el token de Entra ID con agentkit.auth (firma, emisores v1 y v2, audiencia, vencimiento, inquilino)."""
+    ident = auth.verify_oidc(header, auth.entra_from_env())
+    return {"user": ident.user, "oid": ident.subject, "teams": auth.teams_from_roles(ident, TEAM_ROLE)}
 
 
 def _pick_team(ident: dict, requested: str | None) -> str:
-    if not ident["teams"]:
-        raise PermissionError("el usuario no tiene un rol de equipo (Equipo.<equipo>) en la aplicación")
-    if requested:
-        if requested not in ident["teams"]:
-            raise PermissionError("el usuario no pertenece a ese equipo")
-        return requested
-    if len(ident["teams"]) > 1:
-        raise ValueError(f"indique el equipo: {', '.join(ident['teams'])}")
-    return ident["teams"][0]
+    return auth.pick_team(ident["teams"], requested)
 
 
 def _contract_id(filename: str) -> str:

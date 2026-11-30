@@ -69,7 +69,7 @@ Los pasos de modelos y credenciales son los del caso 1. El gateway sigue el mism
 
 ### AWS
 ```bash
-cd infra/terraform/aws && cp terraform.tfvars.example terraform.tfvars   # allowed_origins, backend_url, jwt_jwks_url
+cd infra/terraform/aws && cp terraform.tfvars.example terraform.tfvars   # allowed_origins, backend_url, jwt_jwks_url, jwt_issuer, jwt_audience
 terraform init && terraform apply -target=module.base
 export ECR_URL=$(terraform output -raw ecr_repository_url)
 cd ../../.. && make build-aws push-aws TAG=v1 && make build-gateway-aws push-gateway-aws TAG=v1 && make package-scheduler-aws
@@ -142,11 +142,23 @@ Producción: Azure Front Door Premium con WAF delante de la Container App.
 | Traspasos por "cliente_insatisfecho" | Revise las conversaciones y el proceso de fondo (entregas, cobros) |
 | Errores 401 | Token vencido o configuración de JWT distinta a la del sitio |
 
+## Acceso de usuarios (Entra ID)
+
+Las personas entran con su cuenta de Microsoft Entra ID en las tres nubes y se autorizan por grupo de seguridad. La federación se configura una vez por organización (docs/identidad.md); en este caso solo se indica qué grupos pueden usar el agente:
+
+| Nube | Configuración del caso |
+| --- | --- |
+| AWS | Asigne la política `support-chatbot-<env>-invoke` (salida `invoke_policy_name`) al conjunto de permisos del grupo en `platform/infra/terraform/identity/aws-identity-center`. Para descargar salidas: `invoker_read_prefixes = ["<prefijo-de-salidas>/"]`. |
+| Google Cloud | `invoker_members = ["principalSet://iam.googleapis.com/locations/global/workforcePools/<pool>/group/<id-grupo-entra>"]` e `invoker_read_prefixes = ["<prefijo-de-salidas>/"]`. |
+| Azure | `invoker_group_object_ids = ["<id-grupo-entra>"]` e `invoker_read_prefixes = ["<prefijo-de-salidas>/"]` (Bicep: `invokerGroupObjectIds`, `invokerReadPrefixes`). |
+
+Este caso tiene tareas programadas que invocan el runtime con SigV4, así que en AWS solo admite la ruta A (Terraform y CDK impiden activar el autorizador JWT). Además, el gateway del widget atiende a clientes externos (no a personal): valida el JWT del sitio con `agentkit.auth` (JWKS con `JWT_ISSUER` y `JWT_AUDIENCE`, o HS256), y exige `exp`.
+
 ## Runbook
 
 | Síntoma | Causa | Solución |
 | --- | --- | --- |
 | CORS bloqueado en el navegador | Origen no está en `allowed_origins` | Agregue el dominio del sitio |
-| `token inválido` | Secreto o JWKS incorrecto, audiencia distinta | Revise `JWT_SECRET`, `JWT_JWKS_URL`, `JWT_AUDIENCE` |
+| `token inválido` | Secreto o JWKS incorrecto, emisor o audiencia distintos, token sin `exp` | Revise `JWT_SECRET`, `JWT_JWKS_URL`, `JWT_ISSUER`, `JWT_AUDIENCE`; la sesión del sitio debe incluir `exp` |
 | `sesión de otro cliente` | El widget reutilizó la sesión tras cambiar de usuario | Reinicie la sesión del widget al cerrar sesión |
 | Pedidos no encontrados | El backend devuelve 404 o el ID no coincide | Revise el contrato y el formato del número |

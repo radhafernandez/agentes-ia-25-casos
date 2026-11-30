@@ -1,0 +1,17 @@
+region = "us-east-1"
+
+# Un conjunto de permisos por audiencia. Los nombres de política salen de "terraform output invoke_policy_name"
+# de cada caso y deben existir en todas las cuentas de account_ids.
+assignments = {
+  "AgentesIA-Legal" = {
+    group_display_name = "GRP-AgentesIA-Legal"
+    account_ids        = ["<cuenta-prod>"]
+    policy_names       = ["contract-redlining-prod-invoke"]
+    description        = "Abogados: revisión de contratos"
+  }
+  "AgentesIA-Finanzas" = {
+    group_display_name = "GRP-AgentesIA-Finanzas"
+    account_ids        = ["<cuenta-prod>"]
+    policy_names       = ["investment-memo-prod-invoke", "due-diligence-prod-invoke"]
+  }
+}

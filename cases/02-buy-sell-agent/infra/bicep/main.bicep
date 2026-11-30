@@ -125,3 +125,20 @@ resource scanJob 'Microsoft.App/jobs@2024-03-01' = {
   }
   dependsOn: [agentAcrPull]
 }
+
+// Acceso de personas (docs/identidad.md): grupos de seguridad de Entra ID
+@description('Grupos de Entra ID que pueden usar el agente (Azure AI User en Foundry)')
+param invokerGroupObjectIds array = []
+@description('Prefijos del contenedor que esos grupos pueden leer; vacío: solo usar el agente')
+param invokerReadPrefixes array = []
+
+module access '../../../../platform/infra/bicep/agent-access.bicep' = {
+  name: 'agent-access'
+  params: {
+    foundryAccountName: base.outputs.foundryAccountName
+    storageAccountName: base.outputs.storageAccountName
+    containerName: base.outputs.storageContainer
+    groupObjectIds: invokerGroupObjectIds
+    readPrefixes: invokerReadPrefixes
+  }
+}

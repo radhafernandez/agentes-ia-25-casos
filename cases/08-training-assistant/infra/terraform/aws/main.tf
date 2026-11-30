@@ -58,8 +58,9 @@ resource "aws_bedrockagentcore_agent_runtime" "agent" {
     for_each = var.oidc_discovery_url == "" ? [] : [1]
     content {
       custom_jwt_authorizer {
-        discovery_url   = var.oidc_discovery_url
-        allowed_clients = var.oidc_allowed_clients
+        discovery_url    = var.oidc_discovery_url
+        allowed_audience = length(var.oidc_allowed_audience) > 0 ? var.oidc_allowed_audience : null
+        allowed_clients  = length(var.oidc_allowed_clients) > 0 ? var.oidc_allowed_clients : null
       }
     }
   }

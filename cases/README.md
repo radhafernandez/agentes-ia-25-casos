@@ -2,6 +2,8 @@
 
 Cada carpeta sigue la misma estructura: `src/`, `prompts/`, `evals/`, `tests/`, `sample_data/`, `infra/terraform/{aws,gcp,azure}`, `infra/cdk`, `infra/bicep`, `Dockerfile.aws`, `Dockerfile.azure`, `Makefile`, `.env.example` y `README.md` con los pasos de cero a producción.
 
+Cada caso trae además `access.tf` por nube (y su equivalente en CDK y Bicep) para autorizar grupos de Microsoft Entra ID a usar el agente y descargar sus salidas. La federación con Entra ID se configura una vez por organización: ver `docs/identidad.md`.
+
 | # | Caso | Sector | Estado |
 | --- | --- | --- | --- |
 | 01 | [Investment Memo Generator](01-investment-memo/) | Finanzas | Completo |

@@ -51,7 +51,10 @@ class SupportChatbotStack(cdk.Stack):
                          "AGENT_BUCKET": base.bucket.bucket_name, "BEDROCK_GUARDRAIL_ID": base.guardrail.attr_guardrail_id,
                          "BEDROCK_GUARDRAIL_VERSION": base.guardrail_version.attr_version, "SUPPORT_SECRET_ARN": secret.secret_arn,
                          "ALLOWED_ORIGINS": self.node.try_get_context("allowed_origins") or "",
-                         "BACKEND_URL": self.node.try_get_context("backend_url") or ""},
+                         "BACKEND_URL": self.node.try_get_context("backend_url") or "",
+                         "JWT_JWKS_URL": self.node.try_get_context("jwt_jwks_url") or "",
+                         "JWT_ISSUER": self.node.try_get_context("jwt_issuer") or "",
+                         "JWT_AUDIENCE": self.node.try_get_context("jwt_audience") or ""},
         )
         secret.grant_read(gateway)
         base.bucket.grant_read_write(gateway, "support/*")

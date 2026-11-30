@@ -20,3 +20,7 @@ param modelDeployments = [
   }
 ]
 param secUserAgent = 'Mi Empresa datos@miempresa.com'
+
+// Acceso de usuarios (docs/identidad.md): grupos de seguridad de Entra ID
+// param invokerGroupObjectIds = ['<id-de-objeto-del-grupo>']
+// param invokerReadPrefixes = ['<prefijo-de-salidas>/']

@@ -111,6 +111,18 @@ Portal: Storage account > Containers > agent-data > cargue `workbooks/inbox/`. F
 | Fórmulas con `problems` | Pida la fórmula de nuevo especificando hoja y columnas |
 | Lentitud con libros grandes | Convierta a CSV o use el caso 14/25 para datos en base de datos |
 
+## Acceso de usuarios (Entra ID)
+
+Las personas entran con su cuenta de Microsoft Entra ID en las tres nubes y se autorizan por grupo de seguridad. La federación se configura una vez por organización (docs/identidad.md); en este caso solo se indica qué grupos pueden usar el agente:
+
+| Nube | Configuración del caso |
+| --- | --- |
+| AWS | Asigne la política `spreadsheet-assistant-<env>-invoke` (salida `invoke_policy_name`) al conjunto de permisos del grupo en `platform/infra/terraform/identity/aws-identity-center`. Para descargar salidas: `invoker_read_prefixes = ["<prefijo-de-salidas>/"]`. |
+| Google Cloud | `invoker_members = ["principalSet://iam.googleapis.com/locations/global/workforcePools/<pool>/group/<id-grupo-entra>"]` e `invoker_read_prefixes = ["<prefijo-de-salidas>/"]`. |
+| Azure | `invoker_group_object_ids = ["<id-grupo-entra>"]` e `invoker_read_prefixes = ["<prefijo-de-salidas>/"]` (Bicep: `invokerGroupObjectIds`, `invokerReadPrefixes`). |
+
+En AWS también puede usar la ruta B (autorizador JWT de AgentCore con `oidc_discovery_url` y `oidc_allowed_audience`) si un front propio trae el token del usuario.
+
 ## Runbook
 
 | Síntoma | Causa | Solución |

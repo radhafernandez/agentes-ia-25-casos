@@ -12,6 +12,11 @@ param gatewayImageTag string = 'v1'
 @description('Orígenes permitidos para CORS, separados por coma')
 param allowedOrigins string = ''
 param backendUrl string = ''
+@description('JWKS del IdP para validar JWT RS256 de los clientes (vacío: HS256 con jwt-secret)')
+param jwtJwksUrl string = ''
+@description('Emisor y audiencia esperados en los JWT (configúrelos en producción)')
+param jwtIssuer string = ''
+param jwtAudience string = ''
 
 module base '../../../../platform/infra/bicep/agent-base.bicep' = {
   name: 'agent-base'
@@ -108,6 +113,9 @@ resource gateway 'Microsoft.App/containerApps@2024-03-01' = {
             { name: 'BACKEND_API_KEY', secretRef: 'backend-api-key' }
             { name: 'ALLOWED_ORIGINS', value: allowedOrigins }
             { name: 'BACKEND_URL', value: backendUrl }
+            { name: 'JWT_JWKS_URL', value: jwtJwksUrl }
+            { name: 'JWT_ISSUER', value: jwtIssuer }
+            { name: 'JWT_AUDIENCE', value: jwtAudience }
           ]
           probes: [{ type: 'Liveness', httpGet: { path: '/healthz', port: 8080 } }]
         }
@@ -151,3 +159,20 @@ output foundryProjectEndpoint string = base.outputs.foundryProjectEndpoint
 output storageAccountUrl string = base.outputs.storageAccountUrl
 output storageContainer string = base.outputs.storageContainer
 output acrLoginServer string = acr.properties.loginServer
+
+// Acceso de personas (docs/identidad.md): grupos de seguridad de Entra ID
+@description('Grupos de Entra ID que pueden usar el agente (Azure AI User en Foundry)')
+param invokerGroupObjectIds array = []
+@description('Prefijos del contenedor que esos grupos pueden leer; vacío: solo usar el agente')
+param invokerReadPrefixes array = []
+
+module access '../../../../platform/infra/bicep/agent-access.bicep' = {
+  name: 'agent-access'
+  params: {
+    foundryAccountName: base.outputs.foundryAccountName
+    storageAccountName: base.outputs.storageAccountName
+    containerName: base.outputs.storageContainer
+    groupObjectIds: invokerGroupObjectIds
+    readPrefixes: invokerReadPrefixes
+  }
+}

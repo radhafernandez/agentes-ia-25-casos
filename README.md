@@ -7,13 +7,15 @@ Repositorio de implementación que acompaña la *Guía técnica de implementaci�
 ```
 platform/
   agentkit/                 Librería común (Python): proveedores de modelo multinube, almacenamiento,
-                            extracción de documentos, búsqueda, citas, guardrails, telemetría, evaluación, HITL
+                            extracción de documentos, búsqueda, citas, guardrails, telemetría, evaluación, HITL,
+                            validación de tokens de usuario (auth)
   infra/terraform/modules/  Módulos base por nube: aws-agent-base, gcp-agent-base, azure-agent-base
+  infra/terraform/identity/ Federación con Entra ID, una vez por organización: aws-identity-center, gcp-workforce-entra
   infra/cdk/                Construct AWS CDK común (AgentBase con AgentCore Runtime)
-  infra/bicep/              Módulo Bicep común (Foundry, almacenamiento, identidad, observabilidad)
+  infra/bicep/              Módulos Bicep comunes (agent-base, agent-access, agent-job)
 cases/
   NN-nombre/                Un caso por carpeta, misma estructura (ver cases/README.md)
-docs/                       Despliegue con CI/CD, seguridad de infraestructura, convenciones
+docs/                       Despliegue con CI/CD, seguridad de infraestructura, identidad con Entra ID, convenciones
 .github/workflows/          CI (pruebas, evals, validación de IaC, seguridad) y despliegue por nube
 ```
 
@@ -24,6 +26,7 @@ docs/                       Despliegue con CI/CD, seguridad de infraestructura, 
 3. **Todo es verificable.** Las salidas llevan citas a documento y página, y un verificador determinista marca lo que no tiene respaldo.
 4. **Evaluación como compuerta.** Ningún cambio de prompt, modelo o código se despliega si el golden set baja de umbral.
 5. **Mínimo privilegio y cifrado por defecto.** KMS o CMEK, almacenamiento privado, identidad propia del agente, guardrails gestionados.
+6. **Una sola identidad para las personas.** Microsoft Entra ID en las tres nubes (IAM Identity Center, Workforce Identity Federation y Entra nativo), autorización por grupo en cada caso. Ver `docs/identidad.md`.
 
 ## Runtimes por nube
 

@@ -22,6 +22,9 @@ from aws_cdk import aws_sqs as sqs
 
 
 def add_schedule(scope, construct_id: str, base, *, payload: dict, cron: str, package_dir: Path, timeout_minutes: int = 15):
+    if getattr(base, "jwt_enabled", False):
+        raise ValueError("La tarea programada invoca el runtime con SigV4: con autorizador JWT no funciona. "
+                         "Use IAM Identity Center para las personas (docs/identidad.md) y quite oidc_discovery_url.")
     package_dir = Path(package_dir)
     if not package_dir.is_dir():
         cdk.Annotations.of(scope).add_warning(f"Sin {package_dir}: ejecute make package-scheduler-aws para incluir {construct_id}.")

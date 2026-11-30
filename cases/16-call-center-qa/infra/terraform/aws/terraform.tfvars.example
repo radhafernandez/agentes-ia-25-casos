@@ -13,5 +13,9 @@ model_resource_arns = [
   "arn:aws:bedrock:*::foundation-model/*",
 ]
 
-# oidc_discovery_url   = "https://login.microsoftonline.com/<tenant>/v2.0/.well-known/openid-configuration"
-# oidc_allowed_clients = ["<client-id-de-la-app>"]
+# Acceso de usuarios (docs/identidad.md).
+# Ruta A, IAM Identity Center: asigne el conjunto de permisos que referencia la salida invoke_policy_name.
+# invoker_read_prefixes = ["<prefijo-de-salidas>/"]
+# Ruta B, autorizador JWT con Entra ID (deshabilita SigV4 en este runtime):
+# oidc_discovery_url    = "https://login.microsoftonline.com/<tenant>/v2.0/.well-known/openid-configuration"
+# oidc_allowed_audience = ["<client-id-de-la-app>"]

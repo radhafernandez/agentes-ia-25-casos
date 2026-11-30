@@ -9,6 +9,7 @@ import xml.etree.ElementTree as ET
 import pytest
 from docx import Document
 
+from agentkit import auth
 from agentkit.storage import LocalStore
 from redline_agent import serve
 
@@ -39,7 +40,7 @@ def entra(monkeypatch):
     monkeypatch.setenv("ENTRA_TENANT_ID", TENANT)
     monkeypatch.setenv("ENTRA_AUDIENCE", AUD)
     monkeypatch.setenv("ALLOWED_ORIGINS", "https://redline.example.com")
-    monkeypatch.setattr(serve, "_jwks", lambda url: _Client())
+    monkeypatch.setattr(auth, "_jwks", lambda url: _Client())
 
 
 def token(roles=("Equipo.legal-compras",), aud=AUD, iss=None, key=KEY, exp=3600, tid=TENANT):

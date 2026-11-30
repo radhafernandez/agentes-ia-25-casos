@@ -109,6 +109,18 @@ Registre el hosted agent como en el caso 15, con `--extra-env SOAP_TRANSCRIBE=az
 - Nuevas especialidades y enfermería (plantillas en `rules.yaml`).
 - Codificación para facturación con revisión del codificador; resúmenes para el paciente tras la consulta.
 
+## Acceso de usuarios (Entra ID)
+
+Las personas entran con su cuenta de Microsoft Entra ID en las tres nubes y se autorizan por grupo de seguridad. La federación se configura una vez por organización (docs/identidad.md); en este caso solo se indica qué grupos pueden usar el agente:
+
+| Nube | Configuración del caso |
+| --- | --- |
+| AWS | Asigne la política `soap-notes-<env>-invoke` (salida `invoke_policy_name`) al conjunto de permisos del grupo en `platform/infra/terraform/identity/aws-identity-center`. Para descargar salidas: `invoker_read_prefixes = ["<prefijo-de-salidas>/"]`. |
+| Google Cloud | `invoker_members = ["principalSet://iam.googleapis.com/locations/global/workforcePools/<pool>/group/<id-grupo-entra>"]` e `invoker_read_prefixes = ["<prefijo-de-salidas>/"]`. |
+| Azure | `invoker_group_object_ids = ["<id-grupo-entra>"]` e `invoker_read_prefixes = ["<prefijo-de-salidas>/"]` (Bicep: `invokerGroupObjectIds`, `invokerReadPrefixes`). |
+
+Este caso tiene tareas programadas que invocan el runtime con SigV4, así que en AWS solo admite la ruta A (Terraform y CDK impiden activar el autorizador JWT).
+
 ## Runbook
 
 | Síntoma | Causa | Solución |

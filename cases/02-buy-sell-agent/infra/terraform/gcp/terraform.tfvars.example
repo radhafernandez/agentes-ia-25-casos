@@ -9,3 +9,7 @@ extra_env = {
   AGENT_PROFILE  = "buy"
   SEC_USER_AGENT = "Nombre Empresa contacto@empresa.com"
 }
+
+# Acceso de usuarios (docs/identidad.md): grupos de Entra ID por Workforce Identity Federation
+# invoker_members       = ["principalSet://iam.googleapis.com/locations/global/workforcePools/<pool>/group/<id-grupo-entra>"]
+# invoker_read_prefixes = ["<prefijo-de-salidas>/"]

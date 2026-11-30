@@ -72,6 +72,22 @@ jobs:
           terraform init -backend=false
           terraform validate
 
+  identity-iac:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        root: [aws-identity-center, gcp-workforce-entra]
+    steps:
+      - uses: actions/checkout@v5
+      - uses: hashicorp/setup-terraform@v3
+      - name: terraform fmt y validate (federación con Entra ID)
+        working-directory: platform/infra/terraform/identity/${{ matrix.root }}
+        run: |
+          terraform fmt -check -diff -recursive
+          terraform init -backend=false
+          terraform validate
+
   native-iac:
     needs: discover
     runs-on: ubuntu-latest

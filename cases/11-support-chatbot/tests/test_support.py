@@ -1,4 +1,5 @@
 import json
+import time
 
 import jwt
 import pytest
@@ -84,10 +85,13 @@ def test_gateway_ignores_customer_id_in_body_and_verifies_jwt(store, monkeypatch
     body = json.dumps({"message": "hola", "customer_id": "cli-002"}).encode()
     status, headers, _ = serve.dispatch("POST", "/api/chat", {"Origin": "https://tienda.example"}, body)
     assert status == 200 and seen["customer_id"] is None and headers["Access-Control-Allow-Origin"] == "https://tienda.example"
-    tok = jwt.encode({"sub": "cli-001"}, "clave-de-prueba-hs256-de-32-bytes-minimo", algorithm="HS256")
+    exp = int(time.time()) + 600
+    tok = jwt.encode({"sub": "cli-001", "exp": exp}, "clave-de-prueba-hs256-de-32-bytes-minimo", algorithm="HS256")
     serve.dispatch("POST", "/api/chat", {"Authorization": f"Bearer {tok}"}, body)
     assert seen["customer_id"] == "cli-001"
-    bad = jwt.encode({"sub": "cli-001"}, "otra-clave-distinta-hs256-de-32-bytes-min", algorithm="HS256")
+    bad = jwt.encode({"sub": "cli-001", "exp": exp}, "otra-clave-distinta-hs256-de-32-bytes-min", algorithm="HS256")
     assert serve.dispatch("POST", "/api/chat", {"Authorization": f"Bearer {bad}"}, body)[0] == 401
+    no_exp = jwt.encode({"sub": "cli-001"}, "clave-de-prueba-hs256-de-32-bytes-minimo", algorithm="HS256")
+    assert serve.dispatch("POST", "/api/chat", {"Authorization": f"Bearer {no_exp}"}, body)[0] == 401  # sesiones sin vencimiento: rechazadas
     ev = {"requestContext": {"http": {"method": "GET"}}, "rawPath": "/widget", "headers": {}}
     assert serve.lambda_handler(ev, None)["statusCode"] == 200

@@ -10,3 +10,7 @@ model_deployments = {
 
 crawler_user_agent = "MiEmpresaCI/1.0 (inteligencia@miempresa.com)"
 sec_user_agent     = "Mi Empresa datos@miempresa.com"
+
+# Acceso de usuarios (docs/identidad.md): grupos de seguridad de Entra ID
+# invoker_group_object_ids = ["<id-de-objeto-del-grupo>"]
+# invoker_read_prefixes    = ["<prefijo-de-salidas>/"]

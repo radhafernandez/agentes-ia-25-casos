@@ -6,3 +6,7 @@ model_id      = "<modelo-principal>"
 fast_model_id = "<modelo-rapido>"
 
 sec_user_agent = "Mi Empresa datos@miempresa.com"
+
+# Acceso de usuarios (docs/identidad.md): grupos de Entra ID por Workforce Identity Federation
+# invoker_members       = ["principalSet://iam.googleapis.com/locations/global/workforcePools/<pool>/group/<id-grupo-entra>"]
+# invoker_read_prefixes = ["<prefijo-de-salidas>/"]

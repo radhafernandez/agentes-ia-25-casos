@@ -2,12 +2,17 @@
 
 Crea cifrado KMS, bucket S3 seguro, guardrail de Bedrock, log group y el runtime de
 Amazon Bedrock AgentCore construido desde el Dockerfile del caso. Equivale al módulo
-Terraform platform/infra/terraform/modules/aws-agent-base más el runtime.
+Terraform platform/infra/terraform/modules/aws-agent-base más el runtime y access.tf.
+
+Acceso de usuarios (docs/identidad.md), por contexto de CDK en cualquier caso:
+  -c invoker_read_prefixes=salidas/,reviews/      política <prefijo>-invoke con lectura de esos prefijos
+  -c oidc_discovery_url=https://login.microsoftonline.com/<tenant>/v2.0/.well-known/openid-configuration
+  -c oidc_allowed_audience=<client-id>            autorizador JWT de Entra ID (deshabilita SigV4 en el runtime)
 """
 
 from __future__ import annotations
 
-from aws_cdk import Duration, RemovalPolicy, Stack, Tags
+from aws_cdk import CfnOutput, Duration, RemovalPolicy, Stack, Tags
 from aws_cdk import aws_bedrock as bedrock
 from aws_cdk import aws_bedrockagentcore as agentcore
 from aws_cdk import aws_ecr_assets as ecr_assets
@@ -95,6 +100,15 @@ class AgentBase(Construct):
         }
         env_vars.update(environment or {})
 
+        ctx = self.node.try_get_context
+        split = lambda v: [x.strip() for x in (v or "").split(",") if x.strip()]  # noqa: E731
+        discovery, audience, clients = ctx("oidc_discovery_url") or "", split(ctx("oidc_allowed_audience")), split(ctx("oidc_allowed_clients"))
+        if discovery and not (audience or clients):
+            raise ValueError("Con oidc_discovery_url indique oidc_allowed_audience (Entra ID) u oidc_allowed_clients")
+        self.jwt_enabled = bool(discovery)
+        authorizer = agentcore.RuntimeAuthorizerConfiguration.using_jwt(discovery, allowed_clients=clients or None,
+                                                                         allowed_audience=audience or None) if discovery else None
+
         self.runtime = agentcore.Runtime(
             self,
             "Runtime",
@@ -107,6 +121,7 @@ class AgentBase(Construct):
             network_configuration=network_configuration or agentcore.RuntimeNetworkConfiguration.using_public_network(),
             environment_variables=env_vars,
             tracing_enabled=True,
+            authorizer_configuration=authorizer,
         )
         self.runtime.add_to_role_policy(
             iam.PolicyStatement(
@@ -119,3 +134,18 @@ class AgentBase(Construct):
         )
         self.bucket.grant_read_write(self.runtime.role)
         self.key.grant_encrypt_decrypt(self.runtime.role)
+
+        # Política administrada que referencia el conjunto de permisos de IAM Identity Center (ruta A)
+        arn = self.runtime.agent_runtime_arn
+        statements = [iam.PolicyStatement(sid="InvokeAgent", actions=["bedrock-agentcore:InvokeAgentRuntime"], resources=[arn, f"{arn}/*"])]
+        prefixes = split(ctx("invoker_read_prefixes"))
+        if prefixes:
+            statements += [
+                iam.PolicyStatement(sid="ReadOutputs", actions=["s3:GetObject"], resources=[self.bucket.arn_for_objects(f"{p}*") for p in prefixes]),
+                iam.PolicyStatement(sid="ListOutputs", actions=["s3:ListBucket"], resources=[self.bucket.bucket_arn],
+                                    conditions={"StringLike": {"s3:prefix": [f"{p}*" for p in prefixes]}}),
+                iam.PolicyStatement(sid="DecryptOutputs", actions=["kms:Decrypt"], resources=[self.key.key_arn]),
+            ]
+        self.invoke_policy = iam.ManagedPolicy(self, "InvokePolicy", managed_policy_name=f"{prefix}-invoke", statements=statements,
+                                               description=f"Invocar el agente {prefix} (IAM Identity Center o roles)")
+        CfnOutput(self, "InvokePolicyName", value=self.invoke_policy.managed_policy_name)

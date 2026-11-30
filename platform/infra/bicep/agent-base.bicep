@@ -202,6 +202,7 @@ output foundryAccountName string = foundry.name
 output foundryPrincipalId string = foundry.identity.principalId
 output storageAccountUrl string = storage.properties.primaryEndpoints.blob
 output storageContainer string = container.name
+output storageAccountName string = storage.name
 output agentIdentityId string = identity.id
 output agentIdentityClientId string = identity.properties.clientId
 output agentIdentityPrincipalId string = identity.properties.principalId

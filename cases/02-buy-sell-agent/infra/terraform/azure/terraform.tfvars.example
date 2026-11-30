@@ -10,3 +10,7 @@ model_deployments = {
 
 agent_profile  = "buy"
 sec_user_agent = "Nombre Empresa contacto@empresa.com"
+
+# Acceso de usuarios (docs/identidad.md): grupos de seguridad de Entra ID
+# invoker_group_object_ids = ["<id-de-objeto-del-grupo>"]
+# invoker_read_prefixes    = ["<prefijo-de-salidas>/"]

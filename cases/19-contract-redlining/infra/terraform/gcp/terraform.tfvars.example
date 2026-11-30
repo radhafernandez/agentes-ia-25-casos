@@ -10,3 +10,7 @@ entra_tenant_id = "<id-del-inquilino>"
 entra_audience  = "api://<host-del-gateway>/<client-id-de-la-app>,<client-id-de-la-app>"
 # redline_author         = "Asistente de contratos (IA)"
 # escalation_webhook_url = "<webhook de Teams, Slack o Google Chat>"
+
+# Acceso de usuarios (docs/identidad.md): grupos de Entra ID por Workforce Identity Federation
+# invoker_members       = ["principalSet://iam.googleapis.com/locations/global/workforcePools/<pool>/group/<id-grupo-entra>"]
+# invoker_read_prefixes = ["<prefijo-de-salidas>/"]

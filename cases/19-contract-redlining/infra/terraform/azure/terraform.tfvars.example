@@ -13,3 +13,7 @@ entra_tenant_id = "<id-del-inquilino>"
 entra_audience  = "api://<host-del-gateway>/<client-id-de-la-app>,<client-id-de-la-app>"
 # redline_author         = "Asistente de contratos (IA)"
 # escalation_webhook_url = "<webhook de Teams, Slack o Google Chat>"
+
+# Acceso de usuarios (docs/identidad.md): grupos de seguridad de Entra ID
+# invoker_group_object_ids = ["<id-de-objeto-del-grupo>"]
+# invoker_read_prefixes    = ["<prefijo-de-salidas>/"]

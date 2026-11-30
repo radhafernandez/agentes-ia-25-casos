@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Genera la estructura estándar de un caso: infraestructura (Terraform x3, CDK, Bicep),
+"""Genera la estructura estándar de un caso: infraestructura (Terraform x3 con access.tf para grupos de Entra ID, CDK, Bicep),
 runtimes por nube, Dockerfiles, Makefile, requirements y .env.example.
 
 La lógica propia del caso (app.py, esquemas, pipeline, prompts, pruebas, evals, README)

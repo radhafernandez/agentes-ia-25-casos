@@ -6,6 +6,7 @@ output "foundry_project_endpoint" {
 }
 output "storage_account_url" { value = azurerm_storage_account.data.primary_blob_endpoint }
 output "storage_container" { value = azurerm_storage_container.data.name }
+output "storage_account_id" { value = azurerm_storage_account.data.id }
 output "agent_identity_id" { value = azurerm_user_assigned_identity.agent.id }
 output "agent_identity_client_id" { value = azurerm_user_assigned_identity.agent.client_id }
 output "agent_identity_principal_id" { value = azurerm_user_assigned_identity.agent.principal_id }

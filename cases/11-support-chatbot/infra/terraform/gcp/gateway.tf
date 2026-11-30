@@ -106,6 +106,14 @@ resource "google_cloud_run_v2_service" "gateway" {
         value = var.jwt_jwks_url
       }
       env {
+        name  = "JWT_ISSUER"
+        value = var.jwt_issuer
+      }
+      env {
+        name  = "JWT_AUDIENCE"
+        value = var.jwt_audience
+      }
+      env {
         name  = "HANDOFF_WEBHOOK"
         value = var.handoff_webhook
       }
@@ -160,6 +168,18 @@ variable "backend_url" {
 
 variable "jwt_jwks_url" {
   description = "JWKS del proveedor de identidad para validar JWT RS256 (vacío: HS256 con jwt-secret)"
+  type        = string
+  default     = ""
+}
+
+variable "jwt_issuer" {
+  description = "Emisor (iss) esperado en los JWT del IdP cuando se usa jwt_jwks_url (vacío: no se valida; configúrelo en producción)"
+  type        = string
+  default     = ""
+}
+
+variable "jwt_audience" {
+  description = "Audiencia (aud) esperada en los JWT (vacío: no se valida; configúrela en producción)"
   type        = string
   default     = ""
 }

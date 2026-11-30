@@ -2,7 +2,8 @@
 
 Rutas: POST /api/chat, POST /api/csat, GET /widget (HTML), GET /healthz.
 Identidad: si llega "Authorization: Bearer <JWT>", se verifica con JWT_SECRET (HS256) o con el JWKS del IdP (JWT_JWKS_URL,
-RS256) y customer_id sale de la reclamación "sub". Sin token, el cliente es anónimo (solo centro de ayuda).
+RS256; con JWT_ISSUER se valida también el emisor) mediante agentkit.auth (docs/identidad.md), y customer_id sale de
+la reclamación "sub". Sin token, el cliente es anónimo (solo centro de ayuda).
 
 - AWS Lambda (URL de función): support_agent.serve.lambda_handler
 - Cloud Run y Container Apps: gunicorn "support_agent.serve:create_flask_app()" -b 0.0.0.0:8080
@@ -14,6 +15,8 @@ import base64
 import json
 import os
 from pathlib import Path
+
+from agentkit import auth
 
 WIDGET = (Path(__file__).parent / "widget.html").read_text(encoding="utf-8")
 
@@ -30,18 +33,15 @@ def load_secrets() -> None:
 
 
 def customer_from_auth(header: str | None) -> str | None:
+    """customer_id desde el JWT del sitio (agentkit.auth): JWKS del IdP (RS256/ES256) o HS256 con JWT_SECRET. Sin token: anónimo."""
     if not header or not header.lower().startswith("bearer "):
         return None
-    import jwt
-
-    token = header.split(" ", 1)[1]
-    audience = os.getenv("JWT_AUDIENCE") or None
+    audience = os.getenv("JWT_AUDIENCE", "")
     if os.getenv("JWT_JWKS_URL"):
-        key = jwt.PyJWKClient(os.environ["JWT_JWKS_URL"]).get_signing_key_from_jwt(token).key
-        claims = jwt.decode(token, key, algorithms=["RS256", "ES256"], audience=audience, options={"verify_aud": bool(audience)})
+        ident = auth.verify_oidc(header, auth.oidc_config(os.environ["JWT_JWKS_URL"], os.getenv("JWT_ISSUER", ""), audience))
     else:
-        claims = jwt.decode(token, os.environ["JWT_SECRET"], algorithms=["HS256"], audience=audience, options={"verify_aud": bool(audience)})
-    return str(claims["sub"])
+        ident = auth.verify_hs256(header, os.getenv("JWT_SECRET", ""), audience or None)
+    return str(ident.claims["sub"])
 
 
 def _cors(origin: str | None) -> dict:

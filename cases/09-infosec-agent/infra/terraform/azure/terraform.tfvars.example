@@ -7,3 +7,7 @@ model_deployments = {
   "principal" = { format = "<proveedor, ej. OpenAI o Anthropic>", name = "<modelo>", version = "<version>" }
   "rapido"    = { format = "<proveedor>", name = "<modelo-rapido>", version = "<version>" }
 }
+
+# Acceso de usuarios (docs/identidad.md): grupos de seguridad de Entra ID
+# invoker_group_object_ids = ["<id-de-objeto-del-grupo>"]
+# invoker_read_prefixes    = ["<prefijo-de-salidas>/"]

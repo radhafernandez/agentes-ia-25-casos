@@ -113,6 +113,18 @@ Azure AI Speech recibe URL SAS de delegación de usuario que firma el agente con
 - Asistencia durante la llamada (recordatorio del aviso no mencionado) con transcripción en tiempo real.
 - Temas de contacto (`contact_reason`) hacia la base de conocimiento del chatbot del caso 11.
 
+## Acceso de usuarios (Entra ID)
+
+Las personas entran con su cuenta de Microsoft Entra ID en las tres nubes y se autorizan por grupo de seguridad. La federación se configura una vez por organización (docs/identidad.md); en este caso solo se indica qué grupos pueden usar el agente:
+
+| Nube | Configuración del caso |
+| --- | --- |
+| AWS | Asigne la política `call-center-qa-<env>-invoke` (salida `invoke_policy_name`) al conjunto de permisos del grupo en `platform/infra/terraform/identity/aws-identity-center`. Para descargar salidas: `invoker_read_prefixes = ["<prefijo-de-salidas>/"]`. |
+| Google Cloud | `invoker_members = ["principalSet://iam.googleapis.com/locations/global/workforcePools/<pool>/group/<id-grupo-entra>"]` e `invoker_read_prefixes = ["<prefijo-de-salidas>/"]`. |
+| Azure | `invoker_group_object_ids = ["<id-grupo-entra>"]` e `invoker_read_prefixes = ["<prefijo-de-salidas>/"]` (Bicep: `invokerGroupObjectIds`, `invokerReadPrefixes`). |
+
+Este caso tiene tareas programadas que invocan el runtime con SigV4, así que en AWS solo admite la ruta A (Terraform y CDK impiden activar el autorizador JWT).
+
 ## Runbook
 
 | Síntoma | Causa | Solución |

@@ -18,7 +18,7 @@ Revisa contratos de terceros contra el playbook del área legal y devuelve el mi
 | `src/redline_agent/redline.py` | Cambios controlados palabra por palabra, comentarios e inserciones en el .docx |
 | `src/redline_agent/render.py` | Resumen de riesgos en Excel |
 | `src/redline_agent/app.py` | Acciones `review` y `record_outcome`; herramientas del chat |
-| `src/redline_agent/serve.py` | Gateway del complemento de Word (Entra ID, sin secretos) |
+| `src/redline_agent/serve.py` | Gateway del complemento de Word (Entra ID con `agentkit.auth`, sin secretos) |
 | `src/redline_agent/addin/` | Panel del complemento (HTML, JS, CSS, íconos) servido por el gateway |
 | `addin/manifest.template.xml` | Manifiesto del complemento (lo completa `scripts/make_manifest.py`) |
 | `prompts/` | `review` (revisión por cláusula) y `chat` |
@@ -124,7 +124,7 @@ EOF
   2. Anote el **Id. de aplicación (cliente)** y el **Id. de directorio (inquilino)**.
   3. Manifiesto de la aplicación: `"requestedAccessTokenVersion": 2` (los tokens traen el client-id como audiencia).
   4. Roles de aplicación > Crear rol, uno por equipo legal: nombre para mostrar `Legal compras`, tipos de miembro Usuarios o grupos, valor `Equipo.legal-compras`. El valor debe coincidir con el campo `team` de los metadatos del contrato.
-  5. Aplicaciones empresariales > Revisión de contratos > Propiedades: **Asignación requerida** en Sí. Usuarios y grupos: asigne cada abogado o grupo a su rol de equipo.
+  5. Aplicaciones empresariales > Revisión de contratos > Propiedades: **Asignación requerida** en Sí. Usuarios y grupos: asigne a cada rol de equipo el grupo de seguridad correspondiente (los mismos `GRP-AgentesIA-*` de docs/identidad.md), no usuarios sueltos.
 
 ### 1.1 AWS
 ```bash
@@ -230,6 +230,18 @@ make manifest GATEWAY_URL=https://<host> CLIENT_ID=<client-id>    # genera dist/
 - [ ] Webhook de escalamiento conectado a la cola del abogado senior (Teams, Planner vía Power Automate, Jira).
 - [ ] Revisión del playbook en cada versión con el golden set (`make eval-live GOLDEN=evals/golden_set.jsonl`) como compuerta.
 - [ ] Escala: más tipos de contrato (un playbook por tipo), integración con el CLM para recibir contratos y registrar resultados, y tablero de tasa de aceptación por cláusula y contraparte.
+
+## Acceso de usuarios (Entra ID)
+
+Las personas entran con su cuenta de Microsoft Entra ID en las tres nubes y se autorizan por grupo de seguridad. La federación se configura una vez por organización (docs/identidad.md); en este caso solo se indica qué grupos pueden usar el agente:
+
+| Nube | Configuración del caso |
+| --- | --- |
+| AWS | Asigne la política `contract-redlining-<env>-invoke` (salida `invoke_policy_name`) al conjunto de permisos del grupo en `platform/infra/terraform/identity/aws-identity-center`. Para descargar salidas: `invoker_read_prefixes = ["contracts/reviews/"]`. |
+| Google Cloud | `invoker_members = ["principalSet://iam.googleapis.com/locations/global/workforcePools/<pool>/group/<id-grupo-entra>"]` e `invoker_read_prefixes = ["contracts/reviews/"]`. |
+| Azure | `invoker_group_object_ids = ["<id-grupo-entra>"]` e `invoker_read_prefixes = ["contracts/reviews/"]` (Bicep: `invokerGroupObjectIds`, `invokerReadPrefixes`). |
+
+En AWS también puede usar la ruta B (autorizador JWT de AgentCore con `oidc_discovery_url` y `oidc_allowed_audience`) si un front propio trae el token del usuario. Además, el gateway del complemento de Word valida el token de Office SSO con `agentkit.auth` y toma el equipo de los roles `Equipo.<equipo>`; asigne esos roles a los mismos grupos `GRP-AgentesIA-*`.
 
 ## Runbook
 

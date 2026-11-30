@@ -24,3 +24,7 @@ param modelDeployments = [
 param dbAdminPrincipalName = 'dba@empresa.com'
 param dbAdminObjectId = '00000000-0000-0000-0000-000000000000'
 param adminIpAddresses = []
+
+// Acceso de usuarios (docs/identidad.md): grupos de seguridad de Entra ID
+// param invokerGroupObjectIds = ['<id-de-objeto-del-grupo>']
+// param invokerReadPrefixes = ['<prefijo-de-salidas>/']

@@ -1,0 +1,8 @@
+organization_id = "<id-de-la-organizacion>"
+entra_tenant_id = "<id-del-inquilino>"
+
+# Grupos que pueden entrar a Google Cloud. La autorización fina es por caso (invoker_members).
+entra_group_object_ids = [
+  "<id-objeto-GRP-AgentesIA-Legal>",
+  "<id-objeto-GRP-AgentesIA-Finanzas>",
+]

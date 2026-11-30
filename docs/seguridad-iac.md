@@ -1,6 +1,6 @@
 # Seguridad de la infraestructura
 
-Todos los módulos aplican por defecto: cifrado con llaves administradas (KMS, CMEK, Key Vault), almacenamiento privado con TLS obligatorio y versionado, identidad propia del agente con mínimo privilegio, logs con retención, guardrails gestionados (Bedrock Guardrails, Model Armor) y autenticación sin claves compartidas en Azure.
+Todos los módulos aplican por defecto: cifrado con llaves administradas (KMS, CMEK, Key Vault), almacenamiento privado con TLS obligatorio y versionado, identidad propia del agente con mínimo privilegio, logs con retención, guardrails gestionados (Bedrock Guardrails, Model Armor) y autenticación sin claves compartidas en Azure. El acceso de las personas se centraliza en Microsoft Entra ID para las tres nubes (`docs/identidad.md`); cada caso autoriza grupos, no usuarios.
 
 El análisis estático corre con checkov (`.checkov.yaml`). Las omisiones listadas allí corresponden a controles que dependen del ambiente; en producción se activan con variables:
 
