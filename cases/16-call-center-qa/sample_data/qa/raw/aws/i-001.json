@@ -1,0 +1,259 @@
+{
+ "JobStatus": "COMPLETED",
+ "LanguageCode": "es-US",
+ "Transcript": [
+  {
+   "Id": "t0",
+   "ParticipantRole": "AGENT",
+   "BeginOffsetMillis": 0,
+   "EndOffsetMillis": 6000,
+   "Content": "Buenos días, gracias por llamar a ARS Salud Caribe, mi nombre es Ana Peña. Le informo que esta llamada será grabada para fines de calidad.",
+   "Sentiment": "NEUTRAL",
+   "Items": [
+    {
+     "Content": "Buenos",
+     "Confidence": 0.97,
+     "Type": "pronunciation"
+    },
+    {
+     "Content": "días,",
+     "Confidence": 0.97,
+     "Type": "pronunciation"
+    },
+    {
+     "Content": "gracias",
+     "Confidence": 0.97,
+     "Type": "pronunciation"
+    }
+   ]
+  },
+  {
+   "Id": "t1",
+   "ParticipantRole": "CUSTOMER",
+   "BeginOffsetMillis": 6000,
+   "EndOffsetMillis": 10000,
+   "Content": "Buenos días, llamo por una autorización de resonancia magnética.",
+   "Sentiment": "NEUTRAL",
+   "Items": [
+    {
+     "Content": "Buenos",
+     "Confidence": 0.95,
+     "Type": "pronunciation"
+    },
+    {
+     "Content": "días,",
+     "Confidence": 0.95,
+     "Type": "pronunciation"
+    },
+    {
+     "Content": "llamo",
+     "Confidence": 0.95,
+     "Type": "pronunciation"
+    }
+   ]
+  },
+  {
+   "Id": "t2",
+   "ParticipantRole": "AGENT",
+   "BeginOffsetMillis": 10000,
+   "EndOffsetMillis": 16000,
+   "Content": "Con gusto le ayudo. Para proteger su información, ¿me indica su número de afiliado y su fecha de nacimiento?",
+   "Sentiment": "NEUTRAL",
+   "Items": [
+    {
+     "Content": "Con",
+     "Confidence": 0.96,
+     "Type": "pronunciation"
+    },
+    {
+     "Content": "gusto",
+     "Confidence": 0.96,
+     "Type": "pronunciation"
+    },
+    {
+     "Content": "le",
+     "Confidence": 0.96,
+     "Type": "pronunciation"
+    }
+   ]
+  },
+  {
+   "Id": "t3",
+   "ParticipantRole": "CUSTOMER",
+   "BeginOffsetMillis": 16000,
+   "EndOffsetMillis": 22000,
+   "Content": "Mi número de afiliado es 4471-2290 y nací el 3 de mayo de 1975.",
+   "Sentiment": "NEUTRAL",
+   "Items": [
+    {
+     "Content": "Mi",
+     "Confidence": 0.93,
+     "Type": "pronunciation"
+    },
+    {
+     "Content": "número",
+     "Confidence": 0.93,
+     "Type": "pronunciation"
+    },
+    {
+     "Content": "de",
+     "Confidence": 0.93,
+     "Type": "pronunciation"
+    }
+   ]
+  },
+  {
+   "Id": "t4",
+   "ParticipantRole": "AGENT",
+   "BeginOffsetMillis": 22000,
+   "EndOffsetMillis": 30000,
+   "Content": "Gracias, ya verifiqué sus datos. Sus datos de salud son confidenciales y están protegidos por la ley.",
+   "Sentiment": "NEUTRAL",
+   "Items": [
+    {
+     "Content": "Gracias,",
+     "Confidence": 0.96,
+     "Type": "pronunciation"
+    },
+    {
+     "Content": "ya",
+     "Confidence": 0.96,
+     "Type": "pronunciation"
+    },
+    {
+     "Content": "verifiqué",
+     "Confidence": 0.96,
+     "Type": "pronunciation"
+    }
+   ]
+  },
+  {
+   "Id": "t5",
+   "ParticipantRole": "CUSTOMER",
+   "BeginOffsetMillis": 30000,
+   "EndOffsetMillis": 38000,
+   "Content": "Perfecto. Es que estoy preocupado porque el dolor de rodilla no me deja trabajar.",
+   "Sentiment": "NEUTRAL",
+   "Items": [
+    {
+     "Content": "Perfecto.",
+     "Confidence": 0.94,
+     "Type": "pronunciation"
+    },
+    {
+     "Content": "Es",
+     "Confidence": 0.94,
+     "Type": "pronunciation"
+    },
+    {
+     "Content": "que",
+     "Confidence": 0.94,
+     "Type": "pronunciation"
+    }
+   ]
+  },
+  {
+   "Id": "t6",
+   "ParticipantRole": "AGENT",
+   "BeginOffsetMillis": 38000,
+   "EndOffsetMillis": 48000,
+   "Content": "Entiendo lo difícil que es no poder trabajar con ese dolor; vamos a resolverlo hoy mismo.",
+   "Sentiment": "NEUTRAL",
+   "Items": [
+    {
+     "Content": "Entiendo",
+     "Confidence": 0.95,
+     "Type": "pronunciation"
+    },
+    {
+     "Content": "lo",
+     "Confidence": 0.95,
+     "Type": "pronunciation"
+    },
+    {
+     "Content": "difícil",
+     "Confidence": 0.95,
+     "Type": "pronunciation"
+    }
+   ]
+  },
+  {
+   "Id": "t7",
+   "ParticipantRole": "AGENT",
+   "BeginOffsetMillis": 48000,
+   "EndOffsetMillis": 60000,
+   "Content": "La autorización quedó aprobada con el número AUT-558120 y tiene vigencia de 30 días hábiles en cualquier centro de la red.",
+   "Sentiment": "NEUTRAL",
+   "Items": [
+    {
+     "Content": "La",
+     "Confidence": 0.94,
+     "Type": "pronunciation"
+    },
+    {
+     "Content": "autorización",
+     "Confidence": 0.94,
+     "Type": "pronunciation"
+    },
+    {
+     "Content": "quedó",
+     "Confidence": 0.94,
+     "Type": "pronunciation"
+    }
+   ]
+  },
+  {
+   "Id": "t8",
+   "ParticipantRole": "CUSTOMER",
+   "BeginOffsetMillis": 60000,
+   "EndOffsetMillis": 64000,
+   "Content": "Muchas gracias, señorita.",
+   "Sentiment": "NEUTRAL",
+   "Items": [
+    {
+     "Content": "Muchas",
+     "Confidence": 0.97,
+     "Type": "pronunciation"
+    },
+    {
+     "Content": "gracias,",
+     "Confidence": 0.97,
+     "Type": "pronunciation"
+    },
+    {
+     "Content": "señorita.",
+     "Confidence": 0.97,
+     "Type": "pronunciation"
+    }
+   ]
+  },
+  {
+   "Id": "t9",
+   "ParticipantRole": "AGENT",
+   "BeginOffsetMillis": 64000,
+   "EndOffsetMillis": 70000,
+   "Content": "¿Hay algo más en que le pueda ayudar? Que tenga un excelente día.",
+   "Sentiment": "NEUTRAL",
+   "Items": [
+    {
+     "Content": "¿Hay",
+     "Confidence": 0.96,
+     "Type": "pronunciation"
+    },
+    {
+     "Content": "algo",
+     "Confidence": 0.96,
+     "Type": "pronunciation"
+    },
+    {
+     "Content": "más",
+     "Confidence": 0.96,
+     "Type": "pronunciation"
+    }
+   ]
+  }
+ ],
+ "ConversationCharacteristics": {
+  "TotalConversationDurationMillis": 70000
+ }
+}

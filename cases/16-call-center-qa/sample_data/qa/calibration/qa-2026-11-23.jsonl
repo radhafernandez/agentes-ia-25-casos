@@ -1,0 +1,5 @@
+{"interaction_id": "i-001", "analyst": "qa.martinez", "results": {"C1": "si", "C2": "si", "C3": "si", "C4": "si", "C5": "si", "C6": "si", "C7": "si", "C8": "si"}}
+{"interaction_id": "i-002", "analyst": "qa.martinez", "results": {"C1": "si", "C2": "no", "C3": "no", "C4": "no", "C5": "no", "C6": "no", "C7": "no", "C8": "no"}}
+{"interaction_id": "i-003", "analyst": "qa.martinez", "results": {"C1": "si", "C2": "na", "C3": "si", "C4": "si", "C5": "si", "C6": "si", "C7": "si", "C8": "si"}}
+{"interaction_id": "i-004", "analyst": "qa.martinez", "results": {"C1": "si", "C2": "si", "C3": "si", "C4": "no", "C5": "si", "C6": "si", "C7": "si", "C8": "si"}}
+{"interaction_id": "i-005", "analyst": "qa.martinez", "results": {"C1": "si", "C2": "na", "C3": "si", "C4": "si", "C5": "si", "C6": "no", "C7": "si", "C8": "si"}}

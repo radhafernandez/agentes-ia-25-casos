@@ -1,0 +1,97 @@
+{
+ "source": "https://<cuenta>.blob.core.windows.net/qa/i-004.wav",
+ "durationInTicks": 440000000,
+ "recognizedPhrases": [
+  {
+   "recognitionStatus": "Success",
+   "channel": 0,
+   "offsetInTicks": 0,
+   "durationInTicks": 50000000,
+   "nBest": [
+    {
+     "confidence": 0.94,
+     "lexical": "buenos días, mi nombre es ana, esta llamada puede ser grabada.",
+     "display": "Buenos días, mi nombre es Ana, esta llamada puede ser grabada."
+    }
+   ]
+  },
+  {
+   "recognitionStatus": "Success",
+   "channel": 1,
+   "offsetInTicks": 50000000,
+   "durationInTicks": 50000000,
+   "nBest": [
+    {
+     "confidence": 0.93,
+     "lexical": "quiero saber si mi plan cubre lentes.",
+     "display": "Quiero saber si mi plan cubre lentes."
+    }
+   ]
+  },
+  {
+   "recognitionStatus": "Success",
+   "channel": 0,
+   "offsetInTicks": 100000000,
+   "durationInTicks": 60000000,
+   "nBest": [
+    {
+     "confidence": 0.95,
+     "lexical": "claro, ¿me da su número de afiliado y su cédula, por favor?",
+     "display": "Claro, ¿me da su número de afiliado y su cédula, por favor?"
+    }
+   ]
+  },
+  {
+   "recognitionStatus": "Success",
+   "channel": 1,
+   "offsetInTicks": 160000000,
+   "durationInTicks": 80000000,
+   "nBest": [
+    {
+     "confidence": 0.88,
+     "lexical": "afiliado 5520-1187, cédula 402-2233445-1.",
+     "display": "Afiliado 5520-1187, cédula 402-2233445-1."
+    }
+   ]
+  },
+  {
+   "recognitionStatus": "Success",
+   "channel": 0,
+   "offsetInTicks": 240000000,
+   "durationInTicks": 100000000,
+   "nBest": [
+    {
+     "confidence": 0.92,
+     "lexical": "gracias. su plan cubre un par de lentes al año con un tope de 3,500 pesos en ópticas de la red.",
+     "display": "Gracias. Su plan cubre un par de lentes al año con un tope de 3,500 pesos en ópticas de la red."
+    }
+   ]
+  },
+  {
+   "recognitionStatus": "Success",
+   "channel": 1,
+   "offsetInTicks": 340000000,
+   "durationInTicks": 40000000,
+   "nBest": [
+    {
+     "confidence": 0.9,
+     "lexical": "ok.",
+     "display": "Ok."
+    }
+   ]
+  },
+  {
+   "recognitionStatus": "Success",
+   "channel": 0,
+   "offsetInTicks": 380000000,
+   "durationInTicks": 60000000,
+   "nBest": [
+    {
+     "confidence": 0.55,
+     "lexical": "¿le puedo ayudar en algo más? feliz día.",
+     "display": "¿Le puedo ayudar en algo más? Feliz día."
+    }
+   ]
+  }
+ ]
+}

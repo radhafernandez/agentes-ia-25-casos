@@ -1,0 +1,133 @@
+{
+ "results": [
+  {
+   "alternatives": [
+    {
+     "transcript": "ARS Salud Caribe, buenas tardes, le atiende Luis.",
+     "confidence": 0.95,
+     "words": [
+      {
+       "startOffset": "0.000s",
+       "endOffset": "0.400s",
+       "word": "ARS"
+      }
+     ]
+    }
+   ],
+   "channelTag": 1,
+   "resultEndOffset": "5.000s",
+   "languageCode": "es-us"
+  },
+  {
+   "alternatives": [
+    {
+     "transcript": "Buenas tardes, me negaron el reembolso de una cirugía y nadie me explica nada.",
+     "confidence": 0.92,
+     "words": [
+      {
+       "startOffset": "5.000s",
+       "endOffset": "5.400s",
+       "word": "Buenas"
+      }
+     ]
+    }
+   ],
+   "channelTag": 2,
+   "resultEndOffset": "12.000s",
+   "languageCode": "es-us"
+  },
+  {
+   "alternatives": [
+    {
+     "transcript": "Sí, veo que su reclamación fue rechazada porque faltó el informe médico.",
+     "confidence": 0.94,
+     "words": [
+      {
+       "startOffset": "12.000s",
+       "endOffset": "12.400s",
+       "word": "Sí,"
+      }
+     ]
+    }
+   ],
+   "channelTag": 1,
+   "resultEndOffset": "20.000s",
+   "languageCode": "es-us"
+  },
+  {
+   "alternatives": [
+    {
+     "transcript": "Eso no puede ser, yo entregué todo. Si no me resuelven voy a poner una queja en la SISALRIL.",
+     "confidence": 0.9,
+     "words": [
+      {
+       "startOffset": "20.000s",
+       "endOffset": "20.400s",
+       "word": "Eso"
+      }
+     ]
+    }
+   ],
+   "channelTag": 2,
+   "resultEndOffset": "30.000s",
+   "languageCode": "es-us"
+  },
+  {
+   "alternatives": [
+    {
+     "transcript": "Bueno, eso es lo que dice el sistema, tiene que volver a enviar los documentos.",
+     "confidence": 0.93,
+     "words": [
+      {
+       "startOffset": "30.000s",
+       "endOffset": "30.400s",
+       "word": "Bueno,"
+      }
+     ]
+    }
+   ],
+   "channelTag": 1,
+   "resultEndOffset": "38.000s",
+   "languageCode": "es-us"
+  },
+  {
+   "alternatives": [
+    {
+     "transcript": "¿Y a quién se los envío? ¿Cuánto tarda?",
+     "confidence": 0.94,
+     "words": [
+      {
+       "startOffset": "38.000s",
+       "endOffset": "38.400s",
+       "word": "¿Y"
+      }
+     ]
+    }
+   ],
+   "channelTag": 2,
+   "resultEndOffset": "44.000s",
+   "languageCode": "es-us"
+  },
+  {
+   "alternatives": [
+    {
+     "transcript": "Puede ir a una sucursal. Hasta luego.",
+     "confidence": 0.95,
+     "words": [
+      {
+       "startOffset": "44.000s",
+       "endOffset": "44.400s",
+       "word": "Puede"
+      }
+     ]
+    }
+   ],
+   "channelTag": 1,
+   "resultEndOffset": "50.000s",
+   "languageCode": "es-us"
+  }
+ ],
+ "metadata": {
+  "totalBilledDuration": "50s"
+ }
+}

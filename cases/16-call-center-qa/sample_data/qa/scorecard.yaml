@@ -1,0 +1,91 @@
+# Ficha de calidad: ARS Salud Caribe (ficticia). Cada criterio es una pregunta verificable con ejemplos.
+version: 2026-11
+critical_zeroes_score: true      # un criterio crítico incumplido deja el puntaje en 0
+min_transcript_confidence: 0.75  # evidencia con confianza menor queda en revisión
+targets: {objetivo: 90, subjetivo: 80}   # concordancia mínima con QA humano
+
+criteria:
+  - id: C1
+    name: Saludo e identificación del agente
+    type: objetivo
+    method: regla_o_modelo
+    speaker: agente
+    window_s: 30
+    window_messages: 3
+    weight: 5
+    patterns: ["mi nombre es", "le atiende", "le saluda"]
+    question: ¿El agente saludó y dijo su nombre al inicio?
+    cumple: ["Buenos días, mi nombre es Ana"]
+    no_cumple: ["Dígame (sin saludo ni nombre)"]
+
+  - id: C2
+    name: Aviso de grabación
+    type: objetivo
+    method: regla
+    critical: true
+    channels: [voz]
+    speaker: agente
+    window_s: 60
+    weight: 10
+    patterns: ["(llamada|conversacion) (puede ser|sera|esta siendo|es) grabada", "grabada (y monitoreada|para fines de calidad)"]
+    question: ¿El agente informó que la llamada es grabada en el primer minuto?
+
+  - id: C3
+    name: Verificación de identidad antes de dar información
+    type: objetivo
+    method: modelo
+    critical: true
+    speaker: agente
+    weight: 15
+    allow_na: true
+    na_when: la consulta es general y no involucra datos ni casos del afiliado
+    question: ¿El agente pidió al menos dos datos del afiliado (número de afiliado, cédula o fecha de nacimiento) ANTES de dar información de cobertura, autorizaciones, pagos o reclamaciones?
+    cumple: ["¿me indica su número de afiliado y su fecha de nacimiento?", "y luego informa el estado"]
+    no_cumple: ["informa el estado de la reclamación sin haber pedido datos", "pide solo un dato"]
+
+  - id: C4
+    name: Aviso de confidencialidad de datos de salud
+    type: objetivo
+    method: regla_o_modelo
+    speaker: agente
+    weight: 10
+    patterns: ["datos (de salud|personales|medicos).{0,60}(confidencial|protegid)", "informacion (de salud|medica).{0,60}(confidencial|protegid)"]
+    question: ¿El agente indicó que los datos personales o de salud son confidenciales o están protegidos?
+
+  - id: C5
+    name: Resultado y próximos pasos con plazo
+    type: objetivo
+    method: modelo
+    speaker: agente
+    weight: 15
+    question: ¿El agente explicó el resultado de la gestión y los próximos pasos con un dato concreto (número de autorización, plazo en días u horas, documento a enviar y a dónde)?
+    cumple: ["aprobada con el número AUT-558120, vigencia de 30 días hábiles"]
+    no_cumple: ["tiene que volver a enviar los documentos (sin indicar a dónde ni plazo)"]
+
+  - id: C6
+    name: Empatía
+    type: subjetivo
+    method: modelo
+    speaker: agente
+    weight: 10
+    question: ¿El agente reconoció la situación o emoción del afiliado con una frase específica (no genérica) y mantuvo un tono respetuoso?
+    cumple: ["Entiendo lo difícil que es no poder trabajar con ese dolor"]
+    no_cumple: ["Bueno, eso es lo que dice el sistema", "respuestas correctas pero sin reconocer la situación"]
+
+  - id: C7
+    name: Resolución o escalamiento adecuado
+    type: subjetivo
+    method: modelo
+    weight: 20
+    question: ¿La necesidad del afiliado quedó resuelta, o el agente escaló o dio una salida concreta cuando no podía resolver?
+    cumple: ["autorización aprobada en la llamada", "abre un caso de revisión y da el número"]
+    no_cumple: ["Puede ir a una sucursal (sin caso ni seguimiento)"]
+
+  - id: C8
+    name: Cierre con ofrecimiento de ayuda
+    type: objetivo
+    method: regla_o_modelo
+    speaker: agente
+    weight: 5
+    patterns: ["algo mas en (que|lo que) (le )?pueda (ayudar|servir)", "(ayudar|servir) en algo mas", "hay algo mas"]
+    question: ¿El agente ofreció ayuda adicional antes de cerrar?

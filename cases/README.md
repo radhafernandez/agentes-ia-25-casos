@@ -19,7 +19,7 @@ Cada carpeta sigue la misma estructura: `src/`, `prompts/`, `evals/`, `tests/`, 
 | 13 | [Tender Document Analysis](13-tender-analysis/) | Operaciones | Completo |
 | 14 | [Database Assistant for PostgreSQL](14-database-assistant/) | Operaciones | Completo |
 | 15 | [Patient Reports](15-patient-reports/) | Salud | Completo |
-| 16 | Call Center QA Agent | Salud | Pendiente |
+| 16 | [Call Center QA Agent](16-call-center-qa/) | Salud | Completo |
 | 17 | SOAP Notes Generator | Salud | Pendiente |
 | 18 | Protocol Summarizer | Salud | Pendiente |
 | 19 | Contract Redlining | Salud | Pendiente |

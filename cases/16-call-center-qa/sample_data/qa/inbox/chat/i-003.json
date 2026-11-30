@@ -1,0 +1,59 @@
+{
+ "agent_id": "carmen.rosario",
+ "team": "reclamaciones",
+ "channel": "chat",
+ "started_at": "2026-11-26T10:20:00-04:00",
+ "interaction_id": "i-003",
+ "messages": [
+  {
+   "role": "agent",
+   "t": 0,
+   "text": "Hola, le saluda Carmen de ARS Salud Caribe. ¿En qué le puedo ayudar?"
+  },
+  {
+   "role": "customer",
+   "t": 20,
+   "text": "Quiero pagar la cuota de mi plan complementario con tarjeta"
+  },
+  {
+   "role": "agent",
+   "t": 45,
+   "text": "Con gusto. Primero, ¿me confirma su número de cédula y fecha de nacimiento?"
+  },
+  {
+   "role": "customer",
+   "t": 80,
+   "text": "001-1234567-8, 12 de enero de 1980"
+  },
+  {
+   "role": "agent",
+   "t": 100,
+   "text": "Gracias, datos verificados. Le recuerdo que sus datos personales son confidenciales y están protegidos."
+  },
+  {
+   "role": "customer",
+   "t": 130,
+   "text": "Mi tarjeta es 4111 1111 1111 1111 vence 08/28"
+  },
+  {
+   "role": "agent",
+   "t": 150,
+   "text": "Por su seguridad, nunca comparta los datos de su tarjeta por este chat. Le envío un enlace seguro de pago a su correo registrado."
+  },
+  {
+   "role": "customer",
+   "t": 200,
+   "text": "Ya estoy cansado de tantos pasos, si esto sigue así me cambio de ARS."
+  },
+  {
+   "role": "agent",
+   "t": 230,
+   "text": "Lamento la molestia y entiendo su frustración; el enlace ya fue enviado y el pago se refleja en 24 horas."
+  },
+  {
+   "role": "agent",
+   "t": 260,
+   "text": "¿Hay algo más en que le pueda servir?"
+  }
+ ]
+}
