@@ -1,0 +1,120 @@
+# Playbook: acuerdo de tratamiento de datos de pacientes (encargado del tratamiento). Lo aprueban los abogados senior.
+# Ejemplo ficticio para República Dominicana (Ley 172-13); adapte a su organización y jurisdicción.
+contract_type: dpa
+name: Acuerdo de tratamiento de datos personales y de salud
+version: "2026.2"
+owner: Dirección Legal
+approved_at: "2026-10-01"
+detect: ["tratamiento de datos", "encargado del tratamiento", "datos personales", "business associate"]
+escalate_above_amount: 5000000   # DOP: contratos por encima van siempre a abogado senior
+
+clauses:
+  - id: objeto
+    name: Objeto y finalidad del tratamiento
+    keywords: [objeto, finalidad]
+    required: true
+    preferred: El encargado trata los datos solo para prestar el servicio contratado y según instrucciones documentadas del responsable.
+    model_language: >-
+      El Encargado tratará los Datos únicamente para prestar los Servicios y conforme a las instrucciones documentadas del Responsable.
+
+  - id: finalidad_uso
+    name: Prohibición de uso propio de los datos
+    keywords: [uso de los datos, uso de datos, mejora]
+    required: true
+    preferred: Prohibido usar los datos, incluso anonimizados o agregados, para fines propios del encargado o para entrenar modelos.
+    red_lines: [Uso de los datos, incluso anonimizados, para mejorar servicios o entrenar modelos del proveedor]
+    model_language: >-
+      El Encargado no utilizará los Datos, ni siquiera de forma anonimizada o agregada, para fines propios, para mejorar sus servicios
+      ni para entrenar modelos de inteligencia artificial.
+    checks:
+      - {type: forbidden, scope: contract, pattern: "(fines propios|mejorar sus (servicios|productos|modelos)|entrenar (sus )?modelos)", rating: linea_roja,
+         message: "permite el uso de datos de pacientes para fines propios o entrenamiento"}
+
+  - id: confidencialidad
+    name: Confidencialidad
+    keywords: [confidencialidad]
+    required: true
+    preferred: Obligación indefinida para datos de salud.
+    fallback: Al menos 5 años después de la terminación.
+    red_lines: [Menos de 3 años después de la terminación]
+    model_language: >-
+      La obligación de confidencialidad respecto de los Datos de salud subsistirá por tiempo indefinido tras la terminación del Contrato.
+    checks:
+      - {type: number_min, unit: años, preferred_min: 5, fallback_min: 3, unless: "(indefinid|perpetu)",
+         message: "plazo de confidencialidad posterior a la terminación"}
+
+  - id: seguridad
+    name: Medidas de seguridad
+    keywords: [seguridad]
+    required: true
+    preferred: Cifrado en tránsito y en reposo, control de acceso, registros de auditoría y pruebas periódicas.
+    model_language: >-
+      El Encargado aplicará cifrado en tránsito y en reposo, control de acceso por roles, registros de auditoría y pruebas de seguridad al menos anuales.
+
+  - id: incidentes
+    name: Notificación de incidentes de seguridad
+    keywords: [incidente, brecha, violaci]
+    required: true
+    preferred: Notificación en un máximo de 24 horas desde que se tiene conocimiento.
+    fallback: Máximo 72 horas.
+    red_lines: [Más de 72 horas o sin plazo definido en horas]
+    model_language: >-
+      El Encargado notificará al Responsable cualquier incidente de seguridad que afecte a los Datos en un plazo máximo de 24 horas desde que tenga conocimiento.
+    checks:
+      - {type: number_max, unit: horas, preferred_max: 24, fallback_max: 72, missing_rating: linea_roja, message: "plazo de notificación de incidentes"}
+
+  - id: subencargados
+    name: Subencargados
+    keywords: [subencargad, subcontrat]
+    required: true
+    preferred: Autorización previa y por escrito del responsable.
+    fallback: Aviso previo de 30 días con derecho de oposición.
+    red_lines: [Subcontratación sin autorización ni aviso previo]
+    model_language: >-
+      El Encargado no recurrirá a subencargados sin la autorización previa y por escrito del Responsable.
+    checks:
+      - {type: forbidden, pattern: "sin (necesidad de )?(su |la )?(autorizaci[oó]n|aviso|notificaci[oó]n)", rating: linea_roja,
+         message: "permite subcontratar sin autorización ni aviso"}
+
+  - id: responsabilidad
+    name: Limitación de responsabilidad
+    keywords: [responsabilidad]
+    required: true
+    preferred: Límite de 24 meses de honorarios, sin límite para incumplimientos de protección de datos.
+    fallback: Límite de al menos 12 meses de honorarios.
+    red_lines: [Límite menor a 12 meses de honorarios, exclusión de los incidentes de datos]
+    model_language: >-
+      La responsabilidad total de cada parte se limita a los honorarios pagados en los veinticuatro (24) meses anteriores, salvo por incumplimientos
+      de las obligaciones de protección de datos, que no estarán sujetos a dicho límite.
+    checks:
+      - {type: number_min, unit: meses, preferred_min: 24, fallback_min: 12, message: "límite de responsabilidad en meses de honorarios"}
+
+  - id: devolucion
+    name: Devolución y eliminación de los datos
+    keywords: [devoluci, eliminaci, terminaci]
+    required: true
+    preferred: Devolución o eliminación en 30 días con certificado.
+    fallback: Hasta 60 días con certificado.
+    red_lines: [Más de 90 días o conservación para fines propios]
+    model_language: >-
+      A la terminación, el Encargado devolverá o eliminará los Datos en un plazo máximo de treinta (30) días y entregará un certificado de eliminación.
+    checks:
+      - {type: number_max, unit: días, preferred_max: 30, fallback_max: 60, hard_max: 90, message: "plazo de devolución o eliminación"}
+
+  - id: auditoria
+    name: Derecho de auditoría
+    keywords: [auditor]
+    required: true
+    preferred: Auditoría anual por el responsable o un tercero, más informes SOC 2 o ISO 27001.
+    model_language: >-
+      El Responsable podrá auditar, directamente o mediante un tercero, el cumplimiento de este Acuerdo una vez al año, y el Encargado entregará
+      anualmente su informe SOC 2 Tipo II o certificado ISO/IEC 27001 vigente.
+
+  - id: ley_aplicable
+    name: Ley aplicable y jurisdicción
+    keywords: [ley aplicable, jurisdicci]
+    required: true
+    preferred: Leyes de la República Dominicana y tribunales de Santo Domingo.
+    model_language: Este Acuerdo se rige por las leyes de la República Dominicana y las partes se someten a los tribunales de Santo Domingo.
+    checks:
+      - {type: required_pattern, pattern: "rep[uú]blica dominicana", rating: negociar, message: "la ley aplicable no es la dominicana"}

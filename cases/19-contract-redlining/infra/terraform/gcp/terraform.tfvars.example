@@ -1,0 +1,12 @@
+project_id    = "<proyecto>"
+region        = "us-central1"
+env           = "dev"
+# IDs vigentes en Agent Platform > Model Garden
+model_id      = "<modelo-principal>"
+fast_model_id = "<modelo-rapido>"
+
+# Gateway del complemento de Word (Office SSO con Microsoft Entra ID, fase 3 del README)
+entra_tenant_id = "<id-del-inquilino>"
+entra_audience  = "api://<host-del-gateway>/<client-id-de-la-app>,<client-id-de-la-app>"
+# redline_author         = "Asistente de contratos (IA)"
+# escalation_webhook_url = "<webhook de Teams, Slack o Google Chat>"

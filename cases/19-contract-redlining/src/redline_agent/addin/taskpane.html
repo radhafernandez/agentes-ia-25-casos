@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Revisión de contratos</title>
+  <link rel="stylesheet" href="taskpane.css">
+  <script src="https://appsforoffice.microsoft.com/lib/1/hosted/office.js"></script>
+  <script src="taskpane.js" defer></script>
+</head>
+<body>
+  <main>
+    <h1>Revisión contra el playbook</h1>
+    <p class="hint">Revisa el documento abierto y abre una copia con cambios controlados y comentarios. El documento original no se modifica y nada se envía a la contraparte.</p>
+    <form id="form">
+      <label for="counterparty">Contraparte</label>
+      <input id="counterparty" required maxlength="200" autocomplete="off">
+      <label for="amount">Monto del contrato (opcional)</label>
+      <input id="amount" type="number" min="0" step="0.01">
+      <label for="ctype">Tipo de contrato</label>
+      <select id="ctype">
+        <option value="">Detectar automáticamente</option>
+        <option value="dpa">Acuerdo de tratamiento de datos (DPA)</option>
+        <option value="nda">Acuerdo de confidencialidad (NDA)</option>
+      </select>
+      <label for="team">Equipo (solo si pertenece a más de uno)</label>
+      <input id="team" maxlength="80" autocomplete="off">
+      <button id="run" type="submit">Revisar documento</button>
+    </form>
+    <p id="status" role="status" aria-live="polite"></p>
+    <section id="result" hidden>
+      <h2>Resultado</h2>
+      <p id="summary"></p>
+      <ul id="escalate"></ul>
+      <table>
+        <thead><tr><th>Cláusula</th><th>Calificación</th><th>Origen</th></tr></thead>
+        <tbody id="clauses"></tbody>
+      </table>
+      <button id="open" type="button">Abrir redline en Word</button>
+      <p class="hint" id="cid"></p>
+    </section>
+  </main>
+</body>
+</html>

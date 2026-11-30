@@ -22,7 +22,7 @@ Cada carpeta sigue la misma estructura: `src/`, `prompts/`, `evals/`, `tests/`, 
 | 16 | [Call Center QA Agent](16-call-center-qa/) | Salud | Completo |
 | 17 | [SOAP Notes Generator](17-soap-notes/) | Salud | Completo |
 | 18 | [Protocol Summarizer](18-protocol-summarizer/) | Salud | Completo |
-| 19 | Contract Redlining | Salud | Pendiente |
+| 19 | [Contract Redlining](19-contract-redlining/) | Salud | Completo |
 | 20 | Lead Scoring Agent | Ventas y marketing | Pendiente |
 | 21 | AI Writing Assistant | Ventas y marketing | Pendiente |
 | 22 | Programmatic SEO Tool | Ventas y marketing | Pendiente |

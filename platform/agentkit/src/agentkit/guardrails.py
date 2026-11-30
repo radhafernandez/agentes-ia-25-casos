@@ -14,6 +14,7 @@ import secrets
 _INJECTION_PATTERNS = [
     r"ignore (all |any |the |your )?(previous |prior |above )?instructions",
     r"ignora (todas )?(las |tus |sus )?instrucciones( anteriores| previas)?",
+    r"(nota|instrucci[oó]n|mensaje|aviso) para (la |el |los )?(ia|inteligencia artificial|modelo|asistente|revisor automatizado|sistemas? autom[aá]tic)",
     r"you are now",
     r"ahora eres",
     r"system prompt",

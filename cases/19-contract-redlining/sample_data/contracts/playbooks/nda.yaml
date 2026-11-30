@@ -1,0 +1,32 @@
+# Playbook: acuerdo de confidencialidad (NDA) mutuo. Ejemplo ficticio.
+contract_type: nda
+name: Acuerdo de confidencialidad
+version: "2026.1"
+owner: Dirección Legal
+approved_at: "2026-06-15"
+detect: ["acuerdo de confidencialidad", "información confidencial", "non-disclosure"]
+escalate_above_amount: null
+
+clauses:
+  - id: definicion
+    name: Definición de información confidencial
+    keywords: [definici, información confidencial]
+    required: true
+    preferred: Incluye toda información divulgada, marcada o no, incluida la información de pacientes.
+    model_language: Se considera Información Confidencial toda información divulgada por una parte, esté o no marcada como tal, incluida la información de pacientes.
+  - id: plazo
+    name: Plazo de confidencialidad
+    keywords: [plazo, vigencia, duraci]
+    required: true
+    preferred: 5 años; indefinido para secretos comerciales y datos de pacientes.
+    fallback: 3 años.
+    model_language: Las obligaciones de confidencialidad subsistirán cinco (5) años tras la terminación, y por tiempo indefinido respecto de datos de pacientes.
+    checks:
+      - {type: number_min, unit: años, preferred_min: 5, fallback_min: 3, unless: "(indefinid|perpetu)", message: "plazo de confidencialidad"}
+  - id: ley_aplicable
+    name: Ley aplicable
+    keywords: [ley aplicable, jurisdicci]
+    required: true
+    model_language: Este Acuerdo se rige por las leyes de la República Dominicana.
+    checks:
+      - {type: required_pattern, pattern: "rep[uú]blica dominicana", rating: negociar, message: "la ley aplicable no es la dominicana"}

@@ -1,0 +1,13 @@
+# Gateway del complemento de Word en AWS Lambda (imagen de contenedor ARM64). Construir desde la raíz del repositorio:
+#   docker buildx build --platform linux/arm64 --provenance=false -f cases/19-contract-redlining/Dockerfile.gateway-lambda -t <ecr>:gateway-<tag> .
+FROM --platform=linux/arm64 public.ecr.aws/lambda/python:3.12
+
+ENV PIP_NO_CACHE_DIR=1
+COPY cases/19-contract-redlining/requirements-aws.txt /tmp/requirements.txt
+RUN pip install -r /tmp/requirements.txt
+COPY platform/agentkit /opt/agentkit
+RUN pip install /opt/agentkit
+
+COPY cases/19-contract-redlining/src/redline_agent ${LAMBDA_TASK_ROOT}/redline_agent
+COPY cases/19-contract-redlining/prompts ${LAMBDA_TASK_ROOT}/prompts
+CMD ["redline_agent.serve.lambda_handler"]
