@@ -338,6 +338,7 @@ def hygiene_for(manager_sf_id: str, store: BlobStore | None = None) -> dict | No
 
 
 def run_report(payload: dict, store: BlobStore | None = None, llm=None) -> dict:
+    """Genera el reporte mensual de propuestas al CRM por estado y campo (por defecto, el mes que acaba de cerrar)."""
     store = store or get_store()
     # Sin mes, el que acaba de cerrar: la tarea programada corre el día 1
     month = payload.get("month") or f"{_now().replace(day=1) - timedelta(days=1):%Y-%m}"

@@ -28,6 +28,8 @@ jobs:
       - name: Lint (plataforma y casos)
         run: ruff check .
       - run: pytest -q platform/agentkit
+      - name: Specs de Kiro al día con el código
+        run: python tools/kiro_specs.py --check
 
   case:
     needs: [discover, platform]

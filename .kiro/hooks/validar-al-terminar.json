@@ -1,0 +1,12 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "Validar casos cambiados",
+      "description": "Al terminar cada turno corre pytest, golden set simulado, tools/check_case.py, ruff y la verificación de specs sobre los casos con cambios. Sin credenciales ni red.",
+      "trigger": "Stop",
+      "action": { "type": "command", "command": "python tools/kiro_check.py" },
+      "timeout": 600
+    }
+  ]
+}

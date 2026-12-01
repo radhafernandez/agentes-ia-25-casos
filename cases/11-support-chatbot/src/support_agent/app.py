@@ -91,6 +91,7 @@ def chat(payload: dict, store: BlobStore | None = None, llm=None, backend=None) 
 
 
 def csat(payload: dict, store: BlobStore | None = None) -> dict:
+    """Registra la calificación de satisfacción (1 a 5) de una sesión del cliente."""
     store = store or get_store()
     s, key = load_session(store, payload["session_id"], payload.get("customer_id"))
     score = int(payload["score"])

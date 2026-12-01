@@ -88,6 +88,7 @@ def _json(store, key, default):
 
 
 def run_due_diligence(payload: dict, store: BlobStore | None = None, llm=None) -> dict:
+    """Revisa el data room del deal, extrae hallazgos con citas, aplica las reglas del playbook y genera la lista de hallazgos (Excel), el reporte (Word) y la solicitud de aprobación del abogado."""
     store = store or get_store()
     deal_id = _deal(payload["deal_id"])
     docs = load_documents(store, deal_id)

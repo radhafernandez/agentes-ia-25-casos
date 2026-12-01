@@ -189,6 +189,7 @@ def _training_rows(store) -> list[dict]:
 
 
 def run_train(payload: dict, store: BlobStore | None = None, llm=None) -> dict:
+    """Entrena un modelo candidato, lo valida contra la compuerta (AUC, lift y calibración) y deja su ficha para el dueño del modelo."""
     store = store or get_store()
     current = _get(store, "leads/models/current.json")
     m = model.train(_training_rows(store), int(payload.get("valid_months", 3)), float(payload.get("C", 1.0)), current, payload.get("policy"))

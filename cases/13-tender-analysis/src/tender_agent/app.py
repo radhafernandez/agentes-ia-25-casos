@@ -55,6 +55,7 @@ def run_analyze_tender(payload: dict, store: BlobStore | None = None, llm=None) 
 
 
 def run_evaluate(payload: dict, store: BlobStore | None = None, llm=None) -> dict:
+    """Evalúa las ofertas contra los criterios del pliego: genera el cuadro comparativo (Excel), el informe (Word) y la solicitud de aprobación del comité evaluador."""
     store = store or get_store()
     llm = llm or get_provider()
     tid = _id(payload["tender_id"])

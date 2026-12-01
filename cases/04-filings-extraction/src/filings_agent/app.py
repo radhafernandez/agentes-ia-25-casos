@@ -63,6 +63,7 @@ def _risk_cache(store: BlobStore, ticker: str):
 
 
 def run_extract_filing(payload: dict, store: BlobStore | None = None, llm=None, source: EdgarSource | None = None) -> dict:
+    """Extrae estados financieros (XBRL) y factores de riesgo de un 10-K o 10-Q y guarda JSON, Excel y hechos citables."""
     store = store or get_store()
     source = source or get_source(store)
     ticker, form = _ticker(payload["ticker"]), _form(payload.get("form", "10-K"))

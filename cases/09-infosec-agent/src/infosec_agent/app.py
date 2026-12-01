@@ -132,6 +132,7 @@ def recent_alerts(store: BlobStore, hours: int, now: datetime) -> list[Alert]:
 
 
 def run_triage(payload: dict, store: BlobStore | None = None, llm=None, now: datetime | None = None) -> dict:
+    """Ingresa alertas nuevas, las correlaciona en incidentes, prepara el análisis y propone contención para aprobación (no la ejecuta)."""
     store = store or get_store()
     now = now or datetime.now(UTC)
     new = ingest(store)
@@ -183,6 +184,7 @@ def run_refresh_feeds(payload: dict, store: BlobStore | None = None, fetch=None)
 
 
 def run_vulns(payload: dict, store: BlobStore | None = None, now: datetime | None = None) -> dict:
+    """Prioriza vulnerabilidades con KEV y EPSS (con refresh, actualiza antes esas fuentes) y genera el tablero."""
     store = store or get_store()
     now = now or datetime.now(UTC)
     if payload.get("refresh"):

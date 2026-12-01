@@ -1,0 +1,15 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "Recordar spec y README",
+      "description": "Cuando el agente guarda código de un caso, le recuerda actualizar README y spec en el mismo cambio.",
+      "trigger": "PostFileSave",
+      "matcher": "cases/[0-9]{2}-[^/]+/(src|prompts|infra|scripts)/",
+      "action": {
+        "type": "agent",
+        "prompt": "Cambiaste código de un caso. Antes de terminar: actualiza su README (paso a paso, permisos, pruebas o runbook si aplica), regenera los specs con python tools/kiro_specs.py y, si el cambio agrega comportamiento, añade el requisito y la tarea debajo del bloque generado de .kiro/specs/<caso>/."
+      }
+    }
+  ]
+}

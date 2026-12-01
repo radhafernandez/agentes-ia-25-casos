@@ -108,6 +108,7 @@ def _in_control(pid: str, pct: int) -> bool:
 
 # ------------------------------------------------------------------ demanda y plan
 def run_research(payload: dict, store: BlobStore | None = None, llm=None) -> dict:
+    """Cruza el dataset con la demanda de búsqueda por sector, agrupa las intenciones restantes y guarda el reporte de demanda."""
     store = store or get_store()
     cfg = _cfg(store)
     listings = dataset.load_listings(store)

@@ -188,6 +188,7 @@ def run_weekly_report(payload: dict, store: BlobStore | None = None, llm=None) -
 
 
 def run_calibrate(payload: dict, store: BlobStore | None = None, llm=None) -> dict:
+    """Compara las evaluaciones del agente con las de los analistas de calidad y genera el reporte de calibración."""
     store = store or get_store()
     evals = {_stem(k): _json(store, k) for k in store.list("qa/evaluations/") if k.endswith(".json")}
     human = [json.loads(line) for k in store.list("qa/calibration/") if k.endswith(".jsonl")

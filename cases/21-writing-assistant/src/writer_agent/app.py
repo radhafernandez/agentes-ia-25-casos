@@ -121,6 +121,7 @@ def _all_checks(text: str, brief: dict, sty: dict, passages: dict, store, llm, r
 
 # ------------------------------------------------------------------ brief y esquema
 def run_create_brief(payload: dict, store: BlobStore | None = None, llm=None) -> dict:
+    """Registra un brief de contenido."""
     store = store or get_store()
     brief = Brief(**{**payload, "requested_by": payload.get("requested_by") or payload.get("user") or _session["user"]})
     store.put(f"writing/briefs/{brief.id}.yaml", yaml.safe_dump(brief.model_dump(), allow_unicode=True, sort_keys=False).encode(), "application/yaml")
@@ -129,6 +130,7 @@ def run_create_brief(payload: dict, store: BlobStore | None = None, llm=None) ->
 
 
 def run_plan(payload: dict, store: BlobStore | None = None, llm=None) -> dict:
+    """Investiga las fuentes del brief y propone el esquema del artículo con citas, para aprobación de un editor."""
     store = store or get_store()
     brief = _brief(store, payload["brief_id"])
     pid = brief["id"]
@@ -179,6 +181,7 @@ def run_approve_outline(payload: dict, store: BlobStore | None = None, llm=None)
 
 # ------------------------------------------------------------------ redacción y verificación
 def run_draft(payload: dict, store: BlobStore | None = None, llm=None) -> dict:
+    """Redacta el artículo desde el esquema aprobado y lo revisa contra la guía de estilo y las fuentes."""
     store = store or get_store()
     pid = _id(payload["piece_id"])
     st = _state(store, pid)
@@ -328,6 +331,7 @@ def _only(cs: dict, wanted: list[str]) -> dict:
 
 
 def run_adapt(payload: dict, store: BlobStore | None = None, llm=None) -> dict:
+    """Adapta el artículo aprobado a los canales que pide el brief."""
     store = store or get_store()
     pid = _id(payload["piece_id"])
     st = _state(store, pid)

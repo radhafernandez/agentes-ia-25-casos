@@ -4,6 +4,8 @@ Cada carpeta sigue la misma estructura: `src/`, `prompts/`, `evals/`, `tests/`, 
 
 Cada caso trae además `access.tf` por nube (y su equivalente en CDK y Bicep) para autorizar grupos de Microsoft Entra ID a usar el agente y descargar sus salidas. La federación con Entra ID se configura una vez por organización: ver `docs/identidad.md`.
 
+Cada caso tiene además su spec para Kiro en `.kiro/specs/<NN-nombre>/` (requisitos, diseño y tareas), generado desde el código con `tools/kiro_specs.py`. Ver `docs/kiro.md`.
+
 | # | Caso | Sector | Estado |
 | --- | --- | --- | --- |
 | 01 | [Investment Memo Generator](01-investment-memo/) | Finanzas | Completo |
@@ -29,5 +31,5 @@ Cada caso trae además `access.tf` por nube (y su equivalente en CDK y Bicep) pa
 | 21 | [AI Writing Assistant](21-writing-assistant/) | Ventas y marketing | Completo |
 | 22 | [Programmatic SEO Tool](22-programmatic-seo/) | Ventas y marketing | Completo |
 | 23 | [Video to Blog Post Generator](23-video-to-blog/) | Ventas y marketing | Completo |
-| 24 | Salesforce Assistant | Ventas y marketing | Completo |
-| 25 | AI Sales Assistant for Snowflake | Ventas y marketing | Completo |
+| 24 | [Salesforce Assistant](24-salesforce-assistant/) | Ventas y marketing | Completo |
+| 25 | [AI Sales Assistant for Snowflake](25-snowflake-sales/) | Ventas y marketing | Completo |

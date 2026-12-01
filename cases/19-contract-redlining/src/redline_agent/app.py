@@ -91,6 +91,7 @@ def _notify(task: dict) -> bool:
 
 
 def run_review(payload: dict, store: BlobStore | None = None, llm=None) -> dict:
+    """Revisa un contrato de la bandeja contra el playbook de su tipo: genera el redline (Word) y el resumen (Excel) para el abogado, o escala si no hay playbook."""
     store = store or get_store()
     cid = _id(payload["contract_id"], "contrato")
     data = store.get(f"contracts/inbox/{cid}.docx")

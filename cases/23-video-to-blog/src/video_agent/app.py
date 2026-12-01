@@ -314,6 +314,7 @@ def run_process(payload: dict, store: BlobStore | None = None, llm=None) -> dict
 
 
 def run_status(payload: dict, store: BlobStore | None = None, llm=None) -> dict:
+    """Estado de un video en el flujo: historial reciente, costo, observaciones y versión del borrador."""
     store = store or get_store()
     vid = _id(payload["video_id"])
     st = _state(store, vid)

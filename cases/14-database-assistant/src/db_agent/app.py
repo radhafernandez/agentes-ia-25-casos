@@ -62,6 +62,7 @@ def _ts() -> str:
 
 
 def run_refresh_catalog(payload: dict, store: BlobStore | None = None, llm=None, ex: Executor | None = None) -> dict:
+    """Actualiza el catálogo de tablas y columnas de la base y marca las columnas con datos personales."""
     store, ex = store or get_store(), _executor(ex)
     sem = _semantic(store)
     cat = _catalog(store, ex, sem, refresh=True)
@@ -70,6 +71,7 @@ def run_refresh_catalog(payload: dict, store: BlobStore | None = None, llm=None,
 
 
 def run_ask(payload: dict, store: BlobStore | None = None, llm=None, ex: Executor | None = None) -> dict:
+    """Responde una pregunta en lenguaje natural con SQL de solo lectura validado por código y entrega el resultado en Excel."""
     store, ex = store or get_store(), _executor(ex)
     question = str(payload.get("question", "")).strip()
     if not question or len(question) > 2000:

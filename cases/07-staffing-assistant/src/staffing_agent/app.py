@@ -122,6 +122,7 @@ def parse_request(text: str, ws: str, store: BlobStore, llm) -> tuple[StaffReque
 
 
 def run_request(payload: dict, store: BlobStore | None = None, llm=None) -> dict:
+    """Interpreta una solicitud en lenguaje natural, la valida contra el catálogo real y aplica ausencia, nuevo turno o búsqueda de candidatos."""
     store = store or get_store()
     ws = _week(payload["week_start"])
     req, problems = parse_request(payload["text"], ws, store, llm or get_provider())

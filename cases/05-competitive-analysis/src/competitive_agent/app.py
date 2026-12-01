@@ -50,6 +50,7 @@ def _competitors(store: BlobStore):
 
 
 def run_scan(payload: dict, store: BlobStore | None = None, llm=None, fetcher=None) -> dict:
+    """Revisa las fuentes de los competidores (o de uno), detecta cambios y registra las señales."""
     store = store or get_store()
     comps = _competitors(store)
     if payload.get("competitor"):
@@ -81,6 +82,7 @@ def run_benchmark(payload: dict, store: BlobStore | None = None, source=None) ->
 
 
 def run_digest(payload: dict, store: BlobStore | None = None, llm=None, now: datetime | None = None) -> dict:
+    """Genera el resumen de inteligencia competitiva de los últimos días, con benchmark actualizado si hace falta."""
     store = store or get_store()
     comps = _competitors(store)
     try:

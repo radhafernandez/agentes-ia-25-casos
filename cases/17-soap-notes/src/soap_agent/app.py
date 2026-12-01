@@ -76,6 +76,7 @@ def _raw_id(key: str) -> str:
 
 
 def run_transcribe(payload: dict, store: BlobStore | None = None, llm=None) -> dict:
+    """Inicia la transcripción del audio de la consulta con el servicio de voz de la nube configurado."""
     store = store or get_store()
     eid = _id(payload["encounter_id"])
     meta = _meta(store, eid)
@@ -89,6 +90,7 @@ def run_transcribe(payload: dict, store: BlobStore | None = None, llm=None) -> d
 
 
 def run_ingest(payload: dict, store: BlobStore | None = None, llm=None) -> dict:
+    """Normaliza las transcripciones nuevas de cada proveedor de voz al formato común del caso."""
     store = store or get_store()
     done = {k.rsplit("/", 1)[-1][:-5] for k in store.list("soap/transcripts/")}
     new, skipped = [], []

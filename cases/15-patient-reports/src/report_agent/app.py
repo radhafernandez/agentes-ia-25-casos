@@ -159,6 +159,7 @@ def run_previsit_batch(payload: dict, store: BlobStore | None = None, llm=None, 
 
 
 def run_ingest_labs(payload: dict, store: BlobStore | None = None, llm=None, client: FhirClient | None = None) -> dict:
+    """Extrae resultados de un informe de laboratorio de la bandeja y los deja como Observation preliminares para que el médico los confirme."""
     store = store or get_store()
     pid, key = _id(payload["patient_id"], "paciente"), payload["key"]
     if not key.startswith("reports/inbox/labs/") or ".." in key:

@@ -1,0 +1,13 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "Proteger despliegues y secretos",
+      "description": "Antes de pedir permiso para un comando de shell, niega terraform apply o destroy, cdk deploy, despliegues y secretos en la CLI de cada nube, eval-live y git push --force (AGENTS.md, regla 8).",
+      "trigger": "PermissionRequest",
+      "matcher": "shell",
+      "action": { "type": "command", "command": "python tools/kiro_guard.py" },
+      "timeout": 10
+    }
+  ]
+}

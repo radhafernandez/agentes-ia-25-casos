@@ -65,6 +65,7 @@ def _state(store: BlobStore, learner: str, course_id: str) -> LearnerState:
 
 
 def run_build_course(payload: dict, store: BlobStore | None = None, llm=None) -> dict:
+    """Construye el curso en borrador desde las fuentes aprobadas (módulos, preguntas y manual) y deja la solicitud de aprobación del dueño."""
     store = store or get_store()
     cid = _id(payload["course_id"], "course_id")
     version = payload.get("version") or datetime.now(UTC).strftime("%Y.%m.%d")
@@ -115,6 +116,7 @@ def run_submit(payload: dict, store: BlobStore | None = None, today: date | None
 
 
 def run_report(payload: dict, store: BlobStore | None = None) -> dict:
+    """Genera el reporte de avance del curso en Excel, por colaborador y por objetivo."""
     store = store or get_store()
     cid = _id(payload["course_id"], "course_id")
     course = _course(store, cid, published_only=False)

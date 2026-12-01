@@ -87,6 +87,7 @@ def _notify(text: str) -> bool:
 
 
 def run_process_version(payload: dict, store: BlobStore | None = None, llm=None) -> dict:
+    """Procesa una versión del protocolo: extrae la especificación y genera sinopsis, lista de elegibilidad, calendario y, si hay versión anterior, el resumen de cambios."""
     store = store or get_store()
     llm = llm or get_provider()
     sid, version = _id(payload["study_id"], "estudio"), _id(payload["version"], "versión")
@@ -130,6 +131,7 @@ def run_check_new_versions(payload: dict, store: BlobStore | None = None, llm=No
 
 
 def run_ask(payload: dict, store: BlobStore | None = None, llm=None) -> dict:
+    """Responde una pregunta sobre la versión vigente del protocolo con citas, o dice que no está en el documento."""
     store = store or get_store()
     sid = _id(payload["study_id"], "estudio")
     version = payload.get("version") or _study(store, sid)["current_version"]
@@ -142,6 +144,7 @@ def run_ask(payload: dict, store: BlobStore | None = None, llm=None) -> dict:
 
 
 def run_prescreen(payload: dict, store: BlobStore | None = None, llm=None, client: FhirClient | None = None) -> dict:
+    """Precalifica pacientes del sitio contra los criterios de elegibilidad, solo con aprobación del comité de ética y una lista explícita de pacientes."""
     store = store or get_store()
     sid = _id(payload["study_id"], "estudio")
     cfg = _study(store, sid)

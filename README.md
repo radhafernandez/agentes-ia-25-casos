@@ -18,7 +18,10 @@ platform/
                             blob-conditional-role)
 cases/
   NN-nombre/                Un caso por carpeta, misma estructura (ver cases/README.md)
-docs/                       Despliegue con CI/CD, seguridad de infraestructura, identidad con Entra ID, convenciones
+docs/                       Despliegue con CI/CD, seguridad de infraestructura, identidad con Entra ID, desarrollo con Kiro
+tools/                      check_case.py (coherencia entre código, IaC y README), kiro_specs.py, hooks de Kiro
+.kiro/                      Steering, specs por caso y hooks para Kiro (no se despliega)
+AGENTS.md                   Reglas del repositorio para cualquier asistente de desarrollo
 .github/workflows/          CI (pruebas, evals, validación de IaC, seguridad) y despliegue por nube
 ```
 
@@ -66,7 +69,14 @@ cd cases/01-investment-memo && pip install -e . && make test && make eval
 | Sintaxis y validación de Terraform | `terraform validate`, `terraform fmt` | CI |
 | Seguridad de infraestructura | checkov con `.checkov.yaml` | CI |
 | Plantillas nativas | `cdk synth`, `az bicep build` | CI |
-| Imágenes de contenedor | Trivy | CI |
+| Coherencia entre código, infraestructura y README | `tools/check_case.py` | CI (por caso) |
+| Specs de Kiro al día con el código | `tools/kiro_specs.py --check` | CI |
+| Secretos en el repositorio | gitleaks | CI |
+| Imágenes de contenedor | Escaneo del registro: ECR con escaneo al publicar (Terraform de AWS; con CDK, active el escaneo en el repositorio de assets del bootstrap); en Google Cloud y Azure, active Artifact Analysis o Defender for Containers | Registro de cada nube |
+
+## Desarrollo asistido
+
+`AGENTS.md` reúne las reglas que cualquier asistente debe seguir en este repositorio. Para Kiro, `.kiro/` trae steering, un spec por caso y hooks que validan cada cambio y niegan despliegues desde el asistente; el flujo y los prompts por caso están en `docs/kiro.md`. Nada de esto cambia cómo se prueban o despliegan los casos.
 
 ## Modelos
 

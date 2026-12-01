@@ -40,12 +40,14 @@ def _base(key: str) -> str:
 
 
 def run_profile(payload: dict, store: BlobStore | None = None) -> dict:
+    """Perfila las hojas del libro (tipos, nulos, rangos) sin enviar datos completos al modelo."""
     store = store or get_store()
     key = _key(payload["key"])
     return {"key": key, "sheets": [p.model_dump() for p in profile(read_workbook(store.get(key), key))]}
 
 
 def run_analyze(payload: dict, store: BlobStore | None = None, llm=None) -> dict:
+    """Responde una pregunta sobre el libro: el modelo planifica, el código calcula y la respuesta se verifica contra el resultado."""
     store = store or get_store()
     key = _key(payload["key"])
     data = store.get(key)
@@ -62,6 +64,7 @@ def run_analyze(payload: dict, store: BlobStore | None = None, llm=None) -> dict
 
 
 def run_formula(payload: dict, store: BlobStore | None = None, llm=None) -> dict:
+    """Propone y valida una fórmula de Excel para la hoja indicada; si pasa la validación, entrega el libro con la fórmula."""
     store = store or get_store()
     key = _key(payload["key"])
     out = pipeline.formula(store.get(key), key, payload["sheet"], payload["question"], llm or get_provider())
