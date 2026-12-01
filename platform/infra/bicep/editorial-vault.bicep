@@ -13,8 +13,8 @@ param secretOfficerObjectIds array = []
 @description('Rangos públicos permitidos; vacío: sin restricción de red (solo Entra ID)')
 param allowedIpRanges array = []
 
-var secretsUser = '4633458b-17de-408a-b874-0445c86b69e6'
-var secretsOfficer = 'b86a8fe4-44ce-4948-aee5-eccb2c155cd7'
+var readerRoleId = '4633458b-17de-408a-b874-0445c86b69e6'
+var officerRoleId = 'b86a8fe4-44ce-4948-aee5-eccb2c155cd7'
 
 resource kv 'Microsoft.KeyVault/vaults@2023-07-01' = {
   name: '${take('kved${replace(name, '-', '')}', 14)}${take(env, 4)}${take(uniqueString(subscription().id), 6)}'
@@ -37,20 +37,20 @@ resource kv 'Microsoft.KeyVault/vaults@2023-07-01' = {
 
 resource reader 'Microsoft.Authorization/roleAssignments@2022-04-01' = [for g in readerGroupObjectIds: {
   scope: kv
-  name: guid(kv.id, g, secretsUser)
+  name: guid(kv.id, g, readerRoleId)
   properties: {
     principalId: g
     principalType: 'Group'
-    roleDefinitionId: subscriptionResourceId('Microsoft.Authorization/roleDefinitions', secretsUser)
+    roleDefinitionId: subscriptionResourceId('Microsoft.Authorization/roleDefinitions', readerRoleId)
   }
 }]
 
 resource officer 'Microsoft.Authorization/roleAssignments@2022-04-01' = [for p in secretOfficerObjectIds: {
   scope: kv
-  name: guid(kv.id, p, secretsOfficer)
+  name: guid(kv.id, p, officerRoleId)
   properties: {
     principalId: p
-    roleDefinitionId: subscriptionResourceId('Microsoft.Authorization/roleDefinitions', secretsOfficer)
+    roleDefinitionId: subscriptionResourceId('Microsoft.Authorization/roleDefinitions', officerRoleId)
   }
 }]
 
