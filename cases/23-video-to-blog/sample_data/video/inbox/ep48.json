@@ -1,0 +1,50 @@
+{
+  "video_id": "ep48",
+  "title": "Pymes en la nube sin perder el control",
+  "series": "Conversaciones de Negocio",
+  "episode": 48,
+  "published_url": "https://video.conversaciones.example/ep48",
+  "language": "es-US",
+  "video_file": "ep48.mp4",
+  "rights": {
+    "owner": "Conversaciones Media, S.R.L.",
+    "confirmed": true,
+    "confirmed_by": "produccion@conversaciones.example",
+    "evidence": "contratos/ep48-autorizaciones.pdf"
+  },
+  "speakers": [
+    {
+      "name": "Laura Méndez",
+      "role": "presentadora",
+      "quote_consent": true,
+      "image_consent": true,
+      "quote_review": false
+    },
+    {
+      "name": "Carlos Rivas",
+      "role": "invitado",
+      "title": "Director de tecnología, Logística Caribe",
+      "quote_consent": true,
+      "image_consent": true,
+      "quote_review": false
+    },
+    {
+      "name": "Ana Lucía Pérez",
+      "role": "invitada",
+      "title": "Economista e investigadora en adopción tecnológica",
+      "quote_consent": true,
+      "image_consent": false,
+      "quote_review": true,
+      "contact": "ana.perez@investigacion.example"
+    }
+  ],
+  "vocabulary": [
+    "Logística Caribe",
+    "Conversaciones de Negocio"
+  ],
+  "keywords": [
+    "migración a la nube pymes",
+    "costos de la nube",
+    "seguridad en la nube"
+  ]
+}

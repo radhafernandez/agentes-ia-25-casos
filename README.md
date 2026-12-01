@@ -8,11 +8,14 @@ Repositorio de implementación que acompaña la *Guía técnica de implementaci�
 platform/
   agentkit/                 Librería común (Python): proveedores de modelo multinube, almacenamiento,
                             extracción de documentos, búsqueda, citas, guardrails, telemetría, evaluación, HITL,
-                            validación de tokens de usuario (auth)
-  infra/terraform/modules/  Módulos base por nube: aws-agent-base, gcp-agent-base, azure-agent-base
+                            validación de tokens de usuario (auth), secretos, identidad de quien aprueba (whoami),
+                            revisor de estilo de marca (style) y publicación en WordPress (cms)
+  infra/terraform/modules/  Módulos base por nube (aws-agent-base, gcp-agent-base, azure-agent-base), tareas
+                            programadas y Key Vault editorial (azure-editorial-vault)
   infra/terraform/identity/ Federación con Entra ID, una vez por organización: aws-identity-center, gcp-workforce-entra
   infra/cdk/                Construct AWS CDK común (AgentBase con AgentCore Runtime)
-  infra/bicep/              Módulos Bicep comunes (agent-base, agent-access, agent-job)
+  infra/bicep/              Módulos Bicep comunes (agent-base, agent-access, agent-job, editorial-vault, storage-role,
+                            blob-conditional-role)
 cases/
   NN-nombre/                Un caso por carpeta, misma estructura (ver cases/README.md)
 docs/                       Despliegue con CI/CD, seguridad de infraestructura, identidad con Entra ID, convenciones

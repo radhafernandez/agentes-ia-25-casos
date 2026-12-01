@@ -129,3 +129,54 @@ def test_whoami_requires_explicit_approver_locally(monkeypatch):
     monkeypatch.setenv("AGENT_CLOUD", "aws")
     monkeypatch.setattr(whoami, "cloud_principal", lambda cloud=None: "arn:aws:sts::1:assumed-role/AWSReservedSSO_Editor/ana")
     assert whoami.approver("suplantado").endswith("/ana")  # en la nube se ignora el nombre declarado
+
+
+# ------------------------------------------------------------------ almacenamiento por partes, estilo y CMS (casos 21 y 23)
+def test_local_store_download_and_size(tmp_path):
+    from agentkit.storage import LocalStore
+
+    s = LocalStore(tmp_path / "data")
+    s.put("video/inbox/a.mp4", b"x" * 1000)
+    assert s.size("video/inbox/a.mp4") == 1000
+    out = s.download_to("video/inbox/a.mp4", tmp_path / "tmp" / "a.mp4")
+    assert out.read_bytes() == b"x" * 1000
+
+
+def test_style_is_shared_and_autofixes_mechanical_rules():
+    from agentkit import style
+
+    guide = {"banned_chars": [{"char": "—", "name": "raya larga", "fix": ", "}], "ban_emojis": True, "address": "usted",
+             "forbidden_terms": {"sin duda": "vacío"}, "preferred_terms": {"cloud": "nube"}}
+    rules = {f.rule for f in style.check("Sin duda la cloud — tienes que verlo", guide)}
+    assert {"signo_prohibido", "termino_prohibido", "termino_preferido", "tratamiento"} <= rules
+    fixed, applied = style.autofix("La cloud — segura", guide)
+    assert fixed == "La nube, segura" and len(applied) == 2
+
+
+def test_wordpress_only_non_public_states_and_https(monkeypatch):
+    import json as _json
+
+    import httpx
+
+    from agentkit import cms, secrets
+
+    secrets._cache.clear()
+    monkeypatch.setenv("WP_CREDENTIALS", _json.dumps({"url": "http://blog.example", "user": "u", "app_password": "p"}))
+    with pytest.raises(ValueError):
+        cms.wordpress("T", "<p>x</p>", status="publish")
+    with pytest.raises(ValueError):
+        cms.wordpress("T", "<p>x</p>")  # http
+    monkeypatch.setenv("WP_CREDENTIALS", _json.dumps({"url": "https://blog.example", "user": "u", "app_password": "p"}))
+    secrets._cache.clear()
+    with pytest.raises(ValueError):
+        cms.wordpress_media("../x.jpg", b"", "image/jpeg")
+    calls = []
+
+    def handler(req):
+        calls.append(req.url.path)
+        return httpx.Response(201, json={"id": 1, "source_url": "https://blog.example/f.jpg", "link": "l", "status": "draft"})
+
+    c = httpx.Client(transport=httpx.MockTransport(handler))
+    assert cms.wordpress_media("f.jpg", b"\xff\xd8", "image/jpeg", client=c)["id"] == 1
+    assert cms.wordpress("T", "<p>x</p>", client=c, excerpt="e", slug="t", featured_media=1)["status"] == "draft"
+    assert calls == ["/wp-json/wp/v2/media", "/wp-json/wp/v2/posts"]

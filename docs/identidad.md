@@ -42,7 +42,18 @@ Cada caso trae `infra/terraform/<nube>/access.tf` (y el equivalente en CDK y Bic
 | Azure | `invoker_group_object_ids` | `Azure AI User` en el recurso de Foundry. |
 | Azure | `invoker_read_prefixes` | `Storage Blob Data Reader` en el contenedor con condición ABAC: ruta del blob para leer y prefijo de la solicitud para listar. |
 
-Algunos casos agregan permisos de un rol de negocio además del uso. Por ejemplo, en el caso 20 el dueño del modelo es el único que publica modelos (política `lead-scoring-<env>-model-owner`, `model_owner_members` o `model_owner_group_object_ids`): el agente puede entrenar candidatos pero no publicarlos. En el caso 21, el editor aprueba y publica (política `writing-assistant-<env>-editor`, `editor_members` o `editor_group_object_ids`). En el caso 22, el dueño editorial aprueba lotes por muestreo y aplica retiros (política `programmatic-seo-<env>-owner`, `owner_members` u `owner_group_object_ids`): lee `seo/` y solo escribe en `seo/batches/`, `seo/pages/` y `seo/audit/`. En todos, la persona ejecuta un script con su sesión de la nube y `agentkit.whoami` registra su identidad real como aprobador.
+Algunos casos agregan permisos de un rol de negocio además del uso. Por ejemplo, en el caso 20 el dueño del modelo es el único que publica modelos (política `lead-scoring-<env>-model-owner`, `model_owner_members` o `model_owner_group_object_ids`): el agente puede entrenar candidatos pero no publicarlos. En el caso 21, el editor aprueba y publica (política `writing-assistant-<env>-editor`, `editor_members` o `editor_group_object_ids`). En el caso 22, el dueño editorial aprueba lotes por muestreo y aplica retiros (política `programmatic-seo-<env>-owner`, `owner_members` u `owner_group_object_ids`): lee `seo/` y solo escribe en `seo/batches/`, `seo/pages/` y `seo/audit/`. En el caso 23, el editor registra la validación de citas de los invitados, aprueba, publica y retira autorizaciones (política `video-to-blog-<env>-editor`, `editor_members` o `editor_group_object_ids`). En todos, la persona ejecuta un script con su sesión de la nube y `agentkit.whoami` registra su identidad real como aprobador.
+
+### Credenciales que usan solo personas
+
+La credencial de WordPress (casos 21 y 23) la lee el editor, nunca el agente:
+
+| Nube | Dónde vive | Por qué el agente no la lee |
+| --- | --- | --- |
+| AWS | Secrets Manager, con `secretsmanager:GetSecretValue` solo en la política del editor | El rol del runtime no tiene permiso sobre ese secreto. |
+| Google Cloud | Secret Manager, con `secretAccessor` solo para `editor_members` | La cuenta de servicio del agente no tiene rol en el secreto. |
+| Azure | Key Vault editorial aparte (`azure-editorial-vault`, `editorial-vault.bicep`), con `Key Vault Secrets User` para los editores | La identidad del agente lee todos los secretos del Key Vault del caso; un rol sobre un secreto de ese vault no lo impediría. |
+
 
 ### Permisos por prefijo: listar también
 

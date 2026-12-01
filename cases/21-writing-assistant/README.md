@@ -180,8 +180,8 @@ python evals/blind_review.py score --sheet ciega.xlsx --key ciega.key.json
    3. Cargue el secreto:
       - AWS: `aws secretsmanager put-secret-value --secret-id $(terraform output -raw wordpress_secret_arn) --secret-string '{"url":"https://<sitio>","user":"<usuario>","app_password":"<contraseña>"}'`
       - Google Cloud: `printf '<json>' | gcloud secrets versions add writing-assistant-dev-wordpress --data-file=-`
-      - Azure: `az keyvault secret set --vault-name <kv> -n wp-credentials --value '<json>'`, antes de aplicar `editor_group_object_ids`.
-   4. El editor define `PUBLISH_TARGET=wordpress` y `WP_CREDENTIALS_SECRET_ID` (ARN, recurso de Secret Manager o `wp-credentials` con `KEY_VAULT_URI`).
+      - Azure: aplique con `secret_officer_object_ids` (quien carga la credencial) y luego `az keyvault secret set --vault-name $(terraform output -raw editorial_key_vault_name) -n wp-credentials --value '<json>'`. Es un Key Vault editorial aparte: la identidad del agente lee el Key Vault del caso y no debe poder leer esta credencial.
+   4. El editor define `PUBLISH_TARGET=wordpress` y `WP_CREDENTIALS_SECRET_ID` (ARN, recurso de Secret Manager o `wp-credentials` con `KEY_VAULT_URI` igual a la salida `editorial_key_vault_uri`).
 2. Uso diario por 3 a 5 redactores. Cada edición queda registrada con su porcentaje de cambio.
 3. Mida horas por pieza, rondas de revisión (acción `report`) y desempeño del contenido publicado (lecturas, interacción).
 

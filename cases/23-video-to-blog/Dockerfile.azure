@@ -1,0 +1,21 @@
+# Imagen para hosted agents de Microsoft Foundry Agent Service (Responses API en :8088).
+# Construir desde la raíz del repositorio:
+#   docker build --platform linux/amd64 -f cases/23-video-to-blog/Dockerfile.azure -t <acr>.azurecr.io/video-to-blog:<tag> .
+FROM mcr.microsoft.com/devcontainers/python:3.12
+
+ENV PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1 PIP_NO_CACHE_DIR=1
+WORKDIR /app
+
+COPY cases/23-video-to-blog/requirements-azure.txt .
+RUN pip install -r requirements-azure.txt
+
+COPY platform/agentkit /opt/agentkit
+RUN pip install /opt/agentkit
+
+COPY cases/23-video-to-blog/src ./src
+COPY cases/23-video-to-blog/prompts ./prompts
+ENV PYTHONPATH=/app/src
+
+USER vscode
+EXPOSE 8088
+CMD ["python", "-m", "video_agent.runtimes.azure_foundry"]

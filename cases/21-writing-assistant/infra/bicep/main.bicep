@@ -1,6 +1,6 @@
 // Caso 21 en Azure con Bicep: base común + Container Registry + acceso del equipo editorial.
-// Secreto de WordPress: az keyvault secret set ... -n wp-credentials; lectura del editor: az role assignment create
-//   --role "Key Vault Secrets User" --assignee-object-id <grupo> --scope <id-key-vault>/secrets/wp-credentials (README).
+// Secreto de WordPress: en el Key Vault editorial (platform/infra/bicep/editorial-vault.bicep), donde el agente no tiene
+//   rol; lo crea este despliegue cuando editorGroupObjectIds no está vacío (README).
 // Despliegue:
 //   az group create -n rg-writing-assistant-dev -l eastus2
 //   az deployment group create -g rg-writing-assistant-dev -f main.bicep -p main.bicepparam
@@ -68,3 +68,20 @@ module access '../../../../platform/infra/bicep/agent-access.bicep' = {
     writePrefixes: ['writing/']
   }
 }
+
+@description('Quienes cargan la credencial de WordPress en el Key Vault editorial')
+param secretOfficerObjectIds array = []
+
+// Key Vault editorial para la credencial de WordPress: lo leen los editores, no el agente
+module editorialVault '../../../../platform/infra/bicep/editorial-vault.bicep' = if (!empty(editorGroupObjectIds)) {
+  name: 'editorial-vault'
+  params: {
+    name: 'writing-assistant'
+    env: env
+    location: location
+    readerGroupObjectIds: editorGroupObjectIds
+    secretOfficerObjectIds: secretOfficerObjectIds
+  }
+}
+
+output editorialKeyVaultName string = empty(editorGroupObjectIds) ? '' : editorialVault!.outputs.vaultName

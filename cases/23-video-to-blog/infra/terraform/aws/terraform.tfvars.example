@@ -1,0 +1,27 @@
+region = "us-east-1"
+env    = "dev"
+
+# Copie los valores vigentes desde la consola de Bedrock > Inference profiles, o:
+#   aws bedrock list-inference-profiles --region us-east-1 --query "inferenceProfileSummaries[].inferenceProfileId"
+model_id      = "<perfil-de-inferencia-modelo-principal>"
+fast_model_id = "<perfil-de-inferencia-modelo-rapido>"
+
+# Incluya el ARN del perfil de inferencia y los ARNs de los modelos fundacionales que enruta.
+model_resource_arns = [
+  "arn:aws:bedrock:us-east-1:<cuenta>:inference-profile/<perfil-principal>",
+  "arn:aws:bedrock:us-east-1:<cuenta>:inference-profile/<perfil-rapido>",
+  "arn:aws:bedrock:*::foundation-model/*",
+]
+
+# Acceso de usuarios (docs/identidad.md).
+# Ruta A, IAM Identity Center: asigne el conjunto de permisos que referencia la salida invoke_policy_name.
+# invoker_read_prefixes = ["<prefijo-de-salidas>/"]
+# Ruta B, autorizador JWT con Entra ID (deshabilita SigV4 en este runtime):
+# oidc_discovery_url    = "https://login.microsoftonline.com/<tenant>/v2.0/.well-known/openid-configuration"
+# oidc_allowed_audience = ["<client-id-de-la-app>"]
+
+# Transcripción, revisor y publicación (video.tf)
+# review_model_id               = "<perfil de inferencia de un modelo distinto del redactor>"
+# transcribe_vocabulary_phrases = ["Logística-Caribe", "Conversaciones-de-Negocio"]
+# publish_wordpress             = true
+# Editor: asigne la política de la salida editor_policy_name al grupo editorial (identity/aws-identity-center)

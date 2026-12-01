@@ -22,6 +22,17 @@ class BlobStore(ABC):
         """Borra un objeto. Con versionado activo, la nube conserva versiones previas hasta que expire su regla de ciclo de vida."""
         raise NotImplementedError
 
+    def download_to(self, key: str, path: str | Path) -> Path:
+        """Copia un objeto a un archivo local sin cargarlo entero en memoria (videos, audio). Las nubes lo hacen por partes."""
+        path = Path(path)
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_bytes(self.get(key))
+        return path
+
+    def size(self, key: str) -> int:
+        """Tamaño en bytes de un objeto."""
+        return len(self.get(key))
+
 
 class LocalStore(BlobStore):
     def __init__(self, root: str | Path):
@@ -43,6 +54,17 @@ class LocalStore(BlobStore):
 
     def delete(self, key: str) -> None:
         (self.root / key).unlink(missing_ok=True)
+
+    def download_to(self, key: str, path: str | Path) -> Path:
+        import shutil
+
+        path = Path(path)
+        path.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copyfile(self.root / key, path)
+        return path
+
+    def size(self, key: str) -> int:
+        return (self.root / key).stat().st_size
 
 
 class S3Store(BlobStore):
@@ -69,6 +91,15 @@ class S3Store(BlobStore):
     def delete(self, key: str) -> None:
         self.s3.delete_object(Bucket=self.bucket, Key=key)
 
+    def download_to(self, key: str, path: str | Path) -> Path:
+        path = Path(path)
+        path.parent.mkdir(parents=True, exist_ok=True)
+        self.s3.download_file(self.bucket, key, str(path))
+        return path
+
+    def size(self, key: str) -> int:
+        return int(self.s3.head_object(Bucket=self.bucket, Key=key)["ContentLength"])
+
 
 class GCSStore(BlobStore):
     def __init__(self, bucket: str, project: str | None = None):
@@ -88,6 +119,18 @@ class GCSStore(BlobStore):
 
     def delete(self, key: str) -> None:
         self.bucket.blob(key).delete()
+
+    def download_to(self, key: str, path: str | Path) -> Path:
+        path = Path(path)
+        path.parent.mkdir(parents=True, exist_ok=True)
+        self.bucket.blob(key).download_to_filename(str(path))
+        return path
+
+    def size(self, key: str) -> int:
+        blob = self.bucket.get_blob(key)
+        if blob is None:
+            raise FileNotFoundError(key)
+        return int(blob.size)
 
 
 class AzureBlobStore(BlobStore):
@@ -111,6 +154,16 @@ class AzureBlobStore(BlobStore):
 
     def delete(self, key: str) -> None:
         self.container.delete_blob(key, delete_snapshots="include")
+
+    def download_to(self, key: str, path: str | Path) -> Path:
+        path = Path(path)
+        path.parent.mkdir(parents=True, exist_ok=True)
+        with path.open("wb") as f:
+            self.container.download_blob(key, max_concurrency=4).readinto(f)
+        return path
+
+    def size(self, key: str) -> int:
+        return int(self.container.get_blob_client(key).get_blob_properties().size)
 
 
 def get_store(settings: Settings | None = None, local_root: str = ".data") -> BlobStore:

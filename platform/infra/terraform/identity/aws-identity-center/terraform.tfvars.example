@@ -18,8 +18,8 @@ assignments = {
   "AgentesIA-Editorial" = {
     group_display_name = "GRP-AgentesIA-Editorial"
     account_ids        = ["<cuenta-prod>"]
-    policy_names       = ["writing-assistant-prod-invoke", "writing-assistant-prod-editor"]
-    description        = "Editores: aprobar y publicar contenido de marca"
+    policy_names       = ["writing-assistant-prod-invoke", "writing-assistant-prod-editor", "video-to-blog-prod-invoke", "video-to-blog-prod-editor"]
+    description        = "Editores: aprobar y publicar contenido de marca y artículos desde video"
   }
   "AgentesIA-SEO" = {
     group_display_name = "GRP-AgentesIA-SEO"

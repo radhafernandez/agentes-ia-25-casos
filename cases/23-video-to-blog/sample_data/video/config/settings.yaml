@@ -1,0 +1,45 @@
+# Caso 23: configuración editorial. La aprueba el editor; los cambios quedan en el historial del bucket.
+style:                       # revisor compartido con el caso 21 (agentkit.style)
+  banned_chars:
+    - {char: "—", name: "raya larga", fix: ", "}
+  ban_emojis: true
+  max_sentence_words: 40
+  address: usted
+  forbidden_terms:
+    "sin duda": "afirmación vacía"
+    "revolucionario": "superlativo de marketing"
+  preferred_terms:
+    "cloud": "nube"
+article:
+  min_words: 450
+  max_words: 1400
+  min_sections: 3
+  max_sections: 7
+  min_quotes: 3
+  max_quotes: 6
+  quote_min_words: 8
+  quote_max_words: 60
+seo:
+  title_max: 60
+  meta_min: 120
+  meta_max: 160
+  max_internal_links: 4
+chapters:
+  min_seconds: 30            # 60 o más para episodios de una hora
+  min_count: 3
+  title_max: 60
+frames:
+  max_candidates: 6
+  width: 1280
+channels:
+  newsletter: {subject_max: 70, body_max_words: 250}
+  linkedin: {max_chars: 2200, max_hashtags: 5}
+  x_thread: {max_posts: 6, post_max_chars: 280}
+  instagram: {max_slides: 8, slide_max_chars: 180, caption_max_chars: 1500, max_hashtags: 8}
+  youtube: {description_max_chars: 4500}
+costs:                       # estimación por minuto procesado; el costo real sale de la facturación de la nube
+  transcription_usd_per_min: {aws: 0.024, gcp: 0.016, azure: 0.017, sample: 0.0}
+  llm_usd_per_1k_chars: 0.004
+budget:
+  max_video_minutes: 180
+  monthly_minutes: 1200
