@@ -84,3 +84,44 @@ def test_week_validation(store):
     assert date.fromisoformat(app._week("next")).weekday() == 0
     with pytest.raises(ValueError):
         app.run_plan_week({"week_start": "2026-12-08"}, store)  # martes
+
+
+def _supervisor():
+    import importlib.util
+    from pathlib import Path
+
+    spec = importlib.util.spec_from_file_location("supervisor", Path(__file__).resolve().parents[1] / "scripts" / "supervisor.py")
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    return mod
+
+
+def test_schedule_is_approved_only_by_supervisor_identity(store, monkeypatch):
+    assert app.decide_schedule not in app.ACTIONS.values()
+    assert "decide_schedule" not in {t.__name__ for t in app.TOOLS + app.ADK_TOOLS}
+    app.run_plan_week({"week_start": WEEK}, store)
+    sup = _supervisor()
+    monkeypatch.setenv("AGENT_CLOUD", "local")
+    monkeypatch.setattr("agentkit.storage.get_store", lambda: store)
+    with pytest.raises(SystemExit):
+        sup.main(["approve", "--week", WEEK])  # sin identidad
+    assert sup.main(["approve", "--week", WEEK, "--approver", "supervisora.ops@empresa.example"]) == 0
+    approved = json.loads(store.get(f"staffing/schedules/{WEEK}/aprobado.json"))
+    notes = json.loads(store.get(f"staffing/schedules/{WEEK}/notificaciones_aprobadas.json"))
+    assert approved["approved_by"] == "supervisora.ops@empresa.example" and notes["messages"]
+    assert app.approval_status(store, WEEK)["approved_is_current"] is True
+    with pytest.raises(ValueError):  # una decisión no se reescribe
+        sup.main(["reject", "--week", WEEK, "--comment", "x", "--approver", "otra@empresa.example"])
+
+
+def test_reoptimizing_after_approval_needs_new_approval_and_diffs_against_approved(store, monkeypatch):
+    app.run_plan_week({"week_start": WEEK}, store)
+    app.decide_schedule(store, WEEK, True, "supervisora.ops@empresa.example")
+    app.run_request({"text": R_AUSENCIA, "week_start": WEEK}, store, make_llm())
+    status = app.approval_status(store, WEEK)
+    assert status["decision"] == "pending" and status["approved_is_current"] is False
+    out = app.decide_schedule(store, WEEK, True, "supervisora.ops@empresa.example")
+    notes = json.loads(store.get(f"staffing/schedules/{WEEK}/notificaciones_aprobadas.json"))["messages"]
+    assert out["notifications"] == len(notes) and any("cancelado" in n["message"] for n in notes if n["employee_id"] == "E02")
+    with pytest.raises(PermissionError):
+        app.decide_schedule(store, WEEK, False, " ")

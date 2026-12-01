@@ -91,7 +91,7 @@ Cada caso tiene dos prompts de partida: uno para adaptarlo a su organización y 
 
 ### 7. AI Staffing Assistant (`07-staffing-assistant`)
 - Adaptar: "Cambia las reglas laborales de 07-staffing-assistant (staffing/rules.yaml) a las de <país> (horas semanales, descanso entre turnos, días seguidos) y agrega pruebas del verificador para cada regla."
-- Extender: "En 07-staffing-assistant, el horario queda pendiente de aprobación del supervisor. Implementa la aprobación con el patrón de docs/identidad.md (scripts/supervisor.py y rol por nube) y que las notificaciones se marquen como enviables solo después."
+- Extender: "Diseña el envío de notificaciones de 07-staffing-assistant (Fase 3) por <correo, SMS o WhatsApp Business>: debe leer solo notificaciones_aprobadas.json, verificar que aprobado.json coincide con el horario vigente y guardar el resultado de cada envío. Hazlo como spec Feature, con la credencial del proveedor en el gestor de secretos de cada nube."
 
 ### 8. Staff Training Assistant (`08-training-assistant`)
 - Adaptar: "Construye en 08-training-assistant el curso de nuestro procedimiento <nombre> desde training/sources y explícame qué revisa el dueño del contenido antes de publicar con scripts/owner.py."

@@ -7,7 +7,7 @@ Reparto de responsabilidades:
 - **Un verificador independiente** revisa cualquier horario, incluido uno editado a mano.
 - **El modelo de lenguaje interpreta** solicitudes del supervisor ("Luis estará de licencia el miércoles y jueves", "necesito dos de soporte en Santiago el sábado de 9 a 1") contra el catálogo real de personas, habilidades y sedes. El código valida la interpretación antes de usarla y rechaza lo que no existe.
 - **Las brechas se explican** con su motivo (sin elegibles por habilidad, sede o disponibilidad, o elegibles ocupados por límites de horas y descanso).
-- Todo horario queda **pendiente de aprobación** del supervisor; las notificaciones a los colaboradores se generan pero se envían tras aprobar.
+- Todo horario queda **pendiente de aprobación** del supervisor, que decide con `scripts/supervisor.py` y su propia identidad de la nube (el agente no puede aprobar). Al aprobar, el horario se congela con su hash y las notificaciones se calculan contra el último horario aprobado; si se reoptimiza después, hace falta una aprobación nueva.
 
 ## Qué hay en esta carpeta
 
@@ -15,7 +15,9 @@ Reparto de responsabilidades:
 | --- | --- |
 | `src/staffing_agent/optimizer.py` | Modelo CP-SAT, elegibilidad, explicación de brechas y verificador independiente |
 | `src/staffing_agent/data.py` | Lectura de personal, disponibilidad, demanda y reglas desde el almacenamiento |
-| `src/staffing_agent/app.py` | Acciones `plan_week`, `absence`, `request`; herramientas del chat; notificaciones |
+| `src/staffing_agent/app.py` | Acciones `plan_week`, `absence`, `request`; herramientas del chat; notificaciones; decisión del supervisor (fuera del agente) |
+| `scripts/supervisor.py` | Pendientes, detalle y decisión del supervisor (aprobar o rechazar el horario) con su identidad |
+| `infra/terraform/*/supervisor.tf` | Permiso del supervisor: leer horarios y escribir solo la decisión, el horario aprobado y sus notificaciones |
 | `src/staffing_agent/render.py` | Excel: cuadrícula persona x día, asignaciones con totales, brechas y controles |
 | `prompts/` | `parse_request` (solicitud a datos) y `chat` |
 | `sample_data/` | 14 colaboradores, 3 sedes, 51 turnos de una semana, reglas de referencia |
@@ -29,7 +31,7 @@ staffing/availability.csv     employee_id,date,available(si|no),from,to         
 staffing/demand/<lunes>.csv   id,date,start,end,location,skill,headcount,certification                    (end < start = cruza medianoche)
 staffing/rules.yaml           max_hours_week, min_rest_hours, max_days_week, shortage_penalty, change_penalty
 ```
-Salidas en `staffing/schedules/<lunes>/`: `schedule.json`, `horario.xlsx`, `aprobacion.json`, `notificaciones.json`.
+Salidas en `staffing/schedules/<lunes>/`: `schedule.json`, `horario.xlsx`, `aprobacion.json`, `notificaciones.json` (vista previa). Al aprobar: `aprobado.json` y `notificaciones_aprobadas.json`.
 
 ## Fase 0. Preparación (1 a 2 semanas)
 
@@ -37,7 +39,7 @@ Salidas en `staffing/schedules/<lunes>/`: `schedule.json`, `horario.xlsx`, `apro
 cd cases/07-staffing-assistant
 python -m venv .venv && source .venv/bin/activate
 pip install -e "../../platform/agentkit[dev]" -e .
-make test     # 8 pruebas: reglas, certificación, ausencias con pocos cambios, solicitudes, verificador
+make test     # 10 pruebas: reglas, certificación, ausencias con pocos cambios, solicitudes, verificador, aprobación del supervisor con identidad
 make eval     # plan semanal con brechas esperadas y 3 solicitudes
 ```
 
@@ -90,14 +92,23 @@ Container Apps Jobs > `job-staffing-plan-dev` > Run now. Alternativa Bicep en `i
 
 ## Fase 2. Piloto (4 a 6 semanas, una sede)
 
-1. El supervisor recibe cada jueves el horario propuesto, lo ajusta si hace falta y lo aprueba. Mida cuántas asignaciones cambia a mano y por qué; esos motivos se convierten en reglas (preferencias, parejas que no deben coincidir, rotación de fines de semana).
+1. El supervisor recibe cada jueves el horario propuesto, lo revisa en `horario.xlsx`, pide ajustes por chat si hace falta y lo aprueba con su propia sesión (`aws sso login`, `gcloud auth login` o `az login`) y el permiso `supervisor_*`:
+    ```bash
+    export AGENT_CLOUD=aws AGENT_BUCKET=$(terraform -chdir=infra/terraform/aws output -raw bucket_name)
+    # Google Cloud: AGENT_CLOUD=gcp AGENT_BUCKET=... GOOGLE_CLOUD_PROJECT=...   Azure: AGENT_CLOUD=azure AZURE_STORAGE_ACCOUNT_URL=... AGENT_CONTAINER=agent-data
+    python scripts/supervisor.py pending
+    python scripts/supervisor.py show --week 2026-12-07
+    python scripts/supervisor.py approve --week 2026-12-07
+    python scripts/supervisor.py reject --week 2026-12-07 --comment "falta cubrir Santiago el sábado"
+    ```
+    La decisión queda en `aprobacion.json` con la identidad real (`decided_by`) y no se reescribe. El chat (`get_schedule`) muestra si el horario vigente es el aprobado. Mida cuántas asignaciones cambia a mano y por qué; esos motivos se convierten en reglas (preferencias, parejas que no deben coincidir, rotación de fines de semana).
 2. Las ausencias del día se registran por chat (`submit_request`) y la reoptimización propone el mínimo de cambios.
 3. Mida: horas de planificación ahorradas, cobertura, horas extra, cambios de última hora, satisfacción del personal (rotación justa de turnos nocturnos y fines de semana).
 
 ## Fase 3. Producción
 
 - [ ] Integración con el sistema de RR. HH./WFM: lectura diaria de personal y ausencias aprobadas; escritura del horario aprobado.
-- [ ] Notificaciones al personal tras la aprobación (correo, SMS o WhatsApp Business con su proveedor) a partir de `notificaciones.json`.
+- [ ] Notificaciones al personal tras la aprobación (correo, SMS o WhatsApp Business con su proveedor) a partir de `notificaciones_aprobadas.json` (solo existe tras la aprobación; verifique que `aprobado.json` coincide con el horario vigente).
 - [ ] Equidad: agregue al objetivo la dispersión de turnos nocturnos y de fin de semana por persona y reporte el indicador mensual.
 - [ ] Privacidad: los costos por hora y los motivos de ausencia solo para supervisores; el chat para colaboradores expone solo su propio horario.
 - [ ] Varias semanas y sedes: ejecute por sede o región para mantener el tiempo de solución bajo 30 segundos.
@@ -124,6 +135,8 @@ Las personas entran con su cuenta de Microsoft Entra ID en las tres nubes y se a
 
 Este caso tiene tareas programadas que invocan el runtime con SigV4, así que en AWS solo admite la ruta A (Terraform y CDK impiden activar el autorizador JWT).
 
+Supervisores (aprueban o rechazan el horario con `scripts/supervisor.py`): AWS `supervisor_policy_name`; Google Cloud `supervisor_members`; Azure `supervisor_group_object_ids` (Bicep: `supervisorGroupObjectIds`). En Google Cloud no repita `staffing/schedules/` en `invoker_read_prefixes` de ese grupo (la carpeta administrada ya existe).
+
 ## Runbook
 
 | Síntoma | Causa | Solución |
@@ -132,3 +145,6 @@ Este caso tiene tareas programadas que invocan el runtime con SigV4, así que en
 | `employee_id inexistente` | Persona no está en `employees.csv` | Actualice la exportación de RR. HH. |
 | Falta `staffing/demand/<lunes>.csv` | Demanda no cargada | Genere la demanda de la semana |
 | `el modelo no encontró solución` | Datos inconsistentes (turnos de más de 24 h, horas negativas) | Revise la demanda y la disponibilidad |
+| `La solicitud ya fue decidida` | Segunda decisión sobre la misma propuesta | Es intencional; una reoptimización genera una propuesta nueva |
+| `approved_is_current: false` | Se reoptimizó después de aprobar | El supervisor aprueba la propuesta nueva antes de enviar notificaciones |
+| `AccessDenied` en `supervisor.py` | Falta el permiso del supervisor | Asigne `supervisor_policy_name`, `supervisor_members` o `supervisor_group_object_ids` |

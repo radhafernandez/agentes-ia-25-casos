@@ -14,7 +14,9 @@ Paso a paso de cero a producción, permisos y runbook: [`cases/07-staffing-assis
 | --- | --- |
 | `src/staffing_agent/optimizer.py` | Modelo CP-SAT, elegibilidad, explicación de brechas y verificador independiente |
 | `src/staffing_agent/data.py` | Lectura de personal, disponibilidad, demanda y reglas desde el almacenamiento |
-| `src/staffing_agent/app.py` | Acciones `plan_week`, `absence`, `request`; herramientas del chat; notificaciones |
+| `src/staffing_agent/app.py` | Acciones `plan_week`, `absence`, `request`; herramientas del chat; notificaciones; decisión del supervisor (fuera del agente) |
+| `scripts/supervisor.py` | Pendientes, detalle y decisión del supervisor (aprobar o rechazar el horario) con su identidad |
+| `infra/terraform/*/supervisor.tf` | Permiso del supervisor: leer horarios y escribir solo la decisión, el horario aprobado y sus notificaciones |
 | `src/staffing_agent/render.py` | Excel: cuadrícula persona x día, asignaciones con totales, brechas y controles |
 | `prompts/` | `parse_request` (solicitud a datos) y `chat` |
 | `sample_data/` | 14 colaboradores, 3 sedes, 51 turnos de una semana, reglas de referencia |
@@ -26,7 +28,7 @@ Paso a paso de cero a producción, permisos y runbook: [`cases/07-staffing-assis
 - Herramientas en Google Cloud y Azure (`ADK_TOOLS`): `get_schedule`, `coverage_report`, `find_candidates`, `submit_request`, `plan_week`
 - Acciones (`ACTIONS`): `plan_week`, `absence`, `request`
 - Aprobación en Foundry (`APPROVAL_REQUIRED`): ninguna
-- Scripts: `scripts/register_hosted_agent.py`
+- Scripts: `scripts/register_hosted_agent.py`; `scripts/supervisor.py` (identidad de quien decide)
 
 ## Datos y convenciones del código
 
@@ -40,16 +42,18 @@ Almacenamiento:
   staffing/availability.csv               employee_id,date,available,from,to
   staffing/demand/<lunes>.csv             id,date,start,end,location,skill,headcount,certification
   staffing/rules.yaml                     max_hours_week, min_rest_hours, max_days_week, penalizaciones
-  staffing/schedules/<lunes>/             schedule.json, horario.xlsx, aprobacion.json, notificaciones.json
+  staffing/schedules/<lunes>/             schedule.json, horario.xlsx, aprobacion.json, notificaciones.json (vista previa)
+  staffing/schedules/<lunes>/             aprobado.json y notificaciones_aprobadas.json: solo los escribe el supervisor
+                                          con scripts/supervisor.py y su identidad; el envío de la Fase 3 lee únicamente estos
 ```
 
 ## Despliegue por nube
 
 | Nube | Runtime | Terraform (`infra/terraform/<nube>`) | Alternativa |
 | --- | --- | --- | --- |
-| AWS | AgentCore Runtime (`Dockerfile.aws`) | access.tf, jobs.tf, main.tf, outputs.tf, variables.tf | CDK (`infra/cdk/app.py`) |
-| Google Cloud | Agent Engine (`make package-gcp`) | access.tf, jobs.tf, main.tf, outputs.tf, variables.tf | No aplica |
-| Azure | Hosted agent de Foundry (`Dockerfile.azure`) | access.tf, jobs.tf, main.tf, outputs.tf, variables.tf | Bicep (`infra/bicep/main.bicep`) |
+| AWS | AgentCore Runtime (`Dockerfile.aws`) | access.tf, jobs.tf, main.tf, outputs.tf, supervisor.tf, variables.tf | CDK (`infra/cdk/app.py`) |
+| Google Cloud | Agent Engine (`make package-gcp`) | access.tf, jobs.tf, main.tf, outputs.tf, supervisor.tf, variables.tf | No aplica |
+| Azure | Hosted agent de Foundry (`Dockerfile.azure`) | access.tf, jobs.tf, main.tf, outputs.tf, supervisor.tf, variables.tf | Bicep (`infra/bicep/main.bicep`) |
 
 ## Seguridad
 
@@ -59,7 +63,7 @@ Almacenamiento:
 
 ## Estrategia de pruebas
 
-Pruebas unitarias (`cases/07-staffing-assistant/tests`, 8 funciones; algunas parametrizadas):
+Pruebas unitarias (`cases/07-staffing-assistant/tests`, 10 funciones; algunas parametrizadas):
 
 - `test_weekly_plan_respects_rules_and_explains_gaps`
 - `test_certification_and_availability_window_enforced`
@@ -69,6 +73,8 @@ Pruebas unitarias (`cases/07-staffing-assistant/tests`, 8 funciones; algunas par
 - `test_rest_rule_blocks_back_to_back_shifts`
 - `test_independent_checker_detects_manual_violations`
 - `test_week_validation`
+- `test_schedule_is_approved_only_by_supervisor_identity`
+- `test_reoptimizing_after_approval_needs_new_approval_and_diffs_against_approved`
 
 Golden set (`evals/run_eval.py`):
 

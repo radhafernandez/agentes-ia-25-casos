@@ -5,18 +5,21 @@ Almacenamiento:
   staffing/availability.csv               employee_id,date,available,from,to
   staffing/demand/<lunes>.csv             id,date,start,end,location,skill,headcount,certification
   staffing/rules.yaml                     max_hours_week, min_rest_hours, max_days_week, penalizaciones
-  staffing/schedules/<lunes>/             schedule.json, horario.xlsx, aprobacion.json, notificaciones.json
+  staffing/schedules/<lunes>/             schedule.json, horario.xlsx, aprobacion.json, notificaciones.json (vista previa)
+  staffing/schedules/<lunes>/             aprobado.json y notificaciones_aprobadas.json: solo los escribe el supervisor
+                                          con scripts/supervisor.py y su identidad; el envío de la Fase 3 lee únicamente estos
 """
 
 from __future__ import annotations
 
+import hashlib
 import json
 import re
-from datetime import date
+from datetime import UTC, date, datetime
 
 from agentkit import prompts
 from agentkit.guardrails import wrap_untrusted
-from agentkit.hitl import ApprovalRequest
+from agentkit.hitl import ApprovalRequest, Decision
 from agentkit.providers import get_provider
 from agentkit.storage import BlobStore, get_store
 
@@ -27,7 +30,7 @@ from .schemas import Schedule, StaffRequest
 
 AGENT_NAME = "staffing-agent"
 DESCRIPTION = "Planifica turnos con optimización y reglas laborales, gestiona ausencias y busca candidatos por habilidad."
-APPROVAL_REQUIRED: set[str] = set()  # la publicación del horario pasa por aprobacion.json
+APPROVAL_REQUIRED: set[str] = set()  # aprueba el supervisor con scripts/supervisor.py y su identidad (fuera del agente)
 INSTRUCTIONS = prompts.load(__file__, "chat")
 _DATE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
 
@@ -74,7 +77,60 @@ def notifications(previous: Schedule | None, new: Schedule) -> list[dict]:
     return out
 
 
+def _approved(store: BlobStore, ws: str) -> dict | None:
+    try:
+        return json.loads(store.get(f"staffing/schedules/{ws}/aprobado.json"))
+    except Exception:
+        return None
+
+
+def approval_status(store: BlobStore, ws: str) -> dict:
+    """Estado de la aprobación de la semana: pendiente, aprobado o rechazado, y si lo aprobado es el horario vigente."""
+    base = f"staffing/schedules/{ws}"
+    try:
+        req = ApprovalRequest.model_validate_json(store.get(f"{base}/aprobacion.json"))
+    except Exception:
+        return {"decision": "sin_horario"}
+    out = {"decision": req.decision.value, "decided_by": req.decided_by,
+           "decided_at": req.decided_at.isoformat() if req.decided_at else None, "comment": req.comment}
+    approved = _approved(store, ws)
+    if approved:
+        current = hashlib.sha256(store.get(f"{base}/schedule.json")).hexdigest()
+        out["approved_is_current"] = approved.get("schedule_sha256") == current
+    return out
+
+
+def decide_schedule(store: BlobStore, week_start: str, approve: bool, approver: str, comment: str | None = None) -> dict:
+    """Decisión del supervisor sobre el horario propuesto. La llama scripts/supervisor.py con la identidad de la nube.
+
+    Al aprobar, congela el horario (aprobado.json, con su hash) y genera las notificaciones contra el último horario
+    aprobado (notificaciones_aprobadas.json), que es lo único que lee el envío. No es herramienta ni acción del agente.
+    """
+    if not (approver or "").strip():
+        raise PermissionError("aprobar o rechazar requiere la identidad del supervisor (scripts/supervisor.py)")
+    ws = _week(week_start)
+    base = f"staffing/schedules/{ws}"
+    req = ApprovalRequest.model_validate_json(store.get(f"{base}/aprobacion.json"))
+    req = req.decide(Decision.approved if approve else Decision.rejected, by=approver, comment=comment)
+    out = {"week_start": ws, "decision": req.decision.value, "decided_by": approver}
+    if approve:
+        raw = store.get(f"{base}/schedule.json")
+        sched = Schedule.model_validate(json.loads(raw))
+        previous = _approved(store, ws)
+        prev_sched = Schedule.model_validate(previous["schedule"]) if previous else None
+        now = datetime.now(UTC).isoformat()
+        notes = notifications(prev_sched, sched)
+        store.put(f"{base}/aprobado.json", json.dumps({"approved_by": approver, "approved_at": now, "schedule_sha256": hashlib.sha256(raw).hexdigest(),
+                                                      "schedule": json.loads(raw)}, ensure_ascii=False, indent=2).encode(), "application/json")
+        store.put(f"{base}/notificaciones_aprobadas.json", json.dumps({"approved_by": approver, "approved_at": now, "messages": notes},
+                                                                      ensure_ascii=False, indent=2).encode(), "application/json")
+        out["notifications"] = len(notes)
+    store.put(f"{base}/aprobacion.json", req.model_dump_json(indent=2).encode(), "application/json")
+    return out
+
+
 def run_plan_week(payload: dict, store: BlobStore | None = None) -> dict:
+    """Genera el horario óptimo de la semana y deja la solicitud de aprobación del supervisor."""
     store = store or get_store()
     ws = _week(payload["week_start"])
     emps = data.employees(store)
@@ -179,11 +235,14 @@ def get_schedule(week_start: str, employee_id: str = "") -> str:
         week_start: lunes AAAA-MM-DD.
         employee_id: id del colaborador o vacío.
     """
-    s = data.current_schedule(get_store(), _week(week_start))
+    store = get_store()
+    ws = _week(week_start)
+    s = data.current_schedule(store, ws)
     if not s:
         return "No hay horario para esa semana: ejecute plan_week."
     rows = [a.model_dump() for a in s.assignments if not employee_id or a.employee_id == employee_id]
-    return json.dumps({"status": s.status, "assignments": rows, "gaps": [g.model_dump() for g in s.gaps]}, ensure_ascii=False)
+    return json.dumps({"status": s.status, "approval": approval_status(store, ws), "assignments": rows,
+                       "gaps": [g.model_dump() for g in s.gaps]}, ensure_ascii=False)
 
 
 def coverage_report(week_start: str) -> str:
@@ -221,6 +280,7 @@ def plan_week(week_start: str) -> str:
 TOOLS = [get_schedule, coverage_report, find_candidates, submit_request, plan_week]
 ADK_TOOLS = TOOLS
 ACTIONS = {"plan_week": run_plan_week, "absence": run_absence, "request": run_request}
+# Fuera de ACTIONS y TOOLS a propósito (la ejecuta el supervisor con scripts/supervisor.py y su identidad): decide_schedule
 
 
 def prepare_session(payload: dict) -> None:

@@ -9,6 +9,7 @@ import sys
 from pathlib import Path
 
 import aws_cdk as cdk
+from aws_cdk import aws_iam as iam
 
 ROOT = Path(__file__).resolve().parents[4]
 sys.path.insert(0, str(ROOT / "platform" / "infra" / "cdk"))
@@ -33,6 +34,16 @@ class StaffingAssistantStack(cdk.Stack):
         # Jueves 18:00 UTC: horario de la semana siguiente (pendiente de aprobación)
         add_schedule(self, "WeeklyPlan", base, payload={"action": "plan_week", "week_start": "next"}, cron="cron(0 18 ? * THU *)",
                      package_dir=Path(__file__).resolve().parents[2] / "build" / "scheduler")
+        # Supervisor de operaciones: aprueba o rechaza el horario con scripts/supervisor.py y su identidad (el agente no puede)
+        sup = iam.ManagedPolicy(self, "SupervisorPolicy", managed_policy_name=f"staffing-assistant-{env_name}-supervisor", statements=[
+            iam.PolicyStatement(sid="ReadSchedules", actions=["s3:GetObject"], resources=[base.bucket.arn_for_objects("staffing/schedules/*")]),
+            iam.PolicyStatement(sid="ListSchedules", actions=["s3:ListBucket"], resources=[base.bucket.bucket_arn],
+                                conditions={"StringLike": {"s3:prefix": ["staffing/schedules/*"]}}),
+            iam.PolicyStatement(sid="Decide", actions=["s3:PutObject"], resources=[
+                base.bucket.arn_for_objects(f"staffing/schedules/*/{f}") for f in ("aprobacion.json", "aprobado.json", "notificaciones_aprobadas.json")]),
+            iam.PolicyStatement(sid="Kms", actions=["kms:Decrypt", "kms:GenerateDataKey"], resources=[base.key.key_arn]),
+        ])
+        cdk.CfnOutput(self, "SupervisorPolicyName", value=sup.managed_policy_name)
         cdk.CfnOutput(self, "RuntimeArn", value=base.runtime.agent_runtime_arn)
         cdk.CfnOutput(self, "BucketName", value=base.bucket.bucket_name)
 

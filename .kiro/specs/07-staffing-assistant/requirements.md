@@ -13,7 +13,7 @@ Reparto de responsabilidades:
 - **Un verificador independiente** revisa cualquier horario, incluido uno editado a mano.
 - **El modelo de lenguaje interpreta** solicitudes del supervisor ("Luis estará de licencia el miércoles y jueves", "necesito dos de soporte en Santiago el sábado de 9 a 1") contra el catálogo real de personas, habilidades y sedes. El código valida la interpretación antes de usarla y rechaza lo que no existe.
 - **Las brechas se explican** con su motivo (sin elegibles por habilidad, sede o disponibilidad, o elegibles ocupados por límites de horas y descanso).
-- Todo horario queda **pendiente de aprobación** del supervisor; las notificaciones a los colaboradores se generan pero se envían tras aprobar.
+- Todo horario queda **pendiente de aprobación** del supervisor, que decide con `scripts/supervisor.py` y su propia identidad de la nube (el agente no puede aprobar). Al aprobar, el horario se congela con su hash y las notificaciones se calculan contra el último horario aprobado; si se reoptimiza después, hace falta una aprobación nueva.
 
 ### Requisito 1: Consultas en el chat
 
@@ -34,13 +34,22 @@ Reparto de responsabilidades:
 
 #### Criterios de aceptación
 
-1. CUANDO se invoque la acción `plan_week`, EL SISTEMA DEBERÁ ejecutarla (`run_plan_week`: Genera el horario óptimo de la semana a partir de la demanda cargada).
+1. CUANDO se invoque la acción `plan_week`, EL SISTEMA DEBERÁ ejecutarla (`run_plan_week`: Genera el horario óptimo de la semana y deja la solicitud de aprobación del supervisor).
 2. CUANDO se invoque la acción `absence`, EL SISTEMA DEBERÁ ejecutarla (`run_absence`: Registra una ausencia y reoptimiza minimizando cambios respecto al horario vigente).
 3. CUANDO se invoque la acción `request`, EL SISTEMA DEBERÁ ejecutarla (`run_request`: Interpreta una solicitud en lenguaje natural, la valida contra el catálogo real y aplica ausencia, nuevo turno o búsqueda de candidatos).
 4. CUANDO llegue la hora programada (planificación semanal automática: cada jueves genera el horario de la semana siguiente (queda pendiente de aprobación)), EL SISTEMA DEBERÁ ejecutar `plan_week` con la identidad del agente: EventBridge Scheduler en AWS, Cloud Scheduler en Google Cloud y Container Apps Jobs en Azure.
 5. CUANDO Cloud Scheduler invoque el agente en Google Cloud, EL SISTEMA DEBERÁ resolver la tarea con una herramienta de `ADK_TOOLS` (`plan_week`).
 
-### Requisito 3: Seguridad, calidad y operación
+### Requisito 3: Decisiones de personas con su identidad
+
+**Historia de usuario:** Como responsable de una decisión con impacto, quiero tomarla con mi propia identidad, para que quede atribuida a mí y ni el modelo ni otra persona puedan tomarla en mi nombre.
+
+#### Criterios de aceptación
+
+1. CUANDO una persona ejecute `scripts/supervisor.py` (decisión del supervisor de operaciones con SU identidad de la nube sobre el horario propuesto), EL SISTEMA DEBERÁ registrar como responsable su identidad de la nube (`agentkit.whoami`), no un dato declarado.
+2. EL SISTEMA NO DEBERÁ exponer decisiones con impacto como herramientas del modelo (`TOOLS`, `ADK_TOOLS`) ni como acciones del runtime (`ACTIONS`).
+
+### Requisito 4: Seguridad, calidad y operación
 
 **Historia de usuario:** Como dueño de la plataforma, quiero que el caso llegue a producción con identidad, secretos y calidad bajo control, para operarlo sin excepciones manuales.
 

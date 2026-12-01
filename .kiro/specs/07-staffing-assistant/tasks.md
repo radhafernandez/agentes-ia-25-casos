@@ -6,13 +6,15 @@
 
 - [x] 1. Modelo CP-SAT, elegibilidad, explicación de brechas y verificador independiente (`src/staffing_agent/optimizer.py`)
 - [x] 2. Lectura de personal, disponibilidad, demanda y reglas desde el almacenamiento (`src/staffing_agent/data.py`)
-- [x] 3. Acciones `plan_week`, `absence`, `request`; herramientas del chat; notificaciones (`src/staffing_agent/app.py`)
-- [x] 4. Excel: cuadrícula persona x día, asignaciones con totales, brechas y controles (`src/staffing_agent/render.py`)
-- [x] 5. `parse_request` (solicitud a datos) y `chat` (`prompts/`)
-- [x] 6. 14 colaboradores, 3 sedes, 51 turnos de una semana, reglas de referencia (`sample_data/`)
-- [x] 7. Planificación automática cada jueves para la semana siguiente (`infra/terraform/*/jobs.tf`)
-- [x] 8. Infraestructura en Terraform para AWS, Google Cloud y Azure, CDK y Bicep, con permisos por grupo de Entra ID
-- [x] 9. Pruebas unitarias, golden set y controles de coherencia en CI
+- [x] 3. Acciones `plan_week`, `absence`, `request`; herramientas del chat; notificaciones; decisión del supervisor (fuera del agente) (`src/staffing_agent/app.py`)
+- [x] 4. Pendientes, detalle y decisión del supervisor (aprobar o rechazar el horario) con su identidad (`scripts/supervisor.py`)
+- [x] 5. Permiso del supervisor: leer horarios y escribir solo la decisión, el horario aprobado y sus notificaciones (`infra/terraform/*/supervisor.tf`)
+- [x] 6. Excel: cuadrícula persona x día, asignaciones con totales, brechas y controles (`src/staffing_agent/render.py`)
+- [x] 7. `parse_request` (solicitud a datos) y `chat` (`prompts/`)
+- [x] 8. 14 colaboradores, 3 sedes, 51 turnos de una semana, reglas de referencia (`sample_data/`)
+- [x] 9. Planificación automática cada jueves para la semana siguiente (`infra/terraform/*/jobs.tf`)
+- [x] 10. Infraestructura en Terraform para AWS, Google Cloud y Azure, CDK y Bicep, con permisos por grupo de Entra ID
+- [x] 11. Pruebas unitarias, golden set y controles de coherencia en CI
 
 ## Adaptación a su organización
 
