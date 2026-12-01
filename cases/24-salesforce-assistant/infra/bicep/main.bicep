@@ -55,7 +55,7 @@ resource acr 'Microsoft.ContainerRegistry/registries@2023-07-01' = {
 
 var acrPullRole = '7f951dda-4ed3-4680-a7ca-43fe172d538d'
 var cryptoUser = '12338af0-0e69-4776-bea7-57ae8d297424'
-var secretsUser = '4633458b-17de-408a-b874-0445c86b69e6'
+var readerRoleId = '4633458b-17de-408a-b874-0445c86b69e6'
 var azureAiUser = '53ca6127-db72-4b80-b1b0-d745d6d5456d'
 
 resource foundryAcrPull 'Microsoft.Authorization/roleAssignments@2022-04-01' = {
@@ -139,7 +139,7 @@ resource gatewayUserApp 'Microsoft.Authorization/roleAssignments@2022-04-01' = i
   properties: {
     principalId: gatewayIdentity.properties.principalId
     principalType: 'ServicePrincipal'
-    roleDefinitionId: subscriptionResourceId('Microsoft.Authorization/roleDefinitions', secretsUser)
+    roleDefinitionId: subscriptionResourceId('Microsoft.Authorization/roleDefinitions', readerRoleId)
   }
 }
 
