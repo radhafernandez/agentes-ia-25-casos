@@ -1,6 +1,6 @@
 # Caso 23 en Azure: Azure AI Speech (transcripción por lotes con diarización, solo Entra ID), tareas programadas
 # (Container Apps Jobs), Key Vault editorial para WordPress (el agente no tiene acceso) y rol de editor con ABAC.
-# Valor del secreto: az keyvault secret set --vault-name <editorial_key_vault_name> -n wp-credentials --value '<json>'
+# Valor del secreto: az keyvault secret set --vault-name <editorial_key_vault_name> -n wp-credentials --file <archivo>   (contenido: <json>)
 
 variable "editor_group_object_ids" {
   description = "Grupos de Entra ID del equipo editorial"

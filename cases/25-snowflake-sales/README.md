@@ -132,6 +132,8 @@ Para probar un runtime en local, instale las dependencias de una sola nube (`pip
 
 ## Fase 1. MVP (3 a 4 semanas)
 
+Los valores secretos se cargan desde archivos que usted crea con un editor (no con `echo` ni en la línea de comandos, para que no queden en el historial ni en la lista de procesos) y que borra al terminar (`shred -u <archivo>`).
+
 ### 1.1 Snowflake y Entra ID
 Siga `snowflake/README.md`, secciones 1 a 4:
 1. Objetos de Snowflake.
@@ -150,7 +152,7 @@ export ECR_URL=$(terraform output -raw ecr_repository_url) BUCKET=$(terraform ou
 cd ../../.. && make build-aws push-aws build-gateway-aws push-gateway-aws TAG=v1 && make upload-aws
 cd infra/terraform/aws && terraform apply -var image_tag=v1
 aws secretsmanager put-secret-value --secret-id $(terraform output -raw teams_webhooks_secret_arn) \
-  --secret-string '{"ventas-metro":"https://...","ventas-norte":"https://...","ventas-este":"https://...","gerencia-comercial":"https://..."}'
+  --secret-string file://teams-webhooks.json     # {"ventas-metro":"https://...", ...}; luego shred -u teams-webhooks.json
 cd ../../.. && python scripts/deploy_snowflake.py --account <org>-<cuenta> --user <admin> --solo servicio \
   --wif aws --wif-valor $(cd infra/terraform/aws && terraform output -raw runtime_role_arn)
 ```
@@ -175,7 +177,7 @@ export AR_REPO=$(terraform output -raw artifact_registry) BUCKET=$(terraform out
 gcloud auth configure-docker ${AR_REPO%%/*}
 cd ../../.. && make build-gateway-gcp TAG=v1 && make upload-gcp
 cd infra/terraform/gcp && terraform apply -var gateway_image_tag=v1
-printf '%s' '{"ventas-metro":"https://..."}' | gcloud secrets versions add $(terraform output -raw teams_webhooks_secret) --data-file=-
+gcloud secrets versions add $(terraform output -raw teams_webhooks_secret) --data-file=teams-webhooks.json && shred -u teams-webhooks.json
 cd ../../.. && python scripts/deploy_snowflake.py --account <org>-<cuenta> --user <admin> --solo servicio \
   --wif gcp --wif-valor $(cd infra/terraform/gcp && terraform output -raw agent_service_account_unique_id)
 ```
@@ -193,7 +195,7 @@ export ACR_NAME=$(terraform output -raw acr_login_server | cut -d. -f1)
 cd ../../.. && make build-azure push-azure build-gateway-azure TAG=v1
 make upload-azure STORAGE_ACCOUNT=$(cd infra/terraform/azure && terraform output -raw storage_account_url | cut -d/ -f3 | cut -d. -f1) CONTAINER=agent-data
 cd infra/terraform/azure && terraform apply -var image_tag=v1 -var gateway_image_tag=v1 -var 'secret_officer_object_ids=["<su object id>"]'
-az keyvault secret set --vault-name $(terraform output -raw gateway_vault_name) -n teams-webhooks --value '{"ventas-metro":"https://..."}'
+az keyvault secret set --vault-name $(terraform output -raw gateway_vault_name) -n teams-webhooks --file teams-webhooks.json && shred -u teams-webhooks.json
 python ../../../scripts/register_hosted_agent.py --endpoint $(terraform output -raw foundry_project_endpoint) \
   --image $(terraform output -raw acr_login_server)/snowflake-sales:v1 --model principal --fast-model rapido \
   --storage-url $(terraform output -raw storage_account_url) --env dev \

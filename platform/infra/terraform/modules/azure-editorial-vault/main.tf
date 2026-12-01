@@ -1,7 +1,7 @@
 # Key Vault editorial: guarda credenciales que solo usan personas (WordPress en los casos 21 y 23).
 # Está separado del Key Vault del agente porque la identidad del agente lee todos los secretos de ese vault: aquí no
 # tiene ningún rol, así que el agente no puede leer la credencial ni publicar por su cuenta.
-# Valor del secreto (quien esté en secret_officer_object_ids): az keyvault secret set --vault-name <name> -n wp-credentials --value '<json>'
+# Valor del secreto (quien esté en secret_officer_object_ids): az keyvault secret set --vault-name <name> -n wp-credentials --file <archivo>   (contenido: <json>)
 
 terraform {
   required_providers {

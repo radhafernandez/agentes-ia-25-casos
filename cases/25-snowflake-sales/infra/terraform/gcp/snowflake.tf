@@ -2,7 +2,7 @@
 # tareas programadas (resumen semanal y uso mensual). El agente entra a Snowflake como SVC_ASISTENTE_VENTAS con su
 # cuenta de servicio (federación de identidades, sin secretos). Después del apply:
 #   python scripts/deploy_snowflake.py ... --wif gcp --wif-valor $(terraform output -raw agent_service_account_unique_id)
-# Valor del secreto: printf '{"ventas-metro":"https://..."}' | gcloud secrets versions add snowflake-sales-<env>-teams-webhooks --data-file=-
+# Valor del secreto: gcloud secrets versions add snowflake-sales-<env>-teams-webhooks --data-file=<archivo>   (contenido: {"ventas-metro":"https://..."})
 
 variable "snowflake_account" {
   description = "Identificador de la cuenta de Snowflake (<org>-<cuenta>)"

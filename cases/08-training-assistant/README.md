@@ -3,7 +3,7 @@
 Capacitación del personal a partir de los procedimientos internos vigentes: centros de contacto, sucursales bancarias, hoteles, clínicas, plantas y equipos de campo.
 
 - **Curso desde los documentos**: el modelo propone módulos, objetivos observables, puntos clave y preguntas de opción múltiple. Cada punto clave y cada pregunta lleva cita literal; el código descarta lo que no cita bien, las preguntas con opciones repetidas o "todas las anteriores" y los puntos con cifras sin respaldo.
-- **Revisión humana obligatoria**: el curso nace como borrador con un manual Word que incluye el banco de preguntas y lo descartado. Solo el dueño del contenido lo publica (`publish_course`, que en el chat requiere aprobación).
+- **Revisión humana obligatoria**: el curso nace como borrador con un manual Word que incluye el banco de preguntas y lo descartado. Solo el dueño del contenido lo publica, con `scripts/owner.py` y su propia identidad de la nube: publicar no es herramienta del modelo ni acción del runtime, y el aprobador queda registrado sin ser un dato declarado.
 - **Práctica con repetición espaciada (Leitner)**: cada colaborador recibe primero lo que tiene vencido; acertar sube de caja (1, 3, 7, 14, 30 días), fallar vuelve a la caja 1. La calificación es código, no modelo.
 - **Certificación** con puntaje mínimo y dominio del 80 % del banco.
 - **Tutor** que responde dudas solo con los procedimientos y escala al supervisor lo que no está documentado.
@@ -16,7 +16,9 @@ Capacitación del personal a partir de los procedimientos internos vigentes: cen
 | `src/training_agent/pipeline.py` | `build_course` (esquema, módulos, control de calidad) y `tutor` |
 | `src/training_agent/learning.py` | Validación de preguntas, Leitner, calificación, certificación, objetivos débiles, xAPI |
 | `src/training_agent/render.py` | Manual para el revisor y reporte de avance con fórmulas |
-| `src/training_agent/app.py` | Acciones `build_course`, `publish_course`, `start_quiz`, `submit_answers`, `report`; herramientas del chat |
+| `src/training_agent/app.py` | Acciones `build_course`, `start_quiz`, `submit_answers`, `report`; herramientas del chat |
+| `scripts/owner.py` | Estado y publicación del curso por el dueño del contenido, con su identidad (`agentkit.whoami`) |
+| `infra/terraform/*/owner.tf` | Permiso del dueño del contenido: leer y escribir en `training/courses/` |
 | `prompts/` | `outline`, `module`, `tutor`, `chat` |
 | `sample_data/` | Procedimiento de reclamos de tarjetas y política de seguridad para agentes (ficticios) |
 | `infra/terraform/*/jobs.tf` | Reporte semanal de avance |
@@ -37,7 +39,7 @@ training/reports/<curso>/<fecha>.xlsx     avance por colaborador y por objetivo
 cd cases/08-training-assistant
 python -m venv .venv && source .venv/bin/activate
 pip install -e "../../platform/agentkit[dev]" -e .
-make test     # 6 pruebas: control de calidad, borrador vs. publicado, Leitner, certificación, tutor
+make test     # 8 pruebas: control de calidad, borrador vs. publicado, Leitner, certificación, tutor, publicación solo por el dueño
 make eval
 ```
 
@@ -61,18 +63,24 @@ inv() { aws bedrock-agentcore invoke-agent-runtime --agent-runtime-arn $ARN --ru
   --cli-binary-format raw-in-base64-out --payload "$1" out.json && cat out.json; }
 inv '{"action":"build_course","course_id":"reclamos-tarjetas"}'
 aws s3 cp s3://$BUCKET/training/courses/reclamos-tarjetas/manual.docx .     # revisión del dueño del contenido
-inv '{"action":"publish_course","course_id":"reclamos-tarjetas","approver":"jefa.calidad"}'
+# El dueño publica con su sesión de IAM Identity Center (política owner_policy_name):
+cd ../../.. && AGENT_CLOUD=aws AGENT_BUCKET=$BUCKET python scripts/owner.py publish --course reclamos-tarjetas && cd infra/terraform/aws
 inv '{"action":"chat","learner_id":"ag001","prompt":"Quiero practicar el curso reclamos-tarjetas"}'
 ```
-Para que `learner_id` salga del usuario autenticado y no del payload, configure el autorizador JWT del runtime (`oidc_discovery_url` y `oidc_allowed_clients` en `terraform.tfvars`) y tome el identificador del token en `prepare_session`.
+`learner_id` lo envía la integración que atiende al colaborador (LMS, Teams o portal), que lo toma de su propio inicio de sesión con Entra ID (por ejemplo, el `oid`). AgentCore no verifica ese dato: dé la política de invocación solo al rol de esa integración y al equipo de contenido, no a los colaboradores (ver Acceso de usuarios).
 
 ### Google Cloud
 ```bash
 make package-gcp
 cd infra/terraform/gcp && cp terraform.tfvars.example terraform.tfvars && terraform init && terraform apply
 gcloud storage cp -r ../../../sample_data/training gs://$(terraform output -raw bucket_name)/
+# build_course: Agent Engine > Playground no ejecuta acciones; córralo una vez con la cuenta de servicio del agente:
+#   python -m agentkit.jobs training_agent build_course '{"course_id":"reclamos-tarjetas"}'  (AGENT_CLOUD=gcp, AGENT_BUCKET, GOOGLE_CLOUD_PROJECT)
+# El dueño (owner_members) publica con su identidad federada:
+cd ../../.. && AGENT_CLOUD=gcp AGENT_BUCKET=$(terraform -chdir=infra/terraform/gcp output -raw bucket_name) GOOGLE_CLOUD_PROJECT=<proyecto> \
+  python scripts/owner.py publish --course reclamos-tarjetas
 ```
-Agent Engine > training-assistant-dev > Playground. Cloud Scheduler > `training-dev-report` genera el reporte de cada lunes.
+Agent Engine > training-assistant-dev > Playground ofrece el tutor con citas. La práctica personal (preguntas, calificación y progreso) la llama la integración del LMS con las acciones `start_quiz` y `submit_answers`, porque Agent Engine no entrega a las herramientas una identidad del colaborador verificada. Cloud Scheduler > `training-dev-report` genera el reporte de cada lunes.
 
 ### Azure
 ```bash
@@ -85,7 +93,7 @@ cd ../../.. && python scripts/register_hosted_agent.py --endpoint $(terraform -c
   --image $ACR_NAME.azurecr.io/training-assistant:v1 --model principal --fast-model rapido \
   --storage-url $(terraform -chdir=infra/terraform/azure output -raw storage_account_url) --extra-env LMS_HOMEPAGE=https://lms.miempresa.com
 ```
-En Foundry, la herramienta `publish_course` queda marcada como que requiere aprobación. Container Apps Jobs > `job-training-report-dev` para el reporte.
+El dueño (`owner_group_object_ids`) publica con `AGENT_CLOUD=azure AZURE_STORAGE_ACCOUNT_URL=... AGENT_CONTAINER=agent-data python scripts/owner.py publish --course reclamos-tarjetas` y su sesión de `az login`. En Foundry el chat ofrece el tutor; la práctica personal va por las acciones que llama la integración del LMS, como en Google Cloud. Container Apps Jobs > `job-training-report-dev` para el reporte.
 
 **Criterio de salida del MVP**: cobertura de objetivos 100 %, preguntas aceptadas por el control de calidad al menos 70 %, el dueño del contenido acepta al menos el 90 % de las preguntas al revisar el manual, tutor con cita o escalamiento correcto 100 %.
 
@@ -98,7 +106,7 @@ En Foundry, la herramienta `publish_course` queda marcada como que requiere apro
 ## Fase 3. Producción
 
 - [ ] LMS: envíe `training/xapi/` al LRS con un trabajo programado (POST `/statements` con credenciales del LRS en el gestor de secretos) y asigne cursos desde el LMS.
-- [ ] Identidad: SSO corporativo (autorizador JWT en AgentCore, IAP o Agent Engine con identidad del usuario, Entra ID en Foundry); `learner_id` desde el token.
+- [ ] Identidad: la integración del LMS o de Teams autentica al colaborador con Entra ID y envía su `oid` como `learner_id`; solo esa integración y el equipo de contenido tienen permiso de invocar el runtime.
 - [ ] Ciclo de vida del contenido: al cambiar un procedimiento, regenere el curso (nueva versión), revise y publique; las preguntas antiguas se archivan.
 - [ ] Canal: Teams o Slack (caso 10) para prácticas de 5 minutos diarias.
 - [ ] Accesibilidad: lectura en voz alta y versión móvil en el canal elegido.
@@ -124,11 +132,23 @@ Las personas entran con su cuenta de Microsoft Entra ID en las tres nubes y se a
 
 Este caso tiene tareas programadas que invocan el runtime con SigV4, así que en AWS solo admite la ruta A (Terraform y CDK impiden activar el autorizador JWT).
 
+Quién recibe cada permiso:
+
+| Audiencia | AWS | Google Cloud | Azure |
+| --- | --- | --- | --- |
+| Equipo de contenido (genera cursos y reportes) e integración del LMS | `invoke_policy_name` | `invoker_members` | `invoker_group_object_ids` |
+| Dueño del contenido (publica) | `owner_policy_name` | `owner_members` | `owner_group_object_ids` (Bicep: `ownerGroupObjectIds`) |
+| Colaboradores | Ninguno directo: practican desde el LMS o Teams | Igual | Igual |
+
+El `learner_id` que llega en la invocación no se verifica en el runtime: lo garantiza la integración, que es el único llamador con permiso de invocar en nombre de los colaboradores.
+
 ## Runbook
 
 | Síntoma | Causa | Solución |
 | --- | --- | --- |
-| `El curso aún no está publicado` | Curso en borrador | Revisión y `publish_course` |
+| `El curso aún no está publicado` | Curso en borrador | El dueño revisa el manual y ejecuta `scripts/owner.py publish` |
+| `publicar requiere la identidad del dueño` | Llamada sin identidad | Use `scripts/owner.py` con su sesión de la nube |
+| `AccessDenied` al publicar | Falta el permiso del dueño | Asigne `owner_policy_name`, `owner_members` u `owner_group_object_ids` |
 | `Sin documentos en training/sources/<curso>/` | Fuente no cargada | Cargue los procedimientos |
-| `Sesión sin colaborador identificado` | Falta `learner_id` | Configure SSO o envíe el identificador en la sesión |
+| `Sesión sin colaborador identificado` | Falta `learner_id` | La integración debe enviar el `oid` del colaborador en la invocación |
 | Sentencias xAPI acumuladas | No hay envío al LRS | Active el trabajo de envío |

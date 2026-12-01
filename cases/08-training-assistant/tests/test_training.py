@@ -82,3 +82,29 @@ def test_tutor_answers_with_citation_or_escalates(store):
 def test_ids_are_validated(store):
     with pytest.raises(ValueError):
         app.run_start_quiz({"learner_id": "../otro", "course_id": COURSE}, store)
+
+
+def test_publish_is_not_an_agent_action_and_requires_identity(store, monkeypatch):
+    assert "publish_course" not in app.ACTIONS and app.run_publish not in app.ACTIONS.values()
+    assert {t.__name__ for t in app.TOOLS}.isdisjoint({"run_publish", "publish_course"})
+    assert [t.__name__ for t in app.ADK_TOOLS] == ["ask_tutor", "progress_report"]  # sin sesión del colaborador en Google Cloud y Azure
+    _built(store)
+    with pytest.raises(PermissionError):
+        app.run_publish({"course_id": COURSE, "approver": " "}, store)
+
+
+def test_owner_script_publishes_with_local_identity(store, monkeypatch):
+    import importlib.util
+    from pathlib import Path
+
+    _built(store)
+    monkeypatch.setenv("AGENT_CLOUD", "local")
+    spec = importlib.util.spec_from_file_location("owner", Path(__file__).resolve().parents[1] / "scripts" / "owner.py")
+    owner = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(owner)
+    monkeypatch.setattr("agentkit.storage.get_store", lambda: store)
+    with pytest.raises(SystemExit):
+        owner.main(["publish", "--course", COURSE])  # sin identidad: no publica
+    assert owner.main(["publish", "--course", COURSE, "--approver", "jefa.calidad"]) == 0
+    raw = json.loads(store.get(f"training/courses/{COURSE}/course.json"))
+    assert raw["status"] == "publicado" and raw["approved_by"] == "jefa.calidad"

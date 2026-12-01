@@ -1,5 +1,5 @@
 # Caso 21 en Azure: rol de editor y secreto de WordPress en un Key Vault editorial sin acceso del agente (el valor se
-# carga con la CLI para que no quede en el estado): az keyvault secret set --vault-name <editorial_key_vault_name> -n wp-credentials --value '{"url":"https://...","user":"...","app_password":"..."}'
+# carga con la CLI para que no quede en el estado): az keyvault secret set --vault-name <editorial_key_vault_name> -n wp-credentials --file <archivo>   (contenido: {"url":"https://...","user":"...","app_password":"..."})
 # El agente no puede leer ese secreto: publicar lo hace el editor (scripts/editor.py) con su cuenta de Entra ID.
 # Modelo revisor: --extra-env AGENT_REVIEW_MODEL_ID=<implementación> al registrar el hosted agent.
 

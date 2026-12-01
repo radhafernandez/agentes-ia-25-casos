@@ -208,8 +208,14 @@ def extract_statements(key: str) -> str:
     return json.dumps(run_extract_statements({"key": key}), ensure_ascii=False)
 
 
+def process_coverage() -> str:
+    """Procesa el último filing de cada emisor del universo de cobertura que aún no tenga salida (idempotente)."""
+    return json.dumps(run_batch({}), ensure_ascii=False, default=str)
+
+
 TOOLS = [get_financials, get_risk_factors, compare_risk_factors, search_filing, extract_statements]
-ADK_TOOLS = TOOLS
+# Google Cloud: Cloud Scheduler solo puede pedirle al agente que use una herramienta, por eso el lote es herramienta aquí.
+ADK_TOOLS = [*TOOLS, process_coverage]
 ACTIONS = {"extract_filing": run_extract_filing, "extract_statements": run_extract_statements, "batch_extract": run_batch}
 
 

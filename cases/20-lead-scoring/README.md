@@ -110,6 +110,8 @@ make samples    # regenera los datos sintéticos
 
 ## Fase 1. MVP (4 semanas)
 
+Los valores secretos se cargan desde archivos que usted crea con un editor (no con `echo` ni en la línea de comandos, para que no queden en el historial ni en la lista de procesos) y que borra al terminar (`shred -u <archivo>`).
+
 ### 1.1 Preparar el CRM (consola, una vez)
 Cree los campos que escribe el agente. Los nombres van en `crm.yaml`; ajústelos si usa otros.
 - **HubSpot:**
@@ -133,7 +135,7 @@ export ECR_URL=$(terraform output -raw ecr_repository_url) BUCKET=$(terraform ou
 cd ../../.. && make build-aws push-aws package-scheduler-aws TAG=v1 && make upload-aws
 cd infra/terraform/aws && terraform apply -var image_tag=v1
 # Credencial del CRM (si crm_provider no es local):
-aws secretsmanager put-secret-value --secret-id $(terraform output -raw crm_secret_arn) --secret-string '<token o JSON>'
+aws secretsmanager put-secret-value --secret-id $(terraform output -raw crm_secret_arn) --secret-string file://crm.txt && shred -u crm.txt
 ```
 Entrene el primer modelo con el agente y publíquelo como dueño del modelo, con su sesión de IAM Identity Center (necesita la política `model_owner_policy_name`):
 ```bash
@@ -154,7 +156,7 @@ cd infra/terraform/gcp && cp terraform.tfvars.example terraform.tfvars   # model
 terraform init && terraform apply
 export BUCKET=$(terraform output -raw bucket_name)
 cd ../../.. && make upload-gcp
-printf '<token o JSON>' | gcloud secrets versions add lead-scoring-dev-crm --data-file=-   # si crm_provider no es local
+gcloud secrets versions add lead-scoring-dev-crm --data-file=crm.txt && shred -u crm.txt   # si crm_provider no es local
 ```
 Consola: Agent Platform > Agent Engine > `lead-scoring-dev` > Playground.
 1. "Entrena un modelo candidato" (herramienta `train_model`).
@@ -172,7 +174,7 @@ export ACR_NAME=$(terraform output -raw acr_login_server | cut -d. -f1)
 cd ../../.. && make build-azure push-azure TAG=v1
 make upload-azure STORAGE_ACCOUNT=$(cd infra/terraform/azure && terraform output -raw storage_account_url | cut -d/ -f3 | cut -d. -f1) CONTAINER=agent-data
 cd infra/terraform/azure && terraform apply -var image_tag=v1
-az keyvault secret set --vault-name $(terraform output -raw key_vault_uri | cut -d/ -f3 | cut -d. -f1) -n lead-crm --value '<token o JSON>'   # si aplica
+az keyvault secret set --vault-name $(terraform output -raw key_vault_uri | cut -d/ -f3 | cut -d. -f1) -n lead-crm --file crm.txt && shred -u crm.txt   # si aplica
 terraform output -json hosted_agent_extra_env   # una --extra-env por variable al registrar el hosted agent
 python ../../../scripts/register_hosted_agent.py --endpoint $(terraform output -raw foundry_project_endpoint) \
   --image $(terraform output -raw acr_login_server)/lead-scoring:v1 --model principal --fast-model rapido \

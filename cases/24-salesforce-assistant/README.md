@@ -121,6 +121,8 @@ make local-cycle   # flujo completo; revise .data/sf/proposals/, .data/sf/audit/
 
 ## Fase 1. MVP (3 semanas)
 
+Los valores secretos se cargan desde archivos que usted crea con un editor (no con `echo` ni en la línea de comandos, para que no queden en el historial ni en la lista de procesos) y que borra al terminar (`shred -u <archivo>`).
+
 ### 1.0 Registro de la aplicación en Entra ID
 1. Portal de Azure > Microsoft Entra ID > Registros de aplicaciones > Nuevo registro. Nombre: `Asistente de ventas`, solo este directorio, sin URI de redirección.
 2. Anote el **Id. de aplicación (cliente)** y el **Id. de directorio (inquilino)**. Manifiesto: `"requestedAccessTokenVersion": 2`.
@@ -139,7 +141,7 @@ export ECR_URL=$(terraform output -raw ecr_repository_url) BUCKET=$(terraform ou
 cd ../../.. && make build-aws push-aws build-gateway-aws push-gateway-aws TAG=v1 && make upload-aws
 cd infra/terraform/aws && terraform apply -var image_tag=v1
 aws secretsmanager put-secret-value --secret-id $(terraform output -raw sf_integration_secret_arn) \
-  --secret-string '{"client_id":"<consumer key de integración>","client_secret":"<consumer secret>"}'
+  --secret-string file://sf-integration.json     # {"client_id":"<consumer key>","client_secret":"<consumer secret>"}; luego shred -u
 terraform output -raw gateway_url
 ```
 - **Consola:** Lambda > `salesforce-assistant-dev-gateway` > Monitor; KMS > llave `salesforce-assistant-dev-tokens` > Política de la llave: la cuenta solo administra; `kms:Encrypt` y `kms:Decrypt` son del rol del gateway, con la condición `kms:EncryptionContextKeys` = `oid`; EventBridge > Scheduler (`sales-dev-hygiene`, `sales-dev-report`).
@@ -160,7 +162,7 @@ export AR_REPO=$(terraform output -raw artifact_registry) BUCKET=$(terraform out
 gcloud auth configure-docker ${AR_REPO%%/*}
 cd ../../.. && make build-gateway-gcp TAG=v1 && make upload-gcp
 cd infra/terraform/gcp && terraform apply -var gateway_image_tag=v1
-printf '%s' '{"client_id":"...","client_secret":"..."}' | gcloud secrets versions add $(terraform output -raw sf_integration_secret) --data-file=-
+gcloud secrets versions add $(terraform output -raw sf_integration_secret) --data-file=sf-integration.json && shred -u sf-integration.json
 terraform output -raw gateway_url
 ```
 - **Consola:**
@@ -178,7 +180,7 @@ cd ../../.. && make build-azure push-azure build-gateway-azure TAG=v1
 make upload-azure STORAGE_ACCOUNT=$(cd infra/terraform/azure && terraform output -raw storage_account_url | cut -d/ -f3 | cut -d. -f1) CONTAINER=agent-data
 cd infra/terraform/azure && terraform apply -var image_tag=v1 -var gateway_image_tag=v1
 az keyvault secret set --vault-name $(terraform output -raw key_vault_uri | cut -d/ -f3 | cut -d. -f1) -n sf-integration \
-  --value '{"client_id":"...","client_secret":"..."}'
+  --file sf-integration.json && shred -u sf-integration.json
 python ../../../scripts/register_hosted_agent.py --endpoint $(terraform output -raw foundry_project_endpoint) \
   --image $(terraform output -raw acr_login_server)/salesforce-assistant:v1 --model principal --fast-model rapido \
   --storage-url $(terraform output -raw storage_account_url) --env dev \

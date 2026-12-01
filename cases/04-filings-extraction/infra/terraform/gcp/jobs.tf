@@ -16,7 +16,7 @@ module "batch" {
   region              = var.region
   reasoning_engine_id = google_vertex_ai_reasoning_engine.agent.id
   service_account     = module.base.agent_service_account
-  message             = "Ejecuta la acción batch_extract: procesa los filings nuevos del universo de cobertura."
+  message             = "Ejecuta process_coverage y devuelve el resultado sin comentarios."
   schedule            = var.batch_schedule
   time_zone           = "America/New_York"
   enabled             = var.batch_enabled

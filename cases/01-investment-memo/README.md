@@ -156,7 +156,11 @@ Alternativa Bicep: `az group create -n rg-investment-memo-dev -l eastus2 && az d
 
 1. **Aislamiento por deal**: un prefijo por deal y política de acceso por prefijo (S3 bucket policy con condiciones por rol, IAM Conditions en Cloud Storage, ACL o contenedores separados en Blob). Para data rooms grandes, reemplace `BM25Index` por la base gestionada (`agentkit.search`: Bedrock Knowledge Bases, Vertex AI Search, Azure AI Search) con un índice o filtro por deal.
 2. **SSO**: AWS con `oidc_discovery_url` en Terraform (autorizador JWT de AgentCore); Google con IAP o Gemini Enterprise; Azure publicando el agente en Teams desde Foundry.
-3. **Datos de mercado**: configure `MARKET_MCP_URL` con el servidor MCP del proveedor licenciado y guarde el token en Secrets Manager, Secret Manager o Key Vault.
+3. **Datos de mercado**: con `market_mcp_url` (Terraform AWS y Google Cloud) o `-c market_mcp_url=...` (CDK), la infraestructura crea el secreto del token sin valor, da lectura solo a la identidad del agente y fija `MARKET_MCP_URL` y `MARKET_MCP_TOKEN_SECRET_ID`. Cargue el token desde un archivo y bórrelo después:
+    - AWS: `aws secretsmanager put-secret-value --secret-id $(terraform output -raw market_secret_arn) --secret-string file://token.txt`
+    - Google Cloud: `gcloud secrets versions add $(terraform output -raw market_secret_id) --data-file=token.txt`
+    - Azure: `az keyvault secret set --vault-name <kv> -n market-mcp-token --file token.txt` (el Key Vault del caso, salida `key_vault_uri`) y registre el hosted agent con `--extra-env MARKET_MCP_URL=<url> --extra-env MARKET_MCP_TOKEN_SECRET_ID=market-mcp-token --extra-env KEY_VAULT_URI=$(terraform output -raw key_vault_uri)`.
+    El token nunca va en una variable de entorno en la nube: `MARKET_MCP_TOKEN` solo se acepta en desarrollo local.
 4. **Escaneados**: los PDFs marcados `needs_ocr` se procesan con `TextractExtractor`, `DocumentAIExtractor` o `DocumentIntelligenceExtractor` de `agentkit.documents`.
 5. **Uso en paralelo**: 3 a 5 deals reales junto al proceso manual. Registre ediciones del analista y conviértalas en nuevos casos del golden set.
 
@@ -202,3 +206,4 @@ En AWS también puede usar la ruta B (autorizador JWT de AgentCore con `oidc_dis
 | AccessDenied al invocar Bedrock | `model_resource_arns` no incluye el perfil o modelo | Agregar el ARN y `terraform apply` |
 | 403 en Foundry | Falta rol Azure AI User en la identidad | Verifique las asignaciones del módulo base |
 | Memo con muchas afirmaciones no verificadas | Documentos escaneados sin OCR | Procesar con el extractor OCR de la nube |
+| `configure MARKET_MCP_TOKEN_SECRET_ID` o 401 del proveedor de mercado | Secreto sin versión o sin permiso | Cargue el token (Fase 2, paso 3); en Azure, `KEY_VAULT_URI` y `MARKET_MCP_TOKEN_SECRET_ID` al registrar |

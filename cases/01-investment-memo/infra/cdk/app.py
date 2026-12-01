@@ -9,6 +9,7 @@ import sys
 from pathlib import Path
 
 import aws_cdk as cdk
+from aws_cdk import aws_secretsmanager as sm
 
 ROOT = Path(__file__).resolve().parents[4]
 sys.path.insert(0, str(ROOT / "platform" / "infra" / "cdk"))
@@ -29,6 +30,15 @@ class InvestmentMemoStack(cdk.Stack):
             model_resource_arns=model_arns,
             environment={"AGENT_MODEL_ID": model_id, "AGENT_FAST_MODEL_ID": fast_model_id},
         )
+        # Datos de mercado (opcional): -c market_mcp_url=https://... crea el secreto del token, sin valor (put-secret-value)
+        if market_url := self.node.try_get_context("market_mcp_url"):
+            token = sm.Secret(self, "MarketToken", secret_name=f"investment-memo/{env_name}/market-mcp-token", encryption_key=base.key,
+                              description="Token del servidor MCP de datos de mercado")
+            token.grant_read(base.runtime.role)
+            cfn = base.runtime.node.default_child
+            cfn.add_property_override("EnvironmentVariables.MARKET_MCP_URL", market_url)
+            cfn.add_property_override("EnvironmentVariables.MARKET_MCP_TOKEN_SECRET_ID", token.secret_arn)
+            cdk.CfnOutput(self, "MarketSecretArn", value=token.secret_arn)
         cdk.CfnOutput(self, "RuntimeArn", value=base.runtime.agent_runtime_arn)
         cdk.CfnOutput(self, "BucketName", value=base.bucket.bucket_name)
 

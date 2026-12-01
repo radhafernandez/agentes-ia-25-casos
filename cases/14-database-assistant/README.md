@@ -152,3 +152,4 @@ Este caso tiene tareas programadas que invocan el runtime con SigV4, así que en
 | Timeout de conexión (AWS) | Subred o grupo de seguridad | El runtime debe estar en las subredes del caso y la base aceptar 5432 desde `agent_security_group_id` |
 | `Cloud SQL IAM user not found` (GCP) | Usuario IAM no creado | `terraform apply` crea `google_sql_user.agent`; en base existente créelo manualmente |
 | `revisión sin consultas` | Falta `pg_stat_statements` o `pg_read_all_stats` | Ejecute `grants.sql` con el administrador |
+| `AGENT_DB es obligatorio en la nube` | Runtime sin `AGENT_DB` | Configure `AGENT_DB` (`aws`, `gcp`, `azure` o `password`) y `DB_*`; la base de ejemplo solo corre en local |

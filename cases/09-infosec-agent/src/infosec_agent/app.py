@@ -39,7 +39,7 @@ from .schemas import Alert, IncidentAnalysis, Vulnerability
 
 AGENT_NAME = "infosec-agent"
 DESCRIPTION = "Triage de alertas de seguridad multinube, correlación en incidentes, runbooks y priorización de vulnerabilidades."
-APPROVAL_REQUIRED = {"propose_containment"}
+APPROVAL_REQUIRED: set[str] = set()  # propose_containment solo muestra; aprueba el líder con scripts/soc_lead.py
 INSTRUCTIONS = prompts.load(__file__, "chat")
 _INC = re.compile(r"^INC-[0-9a-f]{10}$")
 KEV_URL = "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json"
@@ -269,8 +269,27 @@ def propose_containment(incident_id: str) -> str:
     return json.dumps({"incident": incident_id, "pending_approval": IncidentAnalysis.model_validate(an).model_dump()["proposed_actions"]}, ensure_ascii=False)
 
 
+def triage_alerts(hours: int = 48) -> str:
+    """Ingresa las alertas nuevas, las correlaciona en incidentes y prepara el análisis (no ejecuta contención).
+
+    Args:
+        hours: ventana de alertas en horas (1 a 168).
+    """
+    return json.dumps(run_triage({"hours": max(1, min(int(hours), 168))}), ensure_ascii=False, default=str)
+
+
+def vulnerability_report(refresh: bool = True) -> str:
+    """Prioriza vulnerabilidades con KEV y EPSS; con refresh actualiza antes esas fuentes.
+
+    Args:
+        refresh: descargar KEV y EPSS vigentes antes de priorizar.
+    """
+    return json.dumps(run_vulns({"refresh": bool(refresh)}), ensure_ascii=False, default=str)
+
+
 TOOLS = [list_incidents, get_incident, lookup_ioc, search_runbooks, propose_containment]
-ADK_TOOLS = TOOLS
+# Google Cloud: Cloud Scheduler solo puede pedirle al agente que use una herramienta, por eso los lotes son herramientas aquí.
+ADK_TOOLS = [*TOOLS, triage_alerts, vulnerability_report]
 ACTIONS = {"triage": run_triage, "vulns": run_vulns, "refresh_feeds": run_refresh_feeds}
 
 

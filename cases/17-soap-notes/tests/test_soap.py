@@ -94,3 +94,22 @@ def test_process_generates_new_notes(store):
     out = app.run_process({}, store, make_llm())
     assert [n["encounter_id"] for n in out["notes"]] == ["e-001", "e-002"] and all(n["status"] == "pendiente_firma" for n in out["notes"])
     assert app.run_process({}, store, make_llm())["notes"] == []
+
+
+def test_signing_is_not_an_agent_action_and_uses_mapped_identity(store, monkeypatch):
+    import importlib.util
+    from pathlib import Path
+
+    assert "sign_note" not in app.ACTIONS and app.run_sign not in app.ACTIONS.values()
+    assert "run_sign" not in {t.__name__ for t in app.TOOLS + app.ADK_TOOLS}
+    gen(store, "e-001")
+    spec = importlib.util.spec_from_file_location("clinician", Path(__file__).resolve().parents[1] / "scripts" / "clinician.py")
+    clinician = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(clinician)
+    monkeypatch.setenv("AGENT_CLOUD", "local")
+    monkeypatch.setattr("agentkit.storage.get_store", lambda: store)
+    with pytest.raises(PermissionError):  # identidad fuera del mapa de profesionales
+        clinician.main(["sign", "--encounter", "e-001", "--approver", "otra.persona@clinica.example"])
+    assert clinician.main(["sign", "--encounter", "e-001", "--approver", "dra.medina@clinica.example"]) == 0
+    signed = json.loads(store.get("soap/notes/e-001/firmado.json"))
+    assert signed["physician_id"] == "dr-medina" and signed["signed_by"] == "dra.medina@clinica.example"

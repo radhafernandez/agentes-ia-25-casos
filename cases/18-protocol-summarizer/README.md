@@ -119,3 +119,4 @@ Este caso tiene tareas programadas que invocan el runtime con SigV4, así que en
 | `requiere aprobación del comité de ética` | `prescreen_approved` en false | Registre la aprobación y su referencia en `study.yaml` |
 | `precalificación no configurada` | Sin almacén FHIR | Configure el almacén de la HCE (solo lectura) |
 | El diferencial no aparece | Falta `previous` en `meta.json` o la versión anterior sin procesar | Complete `meta.json`; `check_new_versions` procesa en orden |
+| `FHIR_SOURCE es obligatorio en la nube` | Runtime sin `FHIR_SOURCE` | Use `disabled` si no hay HCE, o `aws`, `gcp` o `azure` con `FHIR_BASE_URL` |

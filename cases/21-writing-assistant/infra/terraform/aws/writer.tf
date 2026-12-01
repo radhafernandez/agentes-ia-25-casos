@@ -1,5 +1,5 @@
 # Caso 21 en AWS: modelo revisor, destino de publicación, secreto de WordPress (sin valor en el estado) y rol de editor.
-# Valor del secreto: aws secretsmanager put-secret-value --secret-id <arn> --secret-string '{"url":"https://...","user":"...","app_password":"..."}'
+# Valor del secreto: aws secretsmanager put-secret-value --secret-id <arn> --secret-string file://<archivo>   (contenido: {"url":"https://...","user":"...","app_password":"..."})
 
 variable "review_model_id" {
   description = "Perfil de inferencia del verificador de hechos: un modelo distinto del redactor (vacío: el modelo rápido)"

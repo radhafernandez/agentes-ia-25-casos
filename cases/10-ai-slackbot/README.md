@@ -52,6 +52,8 @@ make eval
 
 ## Fase 1. MVP por nube (1 a 2 semanas)
 
+Los valores secretos se cargan desde archivos que usted crea con un editor (no con `echo` ni en la línea de comandos, para que no queden en el historial ni en la lista de procesos) y que borra al terminar (`shred -u <archivo>`).
+
 ### Paso común: crear la app de Slack
 1. https://api.slack.com/apps > Create New App > From a manifest > elija el espacio de trabajo > pegue `slack-manifest.yaml` (con una URL provisional; se actualiza después del despliegue).
 2. OAuth & Permissions > Install to Workspace. Copie el **Bot User OAuth Token** (`xoxb-...`).
@@ -65,7 +67,7 @@ export ECR_URL=$(terraform output -raw ecr_repository_url)
 cd ../../.. && make build-aws push-aws TAG=v1 && make build-gateway-aws push-gateway-aws TAG=v1
 cd infra/terraform/aws && terraform apply -var image_tag=v1
 aws secretsmanager put-secret-value --secret-id $(terraform output -raw slack_secret_arn) \
-  --secret-string '{"bot_token":"xoxb-...","signing_secret":"..."}'
+  --secret-string file://slack.json     # {"bot_token":"xoxb-...","signing_secret":"..."}; luego shred -u slack.json
 aws s3 cp ../../../sample_data/slackbot s3://$(terraform output -raw bucket_name)/slackbot --recursive
 terraform output -raw slack_events_url
 ```
@@ -76,8 +78,8 @@ Alternativa CDK: `cd infra/cdk && cdk deploy -c env=dev -c model_id=<perfil> -c 
 ```bash
 cd infra/terraform/gcp && cp terraform.tfvars.example terraform.tfvars && terraform init
 terraform apply -target=module.base -target=google_secret_manager_secret.slack
-printf 'xoxb-...' | gcloud secrets versions add ai-slackbot-dev-slack-bot-token --data-file=-
-printf 'SIGNING_SECRET' | gcloud secrets versions add ai-slackbot-dev-slack-signing-secret --data-file=-
+gcloud secrets versions add ai-slackbot-dev-slack-bot-token --data-file=slack-bot-token.txt
+gcloud secrets versions add ai-slackbot-dev-slack-signing-secret --data-file=slack-signing-secret.txt && shred -u slack-*.txt
 export AR_REPO=$(terraform output -raw artifact_registry 2>/dev/null || terraform state show module.base.google_artifact_registry_repository.agent | grep -m1 name)
 gcloud auth configure-docker ${AR_REPO%%/*}
 cd ../../.. && make package-gcp && make build-gateway-gcp TAG=v1
@@ -92,8 +94,8 @@ Configure la URL en la app de Slack como en AWS. Logs en Cloud Run > ai-slackbot
 cd infra/terraform/azure && cp terraform.tfvars.example terraform.tfvars && terraform init
 terraform apply -target=module.base -target=azurerm_container_registry.acr
 KV=$(terraform output -raw key_vault_uri | cut -d/ -f3 | cut -d. -f1)
-az keyvault secret set --vault-name $KV -n slack-bot-token --value 'xoxb-...'
-az keyvault secret set --vault-name $KV -n slack-signing-secret --value 'SIGNING_SECRET'
+az keyvault secret set --vault-name $KV -n slack-bot-token --file slack-bot-token.txt
+az keyvault secret set --vault-name $KV -n slack-signing-secret --file slack-signing-secret.txt && shred -u slack-*.txt
 export ACR_NAME=$(terraform output -raw acr_login_server | cut -d. -f1)
 cd ../../.. && make build-azure push-azure TAG=v1 && make build-gateway-azure TAG=v1
 cd infra/terraform/azure && terraform apply -var gateway_image_tag=v1

@@ -20,7 +20,7 @@ resource "google_cloud_scheduler_job" "scan" {
     headers     = { "Content-Type" = "application/json" }
     body = base64encode(jsonencode({
       class_method = "stream_query"
-      input        = { user_id = "scheduler", message = "Ejecuta scan_coverage: revisa nuevos resultados de la cobertura y analízalos." }
+      input        = { user_id = "scheduler", message = "Ejecuta run_coverage_scan y devuelve el resultado sin comentarios." }
     }))
     oauth_token {
       service_account_email = module.base.agent_service_account

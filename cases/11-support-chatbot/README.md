@@ -65,6 +65,8 @@ make run-gateway-local     # abra http://127.0.0.1:8080/widget (con AGENT_CLOUD=
 
 ## Fase 1. MVP por nube (2 semanas)
 
+Los valores secretos se cargan desde archivos que usted crea con un editor (no con `echo` ni en la línea de comandos, para que no queden en el historial ni en la lista de procesos) y que borra al terminar (`shred -u <archivo>`).
+
 Los pasos de modelos y credenciales son los del caso 1. El gateway sigue el mismo patrón del caso 10.
 
 ### AWS
@@ -75,7 +77,7 @@ export ECR_URL=$(terraform output -raw ecr_repository_url)
 cd ../../.. && make build-aws push-aws TAG=v1 && make build-gateway-aws push-gateway-aws TAG=v1 && make package-scheduler-aws
 cd infra/terraform/aws && terraform apply -var image_tag=v1
 aws secretsmanager put-secret-value --secret-id $(terraform output -raw app_secret_arn) \
-  --secret-string '{"jwt_secret":"<32+ caracteres>","backend_api_key":"<clave>"}'
+  --secret-string file://app.json     # {"jwt_secret":"<32+ caracteres>","backend_api_key":"<clave>"}; luego shred -u app.json
 aws s3 cp ../../../sample_data/support s3://$(terraform output -raw bucket_name)/support --recursive
 open "$(terraform output -raw chat_url)/widget"
 ```
@@ -85,8 +87,8 @@ Producción: distribución de CloudFront con la URL de función como origen, AWS
 ```bash
 cd infra/terraform/gcp && cp terraform.tfvars.example terraform.tfvars && terraform init
 terraform apply -target=module.base -target=google_secret_manager_secret.app
-printf '<32+ caracteres>' | gcloud secrets versions add support-chatbot-dev-jwt-secret --data-file=-
-printf '<clave o vacío>' | gcloud secrets versions add support-chatbot-dev-backend-api-key --data-file=-
+gcloud secrets versions add support-chatbot-dev-jwt-secret --data-file=jwt-secret.txt              # 32 caracteres o más
+gcloud secrets versions add support-chatbot-dev-backend-api-key --data-file=backend-api-key.txt && shred -u jwt-secret.txt backend-api-key.txt
 export AR_REPO=<salida artifact_registry del módulo base>
 cd ../../.. && make package-gcp && make build-gateway-gcp TAG=v1
 cd infra/terraform/gcp && terraform apply -var gateway_image_tag=v1
@@ -99,8 +101,8 @@ Producción: balanceador HTTPS externo con NEG serverless y política de Cloud A
 cd infra/terraform/azure && cp terraform.tfvars.example terraform.tfvars && terraform init
 terraform apply -target=module.base -target=azurerm_container_registry.acr
 KV=$(terraform output -raw key_vault_uri | cut -d/ -f3 | cut -d. -f1)
-az keyvault secret set --vault-name $KV -n jwt-secret --value '<32+ caracteres>'
-az keyvault secret set --vault-name $KV -n backend-api-key --value '<clave o vacío>'
+az keyvault secret set --vault-name $KV -n jwt-secret --file jwt-secret.txt
+az keyvault secret set --vault-name $KV -n backend-api-key --file backend-api-key.txt && shred -u jwt-secret.txt backend-api-key.txt
 export ACR_NAME=$(terraform output -raw acr_login_server | cut -d. -f1)
 cd ../../.. && make build-azure push-azure TAG=v1 && make build-gateway-azure TAG=v1
 cd infra/terraform/azure && terraform apply -var gateway_image_tag=v1

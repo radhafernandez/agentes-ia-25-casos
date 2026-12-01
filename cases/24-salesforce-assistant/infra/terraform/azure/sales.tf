@@ -1,7 +1,7 @@
 # Caso 24 en Azure: datos de Salesforce, llave RSA de Key Vault para envolver la bóveda de tokens (solo la identidad
 # del gateway), secretos cargados con la CLI y tareas programadas (Container Apps Jobs) con el usuario de integración.
-# Valores: az keyvault secret set --vault-name <kv> -n sf-integration --value '{"client_id":"...","client_secret":"..."}'
-#          az keyvault secret set --vault-name <kv> -n sf-user-app --value '<secreto>'   (opcional)
+# Valores: az keyvault secret set --vault-name <kv> -n sf-integration --file <archivo>   (contenido: {"client_id":"...","client_secret":"..."})
+#          az keyvault secret set --vault-name <kv> -n sf-user-app --file <archivo>   (opcional)   (contenido: <secreto>)
 
 variable "sf_login_url" {
   type = string

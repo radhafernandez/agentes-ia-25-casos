@@ -60,6 +60,15 @@ class InfosecAgentStack(cdk.Stack):
         pkg = Path(__file__).resolve().parents[2] / "build" / "scheduler"
         add_schedule(self, "Triage", base, payload={"action": "triage", "hours": 48}, cron="rate(1 hour)", package_dir=pkg)
         add_schedule(self, "Vulns", base, payload={"action": "vulns", "refresh": True}, cron="cron(0 10 * * ? *)", package_dir=pkg)
+        # Líder del SOC: aprueba o rechaza la contención con scripts/soc_lead.py y su identidad (el agente no puede)
+        lead = iam.ManagedPolicy(self, "SocLeadPolicy", managed_policy_name=f"infosec-agent-{env_name}-soc-lead", statements=[
+            iam.PolicyStatement(sid="ReadIncidents", actions=["s3:GetObject"], resources=[base.bucket.arn_for_objects("security/incidents/*")]),
+            iam.PolicyStatement(sid="ListIncidents", actions=["s3:ListBucket"], resources=[base.bucket.bucket_arn],
+                                conditions={"StringLike": {"s3:prefix": ["security/incidents/*"]}}),
+            iam.PolicyStatement(sid="Decide", actions=["s3:PutObject"], resources=[base.bucket.arn_for_objects("security/incidents/*/aprobacion.json")]),
+            iam.PolicyStatement(sid="Kms", actions=["kms:Decrypt", "kms:GenerateDataKey"], resources=[base.key.key_arn]),
+        ])
+        cdk.CfnOutput(self, "SocLeadPolicyName", value=lead.managed_policy_name)
         cdk.CfnOutput(self, "RuntimeArn", value=base.runtime.agent_runtime_arn)
         cdk.CfnOutput(self, "BucketName", value=base.bucket.bucket_name)
 

@@ -1,5 +1,5 @@
 # Caso 21 en Google Cloud: modelo revisor, secreto de WordPress (sin valor en el estado) y rol de editor.
-# Valor del secreto: printf '{"url":"https://...","user":"...","app_password":"..."}' | gcloud secrets versions add writing-assistant-<env>-wordpress --data-file=-
+# Valor del secreto: gcloud secrets versions add writing-assistant-<env>-wordpress --data-file=<archivo>   (contenido: {"url":"https://...","user":"...","app_password":"..."})
 # El runtime no recibe el secreto: publicar lo hace el editor (scripts/editor.py) con su identidad federada.
 
 variable "review_model_id" {

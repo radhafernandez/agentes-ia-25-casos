@@ -40,14 +40,15 @@ resource "aws_bedrockagentcore_agent_runtime" "memo" {
   }
 
   environment_variables = {
-    AGENT_CLOUD               = "aws"
-    AGENT_ENV                 = var.env
-    AGENT_MODEL_ID            = var.model_id
-    AGENT_FAST_MODEL_ID       = var.fast_model_id
-    AGENT_BUCKET              = module.base.bucket_name
-    BEDROCK_GUARDRAIL_ID      = module.base.guardrail_id
-    BEDROCK_GUARDRAIL_VERSION = module.base.guardrail_version
-    MARKET_MCP_URL            = var.market_mcp_url
+    AGENT_CLOUD                = "aws"
+    AGENT_ENV                  = var.env
+    AGENT_MODEL_ID             = var.model_id
+    AGENT_FAST_MODEL_ID        = var.fast_model_id
+    AGENT_BUCKET               = module.base.bucket_name
+    BEDROCK_GUARDRAIL_ID       = module.base.guardrail_id
+    BEDROCK_GUARDRAIL_VERSION  = module.base.guardrail_version
+    MARKET_MCP_URL             = var.market_mcp_url
+    MARKET_MCP_TOKEN_SECRET_ID = try(aws_secretsmanager_secret.market[0].arn, "")
   }
 
   network_configuration {

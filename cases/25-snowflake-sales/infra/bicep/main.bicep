@@ -5,7 +5,7 @@
 //   az group create -n rg-snowflake-sales-dev -l eastus2
 //   az deployment group create -g rg-snowflake-sales-dev -f main.bicep -p main.bicepparam
 // Después: usuario de servicio de Snowflake con las salidas agentIdentityPrincipalId y foundryPrincipalId (README).
-// Secreto: az keyvault secret set --vault-name <gatewayVaultName> -n teams-webhooks --value '{"ventas-metro":"https://..."}'
+// Secreto: az keyvault secret set --vault-name <gatewayVaultName> -n teams-webhooks --file <archivo>   (contenido: {"ventas-metro":"https://..."})
 
 @allowed(['dev', 'staging', 'prod'])
 param env string = 'dev'

@@ -71,7 +71,7 @@ resource agentSpeech 'Microsoft.Authorization/roleAssignments@2022-04-01' = {
 }
 
 resource caseStorage 'Microsoft.Storage/storageAccounts@2023-05-01' existing = {
-  name: 'st${take(replace('call-center-qa-${env}', '-', ''), 18)}' // mismo nombre que agent-base.bicep
+  name: 'st${take(replace('call-center-qa', '-', ''), 14)}${take(env, 1)}${take(uniqueString(resourceGroup().id), 6)}' // mismo nombre que agent-base.bicep (nombre compacto y sufijo)
 }
 
 resource agentDelegator 'Microsoft.Authorization/roleAssignments@2022-04-01' = {

@@ -8,7 +8,7 @@ module "weekly_report" {
   region              = var.region
   reasoning_engine_id = google_vertex_ai_reasoning_engine.agent.id
   service_account     = module.base.agent_service_account
-  message             = "Ejecuta la acción report para el curso ${var.report_course_id}."
+  message             = "Ejecuta progress_report con course_id=${var.report_course_id} y devuelve el resultado sin comentarios."
   schedule            = "0 7 * * 1"
   time_zone           = "America/Santo_Domingo"
 }

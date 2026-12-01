@@ -118,3 +118,37 @@ def test_scope_enforced(store):
 
 def test_readability():
     assert fernandez_huerta("Su prueba salió baja. Su médico la revisará con usted.") > 70
+
+
+def _clinician():
+    import importlib.util
+    from pathlib import Path
+
+    spec = importlib.util.spec_from_file_location("clinician", Path(__file__).resolve().parents[1] / "scripts" / "clinician.py")
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    return mod
+
+
+def test_signing_is_not_an_agent_action_and_uses_mapped_identity(store, monkeypatch):
+    assert not {"sign_report", "confirm_labs"} & set(app.ACTIONS)
+    assert not {app.run_sign, app.run_confirm_labs} & set(app.ACTIONS.values())
+    assert not {"run_sign", "run_confirm_labs"} & {t.__name__ for t in app.TOOLS + app.ADK_TOOLS}
+    out = app.run_generate({"patient_id": "p-002", "report_type": "pre_visit"}, store, make_llm())
+    clinician = _clinician()
+    monkeypatch.setenv("AGENT_CLOUD", "local")
+    monkeypatch.setattr("agentkit.storage.get_store", lambda: store)
+    with pytest.raises(PermissionError):  # identidad fuera del mapa de profesionales
+        clinician.main(["sign", "--patient", "p-002", "--report", out["report_id"], "--approver", "otra.persona@clinica.example"])
+    assert clinician.main(["sign", "--patient", "p-002", "--report", out["report_id"], "--approver", "dra.medina@clinica.example"]) == 0
+    signed = json.loads(store.get(f"reports/p-002/{out['report_id']}/firmado.json"))
+    assert signed["physician_id"] == "dr-medina" and signed["signed_by"] == "dra.medina@clinica.example"
+
+
+def test_fhir_sample_data_never_used_in_the_cloud(store, monkeypatch):
+    from report_agent.fhir import get_client
+
+    monkeypatch.setenv("AGENT_CLOUD", "aws")
+    monkeypatch.delenv("FHIR_SOURCE", raising=False)
+    with pytest.raises(RuntimeError):
+        get_client(store)

@@ -1,7 +1,7 @@
 # Caso 23 en AWS: Amazon Transcribe con diarización, vocabulario personalizado opcional, tareas programadas
 # (procesamiento cada 15 minutos y reporte mensual), secreto de WordPress (lo lee solo el editor) y rol de editor.
 # Antes del apply completo: make package-scheduler-aws
-# Valor del secreto: aws secretsmanager put-secret-value --secret-id <arn> --secret-string '{"url":"https://...","user":"...","app_password":"..."}'
+# Valor del secreto: aws secretsmanager put-secret-value --secret-id <arn> --secret-string file://<archivo>   (contenido: {"url":"https://...","user":"...","app_password":"..."})
 
 variable "review_model_id" {
   description = "Perfil de inferencia del revisor de fidelidad: un modelo distinto del redactor (vacío: el modelo rápido)"

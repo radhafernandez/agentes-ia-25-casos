@@ -17,6 +17,8 @@ Asistente para el centro de operaciones de seguridad (SOC) de bancos, asegurador
 | `src/infosec_agent/pipeline.py` | Lectura de registros (JSONL, arreglos y JSON concatenado de Firehose) y análisis con validación de citas y acciones |
 | `src/infosec_agent/app.py` | Acciones `triage`, `vulns`, `refresh_feeds`; lectura de Log Analytics en Azure; herramientas del chat |
 | `src/infosec_agent/render.py` | Reporte de incidente (Word) y tablero de triage y vulnerabilidades (Excel) |
+| `scripts/soc_lead.py` | Pendientes, detalle y decisión del líder del SOC (aprobar o rechazar la contención) con su identidad |
+| `infra/terraform/*/soc_lead.tf` | Permiso del líder del SOC: leer incidentes y escribir solo la decisión |
 | `prompts/` | `incident`, `chat` |
 | `sample_data/` | Un día de hallazgos de las cuatro fuentes, inventario, IOC, reglas ATT&CK, tres runbooks, escaneo y fuentes KEV/EPSS |
 | `infra/terraform/*/ingest.tf` | Canalización de hallazgos nativos de cada nube hacia el almacenamiento del caso |
@@ -41,7 +43,7 @@ security/reports/<fecha>/          triage.xlsx, vulnerabilidades.xlsx
 cd cases/09-infosec-agent
 python -m venv .venv && source .venv/bin/activate
 pip install -e "../../platform/agentkit[dev]" -e .
-make test     # 7 pruebas: correlación, acciones válidas, inyección, adaptadores, prioridad
+make test     # 8 pruebas: correlación, acciones válidas, inyección, adaptadores, prioridad, decisión del líder con identidad
 make eval
 ```
 
@@ -106,6 +108,19 @@ cd ../../.. && python scripts/register_hosted_agent.py --endpoint $(terraform -c
 ### FortiGate u otros firewalls
 Envíe los registros de amenazas por syslog a su colector (Fluent Bit, Vector o el agente de su SIEM) en formato JSON y escríbalos en `security/alerts/raw/fortigate/`. Para otras marcas, agregue un adaptador en `normalize.py`.
 
+### Decisión del líder del SOC (las tres nubes)
+
+El agente propone la contención y nunca la ejecuta. El líder la aprueba o rechaza con su propia sesión (`aws sso login`, `gcloud auth login` o `az login`) y la política o el rol `soc_lead_*`:
+```bash
+export AGENT_CLOUD=aws AGENT_BUCKET=$(terraform -chdir=infra/terraform/aws output -raw bucket_name)
+# Google Cloud: AGENT_CLOUD=gcp AGENT_BUCKET=... GOOGLE_CLOUD_PROJECT=...   Azure: AGENT_CLOUD=azure AZURE_STORAGE_ACCOUNT_URL=... AGENT_CONTAINER=agent-data
+python scripts/soc_lead.py pending
+python scripts/soc_lead.py show --incident INC-0123456789
+python scripts/soc_lead.py approve --incident INC-0123456789 --comment "aislar solo WS-FIN-07"
+python scripts/soc_lead.py reject --incident INC-0123456789 --comment "falso positivo: escaneo autorizado"
+```
+La decisión queda en `security/incidents/<id>/aprobacion.json` con la identidad real (`decided_by`) y no se puede reescribir. Si llegan alertas nuevas al incidente, el triage genera una solicitud nueva que se vuelve a decidir.
+
 **Criterio de salida del MVP**: severidad igual a la del SOC en al menos 90 % de los incidentes del golden set, cero acciones fuera de las entidades del incidente, pasos citados al runbook en al menos 90 % de incidentes altos y críticos, tiempo de triage por incidente menor a 2 minutos.
 
 ## Fase 2. Piloto (4 a 6 semanas, en paralelo al SOC)
@@ -117,7 +132,7 @@ Envíe los registros de amenazas por syslog a su colector (Fluent Bit, Vector o 
 
 ## Fase 3. Producción
 
-- [ ] Ejecución de acciones aprobadas con SOAR (Step Functions, Workflows o Logic Apps): la aprobación en `aprobacion.json` dispara el playbook; el agente nunca tiene permisos para ejecutar contención.
+- [ ] Ejecución de acciones aprobadas con SOAR (Step Functions, Workflows o Logic Apps): un evento de escritura en `security/incidents/*/aprobacion.json` con `decision = approved` dispara el playbook, que ejecuta solo las acciones listadas y registra el resultado; el agente nunca tiene permisos para ejecutar contención.
 - [ ] Tickets en ServiceNow o Jira desde `open_ticket` aprobado.
 - [ ] Notificación inmediata de incidentes críticos al canal de guardia.
 - [ ] Retención: alertas y reportes según la política de evidencia (12 meses o lo que exija el regulador; en banca, revise los requisitos de ciberseguridad de la Superintendencia de Bancos).
@@ -146,6 +161,8 @@ Las personas entran con su cuenta de Microsoft Entra ID en las tres nubes y se a
 
 Este caso tiene tareas programadas que invocan el runtime con SigV4, así que en AWS solo admite la ruta A (Terraform y CDK impiden activar el autorizador JWT).
 
+Líderes del SOC (deciden la contención con `scripts/soc_lead.py`): AWS `soc_lead_policy_name`; Google Cloud `soc_lead_members`; Azure `soc_lead_group_object_ids` (Bicep: `socLeadGroupObjectIds`).
+
 ## Runbook del agente
 
 | Síntoma | Causa | Solución |
@@ -154,3 +171,5 @@ Este caso tiene tareas programadas que invocan el runtime con SigV4, así que en
 | Error de permisos en Pub/Sub a Cloud Storage | Falta rol o acceso a la clave CMEK | Revise `pubsub_writer` y `pubsub` en `ingest.tf` |
 | `LogsQueryError` en Azure | Falta rol de lectura en el espacio | Asigne Log Analytics Reader a la identidad del agente |
 | Incidentes duplicados tras redeploy | Se borró `security/state/processed.json` | Restaure el archivo o limpie incidentes del día |
+| `La solicitud ya fue decidida` | Segunda decisión sobre la misma solicitud | Es intencional; espere la solicitud nueva del próximo triage |
+| `AccessDenied` en `soc_lead.py` | Falta el permiso del líder | Asigne `soc_lead_policy_name`, `soc_lead_members` o `soc_lead_group_object_ids` |

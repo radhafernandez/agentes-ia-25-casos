@@ -52,6 +52,15 @@ class PatientReportsStack(cdk.Stack):
         pkg = Path(__file__).resolve().parents[2] / "build" / "scheduler"
         add_schedule(self, "Previsit", base, payload={"action": "previsit_batch", "practitioner_ids": practitioners},
                      cron="cron(0 23 * * ? *)", package_dir=pkg)
+        # Rol clínico: el médico usa scripts/clinician.py con su identidad para firmar o rechazar reportes y confirmar laboratorios (no es acción del agente)
+        clinician = iam.ManagedPolicy(self, "ClinicianPolicy", managed_policy_name=f"patient-reports-{env_name}-clinician", statements=[
+            iam.PolicyStatement(sid="ReadCase", actions=["s3:GetObject"], resources=[base.bucket.arn_for_objects("reports/*"), base.bucket.arn_for_objects("config/profesionales.json")]),
+            iam.PolicyStatement(sid="ListCase", actions=["s3:ListBucket"], resources=[base.bucket.bucket_arn], conditions={"StringLike": {"s3:prefix": ["reports/*"]}}),
+            iam.PolicyStatement(sid="WriteDecisions", actions=["s3:PutObject"], resources=[base.bucket.arn_for_objects('reports/*')]),
+            iam.PolicyStatement(sid="Kms", actions=["kms:Decrypt", "kms:GenerateDataKey"], resources=[base.key.key_arn]),
+            iam.PolicyStatement(sid="FhirWrite", actions=["healthlake:ReadResource", "healthlake:CreateResource"], resources=[store.attr_datastore_arn]),
+        ])
+        cdk.CfnOutput(self, "ClinicianPolicyName", value=clinician.managed_policy_name)
         cdk.CfnOutput(self, "RuntimeArn", value=base.runtime.agent_runtime_arn)
         cdk.CfnOutput(self, "BucketName", value=base.bucket.bucket_name)
         cdk.CfnOutput(self, "FhirBaseUrl", value=store.attr_datastore_endpoint)

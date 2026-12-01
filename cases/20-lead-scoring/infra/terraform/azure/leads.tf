@@ -1,7 +1,7 @@
 # Caso 20 en Azure: variables del agente y tareas en Container Apps Jobs con la identidad administrada del agente.
 # Secretos en el Key Vault del caso, creados con la CLI para que su valor no quede en el estado de Terraform:
-#   az keyvault secret set --vault-name <kv> -n lead-crm --value '<token o JSON>'
-#   az keyvault secret set --vault-name <kv> -n lead-enrichment --value '<llave>'
+#   az keyvault secret set --vault-name <kv> -n lead-crm --file <archivo>   (contenido: <token o JSON>)
+#   az keyvault secret set --vault-name <kv> -n lead-enrichment --file <archivo>   (contenido: <llave>)
 # La identidad del agente ya tiene Key Vault Secrets User en ese Key Vault (módulo base).
 # Dynamics 365: sin secreto, con la identidad administrada registrada como usuario de aplicación en Dataverse (README).
 

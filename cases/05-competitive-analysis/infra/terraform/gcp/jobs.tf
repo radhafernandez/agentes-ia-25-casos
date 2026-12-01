@@ -8,7 +8,7 @@ module "scan" {
   region              = var.region
   reasoning_engine_id = google_vertex_ai_reasoning_engine.agent.id
   service_account     = module.base.agent_service_account
-  message             = "Ejecuta la acción scan: revisa las fuentes de todos los competidores."
+  message             = "Ejecuta scan_competitors y devuelve el resultado sin comentarios."
   schedule            = "0 6 * * *"
   time_zone           = var.timezone
 }
@@ -21,7 +21,7 @@ module "digest" {
   region              = var.region
   reasoning_engine_id = google_vertex_ai_reasoning_engine.agent.id
   service_account     = module.base.agent_service_account
-  message             = "Ejecuta la acción digest de los últimos 7 días."
+  message             = "Ejecuta weekly_digest con days=7 y devuelve el resultado sin comentarios."
   schedule            = "30 7 * * 1"
   time_zone           = var.timezone
 }

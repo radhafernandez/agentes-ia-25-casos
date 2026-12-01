@@ -235,6 +235,8 @@ def get_executor() -> Executor:
     timeout = int(os.environ.get("DB_STATEMENT_TIMEOUT_MS", "15000"))
     db = os.environ.get("DB_NAME", "distribuidora")
     if mode == "duckdb":
+        if os.environ.get("AGENT_CLOUD", "local") != "local":
+            raise RuntimeError("AGENT_DB es obligatorio en la nube (aws, gcp, azure o password): la base de ejemplo solo se usa en local")
         root = Path(os.environ.get("DB_SAMPLE_DIR", Path(__file__).resolve().parents[2] / "sample_data" / "db"))
         return DuckDBExecutor([root / "schema.sql", root / "seed.sql"], db)
     if mode == "password":

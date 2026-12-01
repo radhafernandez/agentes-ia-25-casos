@@ -1,6 +1,6 @@
-project_id    = "<proyecto>"
-region        = "us-central1"
-env           = "dev"
+project_id = "<proyecto>"
+region     = "us-central1"
+env        = "dev"
 # IDs vigentes en Agent Platform > Model Garden
 model_id      = "<modelo-principal>"
 fast_model_id = "<modelo-rapido>"
@@ -9,3 +9,5 @@ fast_model_id = "<modelo-rapido>"
 # invoker_members       = ["principalSet://iam.googleapis.com/locations/global/workforcePools/<pool>/group/<id-grupo-entra>"]
 # invoker_read_prefixes = ["<prefijo-de-salidas>/"]
 # model_location = "global"   # solo si el modelo elegido se ofrece en el endpoint global
+
+# market_mcp_url = "https://mcp.proveedor.example/mcp"   # datos de mercado: crea el secreto del token (Fase 2)

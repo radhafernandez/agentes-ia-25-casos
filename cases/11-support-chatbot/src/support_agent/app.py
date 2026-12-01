@@ -129,8 +129,18 @@ def help_center(question: str, language: str = "es") -> str:
     return json.dumps({"answer": ans.answer if ans.found else None, "sources": sources}, ensure_ascii=False)
 
 
+def daily_report(yesterday: bool = True) -> str:
+    """Genera los indicadores del día (contención, traspasos, preguntas sin respuesta y CSAT); por defecto, de ayer.
+
+    Args:
+        yesterday: true para el día anterior, false para hoy.
+    """
+    return json.dumps(report({"yesterday": bool(yesterday)}), ensure_ascii=False, default=str)
+
+
 TOOLS = [help_center]
-ADK_TOOLS = TOOLS
+# Google Cloud: Cloud Scheduler solo puede pedirle al agente que use una herramienta, por eso el reporte es herramienta aquí.
+ADK_TOOLS = [*TOOLS, daily_report]
 ACTIONS = {"chat": chat, "csat": csat, "report": report}
 
 

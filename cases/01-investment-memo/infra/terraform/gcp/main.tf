@@ -83,6 +83,14 @@ resource "google_vertex_ai_reasoning_engine" "memo" {
         name  = "AGENT_MODEL_LOCATION" # GOOGLE_CLOUD_LOCATION la reserva Agent Engine
         value = var.model_location == "" ? var.region : var.model_location
       }
+      env {
+        name  = "MARKET_MCP_URL"
+        value = var.market_mcp_url
+      }
+      env {
+        name  = "MARKET_MCP_TOKEN_SECRET_ID"
+        value = var.market_mcp_url == "" ? "" : google_secret_manager_secret.market[0].secret_id
+      }
     }
   }
 }

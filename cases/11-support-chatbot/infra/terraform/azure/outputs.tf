@@ -4,3 +4,4 @@ output "storage_container" { value = module.base.storage_container }
 output "acr_login_server" { value = azurerm_container_registry.acr.login_server }
 output "agent_identity_client_id" { value = module.base.agent_identity_client_id }
 output "resource_group" { value = module.base.resource_group_name }
+output "key_vault_uri" { value = module.base.key_vault_uri }

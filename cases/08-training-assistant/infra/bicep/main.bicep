@@ -79,6 +79,8 @@ output acrLoginServer string = acr.properties.loginServer
 param invokerGroupObjectIds array = []
 @description('Prefijos del contenedor que esos grupos pueden leer; vacío: solo usar el agente')
 param invokerReadPrefixes array = []
+@description('Grupos de Entra ID dueños del contenido: publican cursos con scripts/owner.py')
+param ownerGroupObjectIds array = []
 
 module access '../../../../platform/infra/bicep/agent-access.bicep' = {
   name: 'agent-access'
@@ -88,5 +90,7 @@ module access '../../../../platform/infra/bicep/agent-access.bicep' = {
     containerName: base.outputs.storageContainer
     groupObjectIds: invokerGroupObjectIds
     readPrefixes: invokerReadPrefixes
+    writerGroupObjectIds: ownerGroupObjectIds
+    writePrefixes: ['training/courses/']
   }
 }

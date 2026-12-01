@@ -83,7 +83,11 @@ def run_generate(payload: dict, store: BlobStore | None = None, llm=None, client
 
 
 def run_sign(payload: dict, store: BlobStore | None = None, llm=None, client: FhirClient | None = None) -> dict:
-    """Firma del médico: solo aquí el documento entra a la historia (DocumentReference) o sale al portal del paciente."""
+    """Firma del médico: solo aquí el documento entra a la historia (DocumentReference) o sale al portal del paciente.
+
+    La llama scripts/clinician.py: physician_id sale del mapa de profesionales según la identidad de la nube de quien
+    firma (signed_by), nunca de un dato declarado.
+    """
     store = store or get_store()
     client = client or get_client(store)
     pid, rid = _id(payload["patient_id"], "paciente"), _id(payload["report_id"], "reporte")
@@ -95,7 +99,7 @@ def run_sign(payload: dict, store: BlobStore | None = None, llm=None, client: Fh
     if payload.get("decision", "firmar") == "rechazar":
         rec["status"] = "rechazado"
         store.put(f"{base}/borrador.json", json.dumps(rec, ensure_ascii=False, indent=2).encode(), "application/json")
-        _audit(store, "rechazar", user=physician, patient_id=pid, report_id=rid, reason=payload.get("reason", ""))
+        _audit(store, "rechazar", user=physician, principal=payload.get("signed_by", ""), patient_id=pid, report_id=rid, reason=payload.get("reason", ""))
         return {"status": "rechazado"}
     critical = [f for f in rec["findings"] if f["severity"] == "critico"]
     if critical and not payload.get("final_text"):
@@ -124,10 +128,10 @@ def run_sign(payload: dict, store: BlobStore | None = None, llm=None, client: Fh
                                              ensure_ascii=False).encode(), "application/json")
     rec["status"] = "firmado"
     store.put(f"{base}/borrador.json", json.dumps(rec, ensure_ascii=False, indent=2).encode(), "application/json")
-    store.put(f"{base}/firmado.json", json.dumps({**out, "physician_id": physician, "signed_at": now, "text": text,
+    store.put(f"{base}/firmado.json", json.dumps({**out, "physician_id": physician, "signed_by": payload.get("signed_by", ""), "signed_at": now, "text": text,
                                                   "acknowledged_critical": bool(payload.get("acknowledged_critical"))},
                                                  ensure_ascii=False, indent=2).encode(), "application/json")
-    _audit(store, "firmar", user=physician, patient_id=pid, report_id=rid, edited=out["edited"], critical=len(critical))
+    _audit(store, "firmar", user=physician, principal=payload.get("signed_by", ""), patient_id=pid, report_id=rid, edited=out["edited"], critical=len(critical))
     return out
 
 
@@ -189,7 +193,7 @@ def run_confirm_labs(payload: dict, store: BlobStore | None = None, llm=None, cl
     obs = [{**o, "status": "final", "performer": [{"reference": f"Practitioner/{reviewer}"}]} for o in prop["observations"]]
     resp = client.transaction({"resourceType": "Bundle", "type": "transaction",
                                "entry": [{"resource": o, "request": {"method": "POST", "url": "Observation"}} for o in obs]})
-    _audit(store, "confirmar_laboratorio", user=reviewer, patient_id=pid, proposal=key, results=len(obs))
+    _audit(store, "confirmar_laboratorio", user=reviewer, principal=payload.get("signed_by", ""), patient_id=pid, proposal=key, results=len(obs))
     return {"status": "confirmado", "created": [e.get("response", {}).get("location") for e in resp.get("entry", [])]}
 
 
@@ -230,8 +234,8 @@ def previsit_batch(practitioner_id: str, date: str = "") -> str:
 
 TOOLS = [generate_report, explain_findings, previsit_batch]
 ADK_TOOLS = TOOLS
-ACTIONS = {"generate_report": run_generate, "sign_report": run_sign, "previsit_batch": run_previsit_batch,
-           "ingest_labs": run_ingest_labs, "confirm_labs": run_confirm_labs}
+ACTIONS = {"generate_report": run_generate, "previsit_batch": run_previsit_batch, "ingest_labs": run_ingest_labs}
+# Fuera de ACTIONS y TOOLS a propósito (las ejecuta el médico con scripts/clinician.py y su identidad): run_sign, run_confirm_labs
 
 
 def prepare_session(payload: dict) -> None:

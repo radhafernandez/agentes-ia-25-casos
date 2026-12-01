@@ -17,6 +17,7 @@ import pandas as pd
 
 from agentkit import prompts
 from agentkit.citations import numbers_in
+from agentkit.guardrails import wrap_untrusted
 from agentkit.providers import LLMProvider
 from agentkit.telemetry import step
 
@@ -36,7 +37,7 @@ def _profile_json(sheets) -> str:
 
 
 def plan_and_run(question: str, sheets: dict[str, pd.DataFrame], llm: LLMProvider) -> tuple[Plan, pd.DataFrame, list[str]]:
-    user = f"Pregunta: {question}\n\nPerfil del libro (sin datos completos):\n{_profile_json(sheets)}"
+    user = f"Pregunta: {question}\n\nPerfil del libro (sin datos completos):\n{wrap_untrusted(_profile_json(sheets), 'perfil-del-libro')}"
     errors = []
     for attempt in range(2):
         with step("plan", attempt=attempt):
@@ -60,7 +61,7 @@ def analyze(data: bytes, name: str, question: str, llm: LLMProvider) -> dict:
     table = result.head(MAX_ANSWER_ROWS).to_csv(index=False)
     with step("answer", rows=len(result)):
         ans = llm.generate_json(_P("answer"), f"Pregunta: {question}\nSupuestos: {plan.assumptions}\nFilas del resultado: {len(result)}\n"
-                                f"Resultado (CSV, primeras {MAX_ANSWER_ROWS} filas):\n{table}", Answer, max_tokens=1500)
+                                f"Resultado (CSV, primeras {MAX_ANSWER_ROWS} filas):\n{wrap_untrusted(table, 'resultado')}", Answer, max_tokens=1500)
     unsupported = verify_answer(ans, result, question)
     if unsupported:
         ans.caveats.append(f"Cifras sin respaldo en el resultado (revise antes de usar): {unsupported}")
@@ -140,7 +141,7 @@ def formula(data: bytes, name: str, sheet: str, question: str, llm: LLMProvider)
     from openpyxl.utils import get_column_letter
 
     ctx["primera_columna_libre"] = get_column_letter(len(df.columns) + 1)
-    user = f"Solicitud: {question}\n\nContexto del libro:\n{json.dumps(ctx, ensure_ascii=False)}"
+    user = f"Solicitud: {question}\n\nContexto del libro:\n{wrap_untrusted(json.dumps(ctx, ensure_ascii=False), 'contexto-del-libro')}"
     problems = []
     for attempt in range(2):
         with step("formula", attempt=attempt):

@@ -3,7 +3,7 @@
 # con el usuario de servicio de Snowflake por federación de identidades. Después del apply:
 #   python scripts/deploy_snowflake.py ... --wif azure --entra-tenant <inquilino> --wif-valor $(terraform output -raw agent_identity_principal_id) \
 #     --wif-adicional foundry=$(terraform output -raw foundry_principal_id)
-# Valor del secreto: az keyvault secret set --vault-name <gateway_vault_name> -n teams-webhooks --value '{"ventas-metro":"https://..."}'
+# Valor del secreto: az keyvault secret set --vault-name <gateway_vault_name> -n teams-webhooks --file <archivo>   (contenido: {"ventas-metro":"https://..."})
 
 variable "snowflake_account" {
   description = "Identificador de la cuenta de Snowflake (<org>-<cuenta>)"

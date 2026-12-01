@@ -198,6 +198,8 @@ class HttpFhirClient(FhirClient):
 def get_client(store: BlobStore) -> FhirClient:
     src = os.environ.get("FHIR_SOURCE", "local").lower()
     if src == "local":
+        if os.environ.get("AGENT_CLOUD", "local") != "local":
+            raise RuntimeError("FHIR_SOURCE es obligatorio en la nube (aws, gcp o azure): los datos de ejemplo solo se usan en local")
         return LocalFhirClient(store)
     base = os.environ["FHIR_BASE_URL"]
     if src == "aws":

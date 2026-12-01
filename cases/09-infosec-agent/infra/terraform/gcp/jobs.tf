@@ -8,7 +8,7 @@ module "triage" {
   region              = var.region
   reasoning_engine_id = google_vertex_ai_reasoning_engine.agent.id
   service_account     = module.base.agent_service_account
-  message             = "Ejecuta la acción triage de las últimas 48 horas."
+  message             = "Ejecuta triage_alerts con hours=48 y devuelve el resultado sin comentarios. No ejecutes contención."
   schedule            = "0 * * * *"
   time_zone           = "UTC"
 }
@@ -21,7 +21,7 @@ module "vulns" {
   region              = var.region
   reasoning_engine_id = google_vertex_ai_reasoning_engine.agent.id
   service_account     = module.base.agent_service_account
-  message             = "Ejecuta la acción vulns con refresh = true."
+  message             = "Ejecuta vulnerability_report con refresh=true y devuelve el resultado sin comentarios."
   schedule            = "0 6 * * *"
   time_zone           = "America/Santo_Domingo"
 }

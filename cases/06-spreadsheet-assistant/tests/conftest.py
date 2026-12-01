@@ -54,7 +54,7 @@ def _question(u: str) -> str:
 
 def _answer(s, u):
     """Redacta la respuesta con la primera fila real del resultado (como haría el modelo)."""
-    table = u.split("):\n", 1)[1]
+    table = u.split("):\n", 1)[1].split("\n", 1)[1].rsplit("\n</untrusted_", 1)[0]
     rows = list(csv.reader(io.StringIO(table)))
     head, first = rows[0], rows[1]
     num = next((v for v in reversed(first) if re.fullmatch(r"-?\d+(\.\d+)?", v) and "." not in v), first[-1])

@@ -8,7 +8,7 @@ module "performance_review" {
   region              = var.region
   reasoning_engine_id = google_vertex_ai_reasoning_engine.agent.id
   service_account     = module.base.agent_service_account
-  message             = "Ejecuta la revisión de rendimiento de la base (review_performance) y resume los índices sugeridos para el DBA."
+  message             = "Ejecuta review_performance y resume los índices sugeridos para el DBA."
   schedule            = "0 5 * * 1"
   time_zone           = "UTC"
 }

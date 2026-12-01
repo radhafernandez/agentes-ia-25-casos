@@ -11,3 +11,4 @@ model_deployments = {
 # Acceso de usuarios (docs/identidad.md): grupos de seguridad de Entra ID
 # invoker_group_object_ids = ["<id-de-objeto-del-grupo>"]
 # invoker_read_prefixes    = ["<prefijo-de-salidas>/"]
+# clinician_group_object_ids = ["<id-grupo-médicos>"]   # firman (scripts/clinician.py)

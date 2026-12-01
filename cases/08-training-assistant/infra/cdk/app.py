@@ -9,6 +9,7 @@ import sys
 from pathlib import Path
 
 import aws_cdk as cdk
+from aws_cdk import aws_iam as iam
 
 ROOT = Path(__file__).resolve().parents[4]
 sys.path.insert(0, str(ROOT / "platform" / "infra" / "cdk"))
@@ -34,6 +35,16 @@ class TrainingAssistantStack(cdk.Stack):
         course = self.node.try_get_context("report_course_id") or "reclamos-tarjetas"
         add_schedule(self, "WeeklyReport", base, payload={"action": "report", "course_id": course}, cron="cron(0 11 ? * MON *)",
                      package_dir=Path(__file__).resolve().parents[2] / "build" / "scheduler")
+        # Dueño del contenido: publica con scripts/owner.py y su identidad (el agente no puede publicar)
+        owner = iam.ManagedPolicy(self, "OwnerPolicy", managed_policy_name=f"training-assistant-{env_name}-owner", statements=[
+            iam.PolicyStatement(sid="ReadCourses", actions=["s3:GetObject"],
+                                resources=[base.bucket.arn_for_objects(p) for p in ("training/courses/*", "training/reports/*")]),
+            iam.PolicyStatement(sid="ListCourses", actions=["s3:ListBucket"], resources=[base.bucket.bucket_arn],
+                                conditions={"StringLike": {"s3:prefix": ["training/courses/*", "training/reports/*"]}}),
+            iam.PolicyStatement(sid="PublishCourse", actions=["s3:PutObject"], resources=[base.bucket.arn_for_objects("training/courses/*/course.json")]),
+            iam.PolicyStatement(sid="Kms", actions=["kms:Decrypt", "kms:GenerateDataKey"], resources=[base.key.key_arn]),
+        ])
+        cdk.CfnOutput(self, "OwnerPolicyName", value=owner.managed_policy_name)
         cdk.CfnOutput(self, "RuntimeArn", value=base.runtime.agent_runtime_arn)
         cdk.CfnOutput(self, "BucketName", value=base.bucket.bucket_name)
 

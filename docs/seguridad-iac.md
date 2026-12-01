@@ -34,6 +34,19 @@ Key Vault, Storage, el subdominio de Foundry y el Container Registry de cada cas
 - Bicep: `uniqueString(resourceGroup().id)` (salida `nameSuffix`).
 Los nombres que no son globales (grupo de recursos, identidades, Container Apps, Log Analytics) se mantienen legibles: `<tipo>-<caso>-<env>`.
 
+Un caso que referencia un recurso del módulo base como `existing` en Bicep debe repetir la misma fórmula (nombre compacto, inicial del ambiente y sufijo); los casos 16 y 17 lo hacen para la cuenta de almacenamiento que firma las URL de audio de Speech. En Terraform se usan las salidas del módulo, nunca el nombre reconstruido.
+
 ## Tareas programadas y autorizador JWT en AWS
 
 Los casos con tareas programadas (17 de 25) invocan el runtime de AgentCore con SigV4. El autorizador JWT de AgentCore (ruta B de `docs/identidad.md`) desactiva SigV4, así que `access.tf` de esos casos lo impide con una precondición y las personas usan IAM Identity Center (ruta A).
+
+## Secretos de integraciones
+
+- La infraestructura crea el secreto sin valor (no queda en el estado de Terraform) y da lectura solo a la identidad que lo usa: el runtime del agente, el gateway o el rol de una persona (WordPress en los casos 21 y 23).
+- El código los lee con `agentkit.secrets.get_secret("<NOMBRE>")`, que en la nube resuelve `<NOMBRE>_SECRET_ID` en Secrets Manager, Secret Manager o Key Vault. La variable `<NOMBRE>` con el valor en claro solo se acepta en desarrollo local. Los gateways de Cloud Run y Container Apps reciben secretos como referencias de la plataforma (`secret_key_ref`, `secretRef`), nunca como texto.
+- El valor se carga desde un archivo que crea la persona con un editor y que borra al terminar (`file://`, `--data-file`, `--file`), nunca en la línea de comandos, donde queda en el historial y en la lista de procesos.
+- Las imágenes instalan agentkit sin extras: si el código lee secretos, `requirements-azure.txt` incluye `azure-keyvault-secrets` y `requirements-gcp.txt`, `google-cloud-secret-manager`; si valida tokens, `pyjwt[crypto]`. `tools/check_case.py` lo verifica en CI.
+
+## Datos de ejemplo y fallas cerradas
+
+Los casos traen datos de ejemplo para correr sin nube (FHIR local, base DuckDB, organización de Salesforce y cuenta de Snowflake simuladas). En la nube (`AGENT_CLOUD` distinto de `local`) esas fuentes no se usan aunque falte la configuración: el agente falla con un mensaje que indica la variable que falta (`FHIR_SOURCE`, `AGENT_DB`, `SF_LOGIN_URL`, `SNOWFLAKE_ACCOUNT_URL`), en lugar de responder con datos ficticios.

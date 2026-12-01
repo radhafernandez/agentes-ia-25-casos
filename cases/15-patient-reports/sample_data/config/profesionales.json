@@ -1,0 +1,4 @@
+{
+  "_formato": "identidad de la nube de quien firma (python scripts/clinician.py whoami) -> id del Practitioner en FHIR",
+  "dra.medina@clinica.example": "dr-medina"
+}

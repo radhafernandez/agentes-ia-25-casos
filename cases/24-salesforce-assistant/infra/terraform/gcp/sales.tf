@@ -1,6 +1,6 @@
 # Caso 24 en Google Cloud: datos de Salesforce, llave de Cloud KMS de la bóveda de tokens (solo la cuenta del gateway),
 # secretos sin valor en el estado y tareas programadas (higiene semanal y reporte mensual) con el usuario de integración.
-# Valores: printf '{"client_id":"...","client_secret":"..."}' | gcloud secrets versions add salesforce-assistant-<env>-integration --data-file=-
+# Valores: gcloud secrets versions add salesforce-assistant-<env>-integration --data-file=<archivo>   (contenido: {"client_id":"...","client_secret":"..."})
 
 variable "sf_login_url" {
   type = string

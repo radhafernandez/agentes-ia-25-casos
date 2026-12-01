@@ -163,3 +163,31 @@ module access '../../../../platform/infra/bicep/agent-access.bicep' = {
     readPrefixes: invokerReadPrefixes
   }
 }
+
+// Rol clínico (docs/identidad.md): el médico usa scripts/clinician.py con su cuenta para firmar o rechazar reportes y confirmar laboratorios. La firma no es
+// herramienta ni acción del agente. Cargue config/profesionales.json (identidad -> Practitioner) como administrador.
+@description('Grupos de Entra ID del equipo clínico que firma')
+param clinicianGroupObjectIds array = []
+
+module clinicianStorage '../../../../platform/infra/bicep/blob-conditional-role.bicep' = if (!empty(clinicianGroupObjectIds)) {
+  name: 'clinician-storage'
+  params: {
+    storageAccountName: base.outputs.storageAccountName
+    containerName: base.outputs.storageContainer
+    groupObjectIds: clinicianGroupObjectIds
+    purpose: 'clinician'
+    condition: '((!(ActionMatches{\'Microsoft.Storage/storageAccounts/blobServices/containers/blobs/read\'} AND NOT SubOperationMatches{\'Blob.List\'})) OR (@Resource[Microsoft.Storage/storageAccounts/blobServices/containers/blobs:path] StringStartsWith \'reports/\' OR @Resource[Microsoft.Storage/storageAccounts/blobServices/containers/blobs:path] StringEquals \'config/profesionales.json\')) AND ((!(ActionMatches{\'Microsoft.Storage/storageAccounts/blobServices/containers/blobs/write\'}) AND !(ActionMatches{\'Microsoft.Storage/storageAccounts/blobServices/containers/blobs/add/action\'}) AND !(ActionMatches{\'Microsoft.Storage/storageAccounts/blobServices/containers/blobs/delete\'})) OR (@Resource[Microsoft.Storage/storageAccounts/blobServices/containers/blobs:path] StringStartsWith \'reports/\')) AND ((!(ActionMatches{\'Microsoft.Storage/storageAccounts/blobServices/containers/blobs/read\'} AND SubOperationMatches{\'Blob.List\'})) OR (@Request[Microsoft.Storage/storageAccounts/blobServices/containers/blobs:prefix] StringStartsWith \'reports/\'))'
+  }
+}
+
+var fhirDataWriter = '3f88fce4-5892-4214-ae73-ba5294559913'
+
+resource clinicianFhir 'Microsoft.Authorization/roleAssignments@2022-04-01' = [for g in clinicianGroupObjectIds: {
+  scope: fhir
+  name: guid(fhir.id, g, fhirDataWriter)
+  properties: {
+    principalId: g
+    principalType: 'Group'
+    roleDefinitionId: subscriptionResourceId('Microsoft.Authorization/roleDefinitions', fhirDataWriter)
+  }
+}]

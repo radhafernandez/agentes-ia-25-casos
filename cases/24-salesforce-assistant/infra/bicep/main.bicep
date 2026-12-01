@@ -5,8 +5,8 @@
 //   az group create -n rg-salesforce-assistant-dev -l eastus2
 //   az deployment group create -g rg-salesforce-assistant-dev -f main.bicep -p main.bicepparam
 // Secretos (después del primer despliegue):
-//   az keyvault secret set --vault-name <kv> -n sf-integration --value '{"client_id":"...","client_secret":"..."}'
-//   az keyvault secret set --vault-name <kv> -n sf-user-app --value '<secreto>'   (solo si sfAppRequiresSecret)
+//   az keyvault secret set --vault-name <kv> -n sf-integration --file <archivo>   (contenido: {"client_id":"...","client_secret":"..."})
+//   az keyvault secret set --vault-name <kv> -n sf-user-app --file <archivo>   (solo si sfAppRequiresSecret)   (contenido: <secreto>)
 
 @allowed(['dev', 'staging', 'prod'])
 param env string = 'dev'

@@ -45,6 +45,7 @@ output foundryProjectEndpoint string = base.outputs.foundryProjectEndpoint
 output storageAccountUrl string = base.outputs.storageAccountUrl
 output storageContainer string = base.outputs.storageContainer
 output acrLoginServer string = acr.properties.loginServer
+output keyVaultUri string = base.outputs.keyVaultUri
 
 // Acceso de personas (docs/identidad.md): grupos de seguridad de Entra ID
 @description('Grupos de Entra ID que pueden usar el agente (Azure AI User en Foundry)')

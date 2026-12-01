@@ -19,3 +19,5 @@ model_resource_arns = [
 # Ruta B, autorizador JWT con Entra ID (deshabilita SigV4 en este runtime):
 # oidc_discovery_url    = "https://login.microsoftonline.com/<tenant>/v2.0/.well-known/openid-configuration"
 # oidc_allowed_audience = ["<client-id-de-la-app>"]
+
+# market_mcp_url = "https://mcp.proveedor.example/mcp"   # datos de mercado: crea el secreto del token (Fase 2)

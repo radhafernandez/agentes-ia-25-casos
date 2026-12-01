@@ -2,8 +2,8 @@
 # el estado, tareas programadas (higiene semanal y reporte mensual) con el usuario de integración de solo lectura.
 # Antes del apply completo: make package-scheduler-aws
 # Valores de los secretos (con la CLI, nunca en Terraform):
-#   aws secretsmanager put-secret-value --secret-id <sf_integration_secret_arn> --secret-string '{"client_id":"...","client_secret":"..."}'
-#   aws secretsmanager put-secret-value --secret-id <sf_client_secret_arn> --secret-string '<secreto de la app de usuarios>'   (opcional)
+#   aws secretsmanager put-secret-value --secret-id <sf_integration_secret_arn> --secret-string file://<archivo>   (contenido: {"client_id":"...","client_secret":"..."})
+#   aws secretsmanager put-secret-value --secret-id <sf_client_secret_arn> --secret-string file://<archivo>   (opcional)   (contenido: <secreto de la app de usuarios>)
 
 variable "sf_login_url" {
   description = "Mi dominio de Salesforce (https://<dominio>.my.salesforce.com o el sandbox)"

@@ -79,9 +79,12 @@ def _call_mcp_tool(url: str, tool: str, arguments: dict) -> str:
     from mcp import ClientSession
     from mcp.client.streamable_http import streamablehttp_client
 
+    from agentkit.secrets import get_secret
+
     headers = {}
-    if os.getenv("MARKET_MCP_TOKEN"):
-        headers["Authorization"] = f"Bearer {os.environ['MARKET_MCP_TOKEN']}"
+    token = get_secret("MARKET_MCP_TOKEN", required=False)  # MARKET_MCP_TOKEN_SECRET_ID en la nube; la variable, solo en local
+    if token:
+        headers["Authorization"] = f"Bearer {token}"
 
     async def _run() -> str:
         async with streamablehttp_client(url, headers=headers) as (read, write, _), ClientSession(read, write) as session:

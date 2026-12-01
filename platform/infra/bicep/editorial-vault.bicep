@@ -1,6 +1,6 @@
 // Key Vault editorial: credenciales que solo usan personas (WordPress en los casos 21 y 23). Separado del Key Vault del
 // agente, cuya identidad lee todos sus secretos: aquí el agente no tiene rol.
-// Valor del secreto: az keyvault secret set --vault-name <vaultName> -n wp-credentials --value '<json>'
+// Valor del secreto: az keyvault secret set --vault-name <vaultName> -n wp-credentials --file <archivo>   (contenido: <json>)
 
 param name string
 @allowed(['dev', 'staging', 'prod'])

@@ -4,7 +4,7 @@
 #   python scripts/deploy_snowflake.py ... --wif aws --wif-valor $(terraform output -raw runtime_role_arn)
 # Antes del apply completo: make package-scheduler-aws
 # Valor del secreto (con la CLI, nunca en Terraform):
-#   aws secretsmanager put-secret-value --secret-id <teams_webhooks_secret_arn> --secret-string '{"ventas-metro":"https://...", ...}'
+#   aws secretsmanager put-secret-value --secret-id <teams_webhooks_secret_arn> --secret-string file://<archivo>   (contenido: {"ventas-metro":"https://...", ...})
 
 variable "snowflake_account" {
   description = "Identificador de la cuenta de Snowflake (<org>-<cuenta>)"

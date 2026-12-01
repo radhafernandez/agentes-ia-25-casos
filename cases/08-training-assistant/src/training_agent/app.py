@@ -31,7 +31,7 @@ from .schemas import Course, LearnerState
 
 AGENT_NAME = "training-agent"
 DESCRIPTION = "Convierte procedimientos internos en cursos con evaluación, tutor con citas y repetición espaciada."
-APPROVAL_REQUIRED = {"publish_course"}
+APPROVAL_REQUIRED: set[str] = set()  # publicar no es herramienta ni acción: lo hace el dueño con scripts/owner.py
 INSTRUCTIONS = prompts.load(__file__, "chat")
 _ID = re.compile(r"^[a-z0-9][a-z0-9_-]{1,60}$")
 _session: dict = {}
@@ -81,12 +81,15 @@ def run_build_course(payload: dict, store: BlobStore | None = None, llm=None) ->
 
 
 def run_publish(payload: dict, store: BlobStore | None = None) -> dict:
-    """Publica el curso tras la revisión humana (registra quién aprobó)."""
+    """Publica el curso tras la revisión humana. Solo la llama scripts/owner.py con la identidad real del dueño."""
     store = store or get_store()
     cid = _id(payload["course_id"], "course_id")
+    approver = str(payload.get("approver") or "").strip()
+    if not approver:
+        raise PermissionError("publicar requiere la identidad del dueño del contenido (scripts/owner.py)")
     key = f"training/courses/{cid}/course.json"
     raw = json.loads(store.get(key))
-    raw.update(status="publicado", approved_by=payload["approver"], approved_at=datetime.now(UTC).isoformat())
+    raw.update(status="publicado", approved_by=approver, approved_at=datetime.now(UTC).isoformat())
     store.put(key, json.dumps(raw, ensure_ascii=False).encode(), "application/json")
     return {"status": "publicado", "course_id": cid}
 
@@ -180,13 +183,25 @@ def my_progress(course_id: str) -> str:
                        "mastered": sum(1 for b in s.boxes.values() if b >= 3)}, ensure_ascii=False)
 
 
+# AWS: la integración del LMS o de Teams invoca el runtime con learner_id derivado de su inicio de sesión (llamador de
+# confianza, ver README). Google Cloud y Azure no pasan esa sesión a las herramientas: el chat ofrece solo el tutor y la
+# práctica personal corre por las acciones start_quiz y submit_answers que llama la integración.
 TOOLS = [ask_tutor, start_quiz, submit_answers, my_progress]
-ADK_TOOLS = TOOLS
-ACTIONS = {"build_course": run_build_course, "publish_course": run_publish, "start_quiz": run_start_quiz,
-           "submit_answers": run_submit, "report": run_report}
+def progress_report(course_id: str) -> str:
+    """Genera el reporte de avance del curso (Excel por colaborador y por objetivo).
+
+    Args:
+        course_id: curso (ej. reclamos-tarjetas).
+    """
+    return json.dumps(run_report({"course_id": course_id}), ensure_ascii=False, default=str)
+
+
+ADK_TOOLS = [ask_tutor, progress_report]  # progress_report: Cloud Scheduler solo puede pedir herramientas
+ACTIONS = {"build_course": run_build_course, "start_quiz": run_start_quiz, "submit_answers": run_submit, "report": run_report}
+# Fuera de ACTIONS a propósito (la ejecuta el dueño del contenido con scripts/owner.py y su identidad): run_publish
 
 
 def prepare_session(payload: dict) -> None:
-    # En producción learner_id debe venir del token del usuario autenticado (autorizador JWT del runtime), no del texto.
+    _session.clear()
     if payload.get("learner_id"):
         _session["learner_id"] = _id(payload["learner_id"], "learner_id")

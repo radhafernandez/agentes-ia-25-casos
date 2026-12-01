@@ -1,6 +1,7 @@
 import io
 import json
 
+import pytest
 from openpyxl import load_workbook
 
 from infosec_agent import app, correlate, pipeline
@@ -88,3 +89,27 @@ def test_refresh_feeds_with_injected_fetch(store):
 
     out = app.run_refresh_feeds({}, store, fetch=fake)
     assert out == {"kev": 1, "epss": 1}
+
+
+def test_containment_is_approved_only_by_soc_lead_identity(store, monkeypatch):
+    import importlib.util
+    from pathlib import Path
+
+    from agentkit.hitl import ApprovalRequest
+
+    app.run_triage({}, store, make_llm(), NOW)
+    keys = [k for k in store.list("security/incidents/") if k.endswith("/aprobacion.json")]
+    assert keys, "el triage debe dejar una solicitud de aprobación"
+    inc = keys[0].split("/")[2]
+    spec = importlib.util.spec_from_file_location("soc_lead", Path(__file__).resolve().parents[1] / "scripts" / "soc_lead.py")
+    lead = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(lead)
+    monkeypatch.setenv("AGENT_CLOUD", "local")
+    monkeypatch.setattr("agentkit.storage.get_store", lambda: store)
+    with pytest.raises(SystemExit):
+        lead.main(["approve", "--incident", inc])  # sin identidad
+    assert lead.main(["approve", "--incident", inc, "--approver", "lider.soc@empresa.example"]) == 0
+    req = ApprovalRequest.model_validate_json(store.get(keys[0]))
+    assert req.decision.value == "approved" and req.decided_by == "lider.soc@empresa.example"
+    with pytest.raises(ValueError):  # una decisión no se reescribe
+        lead.main(["reject", "--incident", inc, "--comment", "x", "--approver", "otra@empresa.example"])

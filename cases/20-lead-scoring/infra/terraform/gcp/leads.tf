@@ -1,5 +1,5 @@
 # Caso 20 en Google Cloud: secretos de integración (sin valores en el estado), variables del agente y tareas.
-# Cargue los valores con: printf '<valor>' | gcloud secrets versions add <secreto> --data-file=-
+# Cargue los valores con: gcloud secrets versions add <secreto> --data-file=<archivo>
 # Tareas con Cloud Scheduler -> Agent Engine: leads nuevos cada 15 minutos, reentrenamiento mensual (candidato) y
 # monitoreo diario. Cada mensaje pide una herramienta concreta del agente.
 

@@ -174,8 +174,23 @@ def latest_digest() -> str:
     return store.get(keys[-1]).decode() if keys else "Aún no hay digest: ejecute la acción digest."
 
 
+def scan_competitors() -> str:
+    """Revisa las fuentes de todos los competidores y registra los cambios detectados."""
+    return json.dumps(run_scan({}), ensure_ascii=False, default=str)
+
+
+def weekly_digest(days: int = 7) -> str:
+    """Genera el resumen de inteligencia competitiva de los últimos días (por defecto, 7).
+
+    Args:
+        days: ventana en días (1 a 31).
+    """
+    return json.dumps(run_digest({"days": max(1, min(int(days), 31))}), ensure_ascii=False, default=str)
+
+
 TOOLS = [list_signals, compare_pricing, get_benchmark, search_snapshots, latest_digest]
-ADK_TOOLS = TOOLS
+# Google Cloud: Cloud Scheduler solo puede pedirle al agente que use una herramienta, por eso los lotes son herramientas aquí.
+ADK_TOOLS = [*TOOLS, scan_competitors, weekly_digest]
 ACTIONS = {"scan": run_scan, "digest": run_digest, "benchmark": run_benchmark}
 
 

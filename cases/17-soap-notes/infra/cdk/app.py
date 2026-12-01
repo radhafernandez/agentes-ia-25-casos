@@ -55,6 +55,16 @@ class SoapNotesStack(cdk.Stack):
         pkg = Path(__file__).resolve().parents[2] / "build" / "scheduler"
         add_schedule(self, "Process", base, payload={"action": "process"}, cron="rate(15 minutes)", package_dir=pkg)
         add_schedule(self, "Purge", base, payload={"action": "purge_audio"}, cron="cron(0 7 * * ? *)", package_dir=pkg)
+        # Rol clínico: el médico usa scripts/clinician.py con su identidad para firmar o rechazar notas (no es acción del agente)
+        clinician = iam.ManagedPolicy(self, "ClinicianPolicy", managed_policy_name=f"soap-notes-{env_name}-clinician", statements=[
+            iam.PolicyStatement(sid="ReadCase", actions=["s3:GetObject"], resources=[base.bucket.arn_for_objects("soap/*"), base.bucket.arn_for_objects("config/profesionales.json")]),
+            iam.PolicyStatement(sid="ListCase", actions=["s3:ListBucket"], resources=[base.bucket.bucket_arn], conditions={"StringLike": {"s3:prefix": ["soap/*"]}}),
+            iam.PolicyStatement(sid="WriteDecisions", actions=["s3:PutObject"], resources=[base.bucket.arn_for_objects('soap/notes/*'), base.bucket.arn_for_objects('soap/audit/*')]),
+            iam.PolicyStatement(sid="DeleteAudio", actions=["s3:DeleteObject"], resources=[base.bucket.arn_for_objects('soap/audio/*')]),
+            iam.PolicyStatement(sid="Kms", actions=["kms:Decrypt", "kms:GenerateDataKey"], resources=[base.key.key_arn]),
+            iam.PolicyStatement(sid="FhirWrite", actions=["healthlake:ReadResource", "healthlake:CreateResource"], resources=[store.attr_datastore_arn]),
+        ])
+        cdk.CfnOutput(self, "ClinicianPolicyName", value=clinician.managed_policy_name)
         cdk.CfnOutput(self, "RuntimeArn", value=base.runtime.agent_runtime_arn)
         cdk.CfnOutput(self, "BucketName", value=base.bucket.bucket_name)
         cdk.CfnOutput(self, "FhirBaseUrl", value=store.attr_datastore_endpoint)

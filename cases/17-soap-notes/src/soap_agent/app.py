@@ -162,7 +162,11 @@ def _delete_audio(store: BlobStore, eid: str) -> list[str]:
 
 
 def run_sign(payload: dict, store: BlobStore | None = None, llm=None, client: FhirClient | None = None) -> dict:
-    """Firma: la nota entra a la historia (DocumentReference), las órdenes quedan como borradores para la HCE y el audio se borra."""
+    """Firma: la nota entra a la historia (DocumentReference), las órdenes quedan como borradores para la HCE y el audio se borra.
+
+    La llama scripts/clinician.py: physician_id sale del mapa de profesionales según la identidad de la nube de quien
+    firma (signed_by), nunca de un dato declarado.
+    """
     store = store or get_store()
     client = client or get_client(store)
     eid, physician = _id(payload["encounter_id"]), _id(payload["physician_id"], "médico")
@@ -175,7 +179,7 @@ def run_sign(payload: dict, store: BlobStore | None = None, llm=None, client: Fh
     if payload.get("decision", "firmar") == "rechazar":
         rec["status"] = "rechazado"
         _put(store, f"{base}/borrador.json", rec)
-        _audit(store, "rechazar", user=physician, encounter_id=eid, reason=payload.get("reason", ""))
+        _audit(store, "rechazar", user=physician, principal=payload.get("signed_by", ""), encounter_id=eid, reason=payload.get("reason", ""))
         return {"status": "rechazado"}
     critical = [f for f in rec["findings"] if f["severity"] == "critico"]
     if critical and not payload.get("final_text"):
@@ -207,10 +211,10 @@ def run_sign(payload: dict, store: BlobStore | None = None, llm=None, client: Fh
     deleted = _delete_audio(store, eid)
     rec["status"] = "firmado"
     _put(store, f"{base}/borrador.json", rec)
-    _put(store, f"{base}/firmado.json", {"physician_id": physician, "signed_at": now, "text": text, "edit_ratio": edited,
+    _put(store, f"{base}/firmado.json", {"physician_id": physician, "signed_by": payload.get("signed_by", ""), "signed_at": now, "text": text, "edit_ratio": edited,
                                          "document_reference": f"DocumentReference/{doc.get('id')}", "order_drafts": drafts,
                                          "acknowledged_critical": bool(payload.get("acknowledged_critical"))})
-    _audit(store, "firmar", user=physician, encounter_id=eid, edit_ratio=edited, critical=len(critical), audio_deleted=len(deleted))
+    _audit(store, "firmar", user=physician, principal=payload.get("signed_by", ""), encounter_id=eid, edit_ratio=edited, critical=len(critical), audio_deleted=len(deleted))
     return {"status": "firmado", "document_reference": f"DocumentReference/{doc.get('id')}", "order_drafts": len(drafts),
             "edit_ratio": edited, "audio_deleted": deleted}
 
@@ -284,8 +288,9 @@ def purge_audio() -> str:
 
 TOOLS = [generate_note, explain_findings, report_error, process_pending, purge_audio]
 ADK_TOOLS = TOOLS
-ACTIONS = {"transcribe": run_transcribe, "ingest": run_ingest, "process": run_process, "generate_note": run_generate, "sign_note": run_sign,
+ACTIONS = {"transcribe": run_transcribe, "ingest": run_ingest, "process": run_process, "generate_note": run_generate,
            "purge_audio": run_purge_audio, "report_error": run_report_error}
+# Fuera de ACTIONS y TOOLS a propósito (la ejecuta el médico con scripts/clinician.py y su identidad): run_sign
 
 
 def prepare_session(payload: dict) -> None:

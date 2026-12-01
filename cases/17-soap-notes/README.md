@@ -12,7 +12,7 @@ Documentación clínica ambiental a medida: con consentimiento del paciente, el 
   - mayores: afirmación sin respaldo, negación invertida ("no tengo tos" convertido en "tos"), diagnóstico no expresado por el médico, código CIE-10 fuera del catálogo vigente, plan apoyado en audio de confianza baja, resumen para el paciente difícil de leer;
   - menores: alergia mencionada pero no registrada en la historia (propone registrarla), medicamento ya activo, hallazgo objetivo citado solo del paciente.
   Las cifras dichas en palabras ("tres días") se reconocen.
-- **Firma del médico**: la nota entra a la historia como `DocumentReference`; los medicamentos y estudios quedan como `MedicationRequest` y `ServiceRequest` en borrador para completarlos en la HCE. Se registra cuánto editó el médico (KPI). Solo el profesional de la consulta puede firmar.
+- **Firma del médico**: la nota entra a la historia como `DocumentReference`; los medicamentos y estudios quedan como `MedicationRequest` y `ServiceRequest` en borrador para completarlos en la HCE. Se registra cuánto editó el médico (KPI). Solo el profesional de la consulta puede firmar, con `scripts/clinician.py` y su sesión de la nube: el Practitioner sale de `config/profesionales.json` según esa identidad, y la firma no es herramienta del modelo ni acción del runtime.
 - **Retención del audio**: se borra al firmar y, como máximo, a los `audio_retention_days` (7 por defecto) con una tarea diaria.
 - **Reporte de errores en un clic** con revisión en 24 horas.
 
@@ -24,7 +24,10 @@ Documentación clínica ambiental a medida: con consentimiento del paciente, el 
 | `src/soap_agent/history.py`, `fhir.py` | Antecedentes desde FHIR (alergias, medicación, problemas, resultados) |
 | `src/soap_agent/verify.py` | Verificador clínico |
 | `src/soap_agent/rules.yaml` | Plantillas por especialidad, reactividad cruzada, catálogo CIE-10 de muestra, negaciones, retención |
-| `src/soap_agent/app.py` | Acciones `transcribe`, `ingest`, `process`, `generate_note`, `sign_note`, `purge_audio`, `report_error` |
+| `src/soap_agent/app.py` | Acciones `transcribe`, `ingest`, `process`, `generate_note`, `purge_audio`, `report_error` (la firma queda fuera del agente) |
+| `scripts/clinician.py` | Revisar, firmar o rechazar la nota con la identidad del médico |
+| `sample_data/config/profesionales.json` | Formato del mapa identidad de la nube -> Practitioner (en la nube lo carga el administrador clínico) |
+| `infra/terraform/*/clinician.tf` | Rol clínico: `soap/`, borrado del audio de la consulta, lectura del mapa y escritura en FHIR |
 | `prompts/` | `soap`, `chat` |
 | `sample_data/soap/` | Tres consultas ficticias (Transcribe, Azure y Chirp; la tercera sin consentimiento) y la historia FHIR sintética |
 | `scripts/make_samples.py` | Generador de las consultas de ejemplo |
@@ -40,7 +43,7 @@ La app de captura escribe `soap/encounters/<id>.json` con paciente, profesional,
 cd cases/17-soap-notes
 python -m venv .venv && source .venv/bin/activate
 pip install -e "../../platform/agentkit[dev]" -e .
-make test     # 9 pruebas: diarización, consentimiento, notas limpias, errores sembrados, firma, purga, reporte
+make test     # 10 pruebas: diarización, consentimiento, notas limpias, errores sembrados, firma, purga, reporte, firma solo con identidad mapeada
 make eval
 ```
 
@@ -90,6 +93,23 @@ Registre el hosted agent como en el caso 15, con `--extra-env SOAP_TRANSCRIBE=az
 
 **Criterio de salida del MVP**: cero alucinaciones clínicamente relevantes en el set de prueba (calificación con rúbrica adaptada de PDQI-9) y detección del 100 % de los errores sembrados.
 
+### Firma del médico (las tres nubes)
+
+1. Cada médico ejecuta `python scripts/clinician.py whoami` con su sesión (`aws sso login`, `gcloud auth login` con Workforce Identity Federation o `az login`); el administrador clínico sube `config/profesionales.json` con `{"<identidad>": "<id de Practitioner>"}`. Los médicos lo leen pero no lo modifican.
+2. Asigne el rol clínico: AWS `clinician_policy_name`; Google Cloud `clinician_members`; Azure `clinician_group_object_ids` (Bicep: `clinicianGroupObjectIds`).
+3. El médico revisa y firma:
+```bash
+export AGENT_CLOUD=aws AGENT_BUCKET=$(terraform -chdir=infra/terraform/aws output -raw bucket_name) FHIR_SOURCE=aws \
+  FHIR_BASE_URL=$(terraform -chdir=infra/terraform/aws output -raw fhir_base_url)
+# Google Cloud: AGENT_CLOUD=gcp AGENT_BUCKET=... GOOGLE_CLOUD_PROJECT=... FHIR_SOURCE=gcp FHIR_BASE_URL=...
+# Azure:        AGENT_CLOUD=azure AZURE_STORAGE_ACCOUNT_URL=... AGENT_CONTAINER=agent-data FHIR_SOURCE=azure FHIR_BASE_URL=...
+python scripts/clinician.py show --encounter e-001
+python scripts/clinician.py sign --encounter e-001                                  # sin hallazgos críticos
+python scripts/clinician.py sign --encounter e-001 --final-text-file nota.txt --ack-critical
+python scripts/clinician.py reject --encounter e-001 --reason "audio incompleto"
+```
+La firma crea el `DocumentReference` y los borradores de órdenes, borra el audio de la consulta y guarda en `firmado.json` el Practitioner y la identidad de la nube (`signed_by`).
+
 ## Fase 2. Piloto (8 a 12 semanas)
 
 1. 10 a 20 médicos voluntarios de 2 especialidades, con 1 hora de capacitación (cómo leer la evidencia y los hallazgos).
@@ -121,6 +141,8 @@ Las personas entran con su cuenta de Microsoft Entra ID en las tres nubes y se a
 
 Este caso tiene tareas programadas que invocan el runtime con SigV4, así que en AWS solo admite la ruta A (Terraform y CDK impiden activar el autorizador JWT).
 
+Rol clínico (firmar o rechazar con `scripts/clinician.py`): AWS `clinician_policy_name`; Google Cloud `clinician_members`; Azure `clinician_group_object_ids` (Bicep: `clinicianGroupObjectIds`). Lee `soap/`, escribe notas y bitácora, borra el audio de la consulta, lee `config/profesionales.json` y crea recursos FHIR sin poder borrarlos. En Google Cloud no repita `soap/` en `invoker_read_prefixes` de ese grupo (la carpeta administrada ya existe).
+
 ## Runbook
 
 | Síntoma | Causa | Solución |
@@ -130,4 +152,6 @@ Este caso tiene tareas programadas que invocan el runtime con SigV4, así que en
 | Muchas "cifras no dichas" | La transcripción escribe números compuestos en palabras | Active la normalización de números del servicio o amplíe `words_to_digits` |
 | "negación invertida" frecuente | Plantilla o modelo resumen negaciones | Revise el prompt y la lista `negation_words` |
 | Audio no se borra en AWS | Versionado del bucket | Las versiones previas expiran con `noncurrent_retention_days` |
-| `solo el profesional de la consulta puede firmar` | Firma de otro médico | Reasigne la consulta en la HCE |
+| `solo el profesional de la consulta puede firmar` | La identidad mapeada no es el profesional de la consulta | Reasigne la consulta en la HCE |
+| `la identidad ... no está en config/profesionales.json` | Médico sin mapa | El administrador agrega la salida de `clinician.py whoami` con su Practitioner |
+| `FHIR_SOURCE es obligatorio en la nube` | Runtime sin `FHIR_SOURCE` | Configure `FHIR_SOURCE` y `FHIR_BASE_URL` (en Azure, con `--extra-env`) |

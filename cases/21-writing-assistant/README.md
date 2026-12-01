@@ -99,6 +99,8 @@ make eval     # detección de errores sembrados, pipeline y canales
 
 ## Fase 1. MVP (3 semanas)
 
+Los valores secretos se cargan desde archivos que usted crea con un editor (no con `echo` ni en la línea de comandos, para que no queden en el historial ni en la lista de procesos) y que borra al terminar (`shred -u <archivo>`).
+
 ### 1.1 AWS
 ```bash
 cd infra/terraform/aws && cp terraform.tfvars.example terraform.tfvars   # modelos; review_model_id; publish_target
@@ -178,9 +180,10 @@ python evals/blind_review.py score --sheet ciega.xlsx --key ciega.key.json
    1. Cree un usuario con rol Autor o Editor y una contraseña de aplicación (Usuarios > Perfil > Contraseñas de aplicación).
    2. Aplique con `publish_target = "wordpress"`.
    3. Cargue el secreto:
-      - AWS: `aws secretsmanager put-secret-value --secret-id $(terraform output -raw wordpress_secret_arn) --secret-string '{"url":"https://<sitio>","user":"<usuario>","app_password":"<contraseña>"}'`
-      - Google Cloud: `printf '<json>' | gcloud secrets versions add writing-assistant-dev-wordpress --data-file=-`
-      - Azure: aplique con `secret_officer_object_ids` (quien carga la credencial) y luego `az keyvault secret set --vault-name $(terraform output -raw editorial_key_vault_name) -n wp-credentials --value '<json>'`. Es un Key Vault editorial aparte: la identidad del agente lee el Key Vault del caso y no debe poder leer esta credencial.
+      - Prepare `wordpress.json` con `{"url":"https://<sitio>","user":"<usuario>","app_password":"<contraseña>"}` y bórrelo después (`shred -u wordpress.json`).
+      - AWS: `aws secretsmanager put-secret-value --secret-id $(terraform output -raw wordpress_secret_arn) --secret-string file://wordpress.json`
+      - Google Cloud: `gcloud secrets versions add writing-assistant-dev-wordpress --data-file=wordpress.json`
+      - Azure: aplique con `secret_officer_object_ids` (quien carga la credencial) y luego `az keyvault secret set --vault-name $(terraform output -raw editorial_key_vault_name) -n wp-credentials --file wordpress.json`. Es un Key Vault editorial aparte: la identidad del agente lee el Key Vault del caso y no debe poder leer esta credencial.
    4. El editor define `PUBLISH_TARGET=wordpress` y `WP_CREDENTIALS_SECRET_ID` (ARN, recurso de Secret Manager o `wp-credentials` con `KEY_VAULT_URI` igual a la salida `editorial_key_vault_uri`).
 2. Uso diario por 3 a 5 redactores. Cada edición queda registrada con su porcentaje de cambio.
 3. Mida horas por pieza, rondas de revisión (acción `report`) y desempeño del contenido publicado (lecturas, interacción).

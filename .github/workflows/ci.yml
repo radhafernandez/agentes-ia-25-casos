@@ -49,6 +49,8 @@ jobs:
         run: pytest -q
       - name: Golden set (replay)
         run: python evals/run_eval.py --mode replay
+      - name: Consistencia entre código, infraestructura y README
+        run: python ../../tools/check_case.py .
 
   iac:
     needs: discover
