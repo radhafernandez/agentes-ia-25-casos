@@ -16,9 +16,7 @@ model_resource_arns = [
 # Acceso de usuarios (docs/identidad.md).
 # Ruta A, IAM Identity Center: asigne el conjunto de permisos que referencia la salida invoke_policy_name.
 # invoker_read_prefixes = ["sf/hygiene/"]
-# Ruta B, autorizador JWT con Entra ID (deshabilita SigV4 en este runtime):
-# oidc_discovery_url    = "https://login.microsoftonline.com/<tenant>/v2.0/.well-known/openid-configuration"
-# oidc_allowed_audience = ["<client-id-de-la-app>"]
+# Ruta B (autorizador JWT) no aplica: las tareas programadas invocan el runtime con SigV4 (access.tf lo impide).
 
 # ---------- Caso 24: Salesforce y Entra ID ----------
 sf_login_url = "https://<dominio>.my.salesforce.com"

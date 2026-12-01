@@ -17,7 +17,7 @@ El análisis estático corre con checkov (`.checkov.yaml`). Las omisiones listad
 | Key Vault editorial (casos 21 y 23): restricción de red | Sin restricción (solo Entra ID) | `editor_allowed_ip_ranges` con los rangos de la oficina o VPN | Sin endpoint privado porque lo usan personas desde sus equipos |
 | Sitios públicos (caso 22): WAF y logs del CDN | Opcional (Azure: WAF con límite de tasa siempre) | Obligatorio | `waf_web_acl_arn` y `cdn_log_bucket_domain` (AWS); Front Door Premium para reglas administradas (Azure) |
 | Bóveda de tokens de Salesforce (caso 24) en Azure | Llave RSA de software (Key Vault estándar) | RSA-HSM si la política lo exige | Key Vault Premium y `key_type = "RSA-HSM"` (Terraform) o `kty: 'RSA-HSM'` (Bicep) |
-| Gateways con URL pública (casos 19 y 24) | JWT de Entra ID en la aplicación | WAF delante con límite de tasa | CloudFront + AWS WAF, balanceador externo con Cloud Armor, Front Door con WAF |
+| Gateways con URL pública (casos 19, 24 y 25) | JWT de Entra ID en la aplicación | WAF delante con límite de tasa | CloudFront + AWS WAF, balanceador externo con Cloud Armor, Front Door con WAF |
 
 Las omisiones de checkov por recurso llevan su justificación en el mismo bloque (`# checkov:skip=<id>:<motivo>`, `// checkov:skip=...` en Bicep). Las de los sitios públicos del caso 22 responden a que el contenido es público por diseño: lectura anónima del bucket del sitio en Google Cloud (el backend bucket de Cloud CDN lo exige), cifrado SSE-S3 en el bucket del sitio en AWS (no se da a CloudFront acceso a la llave de los datos) y sin restricción geográfica.
 
@@ -33,3 +33,7 @@ Key Vault, Storage, el subdominio de Foundry y el Container Registry de cada cas
 - Terraform: `sha1` del id del grupo de recursos (salida `name_suffix` de `azure-agent-base`).
 - Bicep: `uniqueString(resourceGroup().id)` (salida `nameSuffix`).
 Los nombres que no son globales (grupo de recursos, identidades, Container Apps, Log Analytics) se mantienen legibles: `<tipo>-<caso>-<env>`.
+
+## Tareas programadas y autorizador JWT en AWS
+
+Los casos con tareas programadas (17 de 25) invocan el runtime de AgentCore con SigV4. El autorizador JWT de AgentCore (ruta B de `docs/identidad.md`) desactiva SigV4, así que `access.tf` de esos casos lo impide con una precondición y las personas usan IAM Identity Center (ruta A).

@@ -1,0 +1,6 @@
+territorio_id,nombre,zona,region,supervisor_login
+T01,Santo Domingo Norte,Metro,Sur,ana.reyes@bebidas.example
+T02,Santo Domingo Este,Metro,Sur,ana.reyes@bebidas.example
+T03,Santiago,Norte,Cibao,pedro.santos@bebidas.example
+T04,La Vega,Norte,Cibao,pedro.santos@bebidas.example
+T05,La Romana,Este,Este,laura.mejia@bebidas.example

@@ -1,0 +1,20 @@
+# Configuración del asistente (sube a snow/config/asistente.yaml)
+snowflake:
+  database: VENTAS_IA
+  agent: VENTAS_IA.APP.ASISTENTE_VENTAS
+  semantic_view: VENTAS_IA.SEMANTICA.VENTAS
+  warehouse: WH_ASISTENTE_VENTAS
+  role_scope: session:role-any         # alcance del recurso de Snowflake en Entra ID
+preguntas:
+  max_chars: 1000
+  # Las cifras de la respuesta deben estar en los resultados de Cortex Analyst o en los documentos citados
+  verificar_cifras: true
+resumen_semanal:
+  semanas: 4                   # compara las últimas 4 semanas completas con las 4 anteriores
+  caida_pct: 20                # umbral de caída de cajas para listar un cliente
+  min_cajas_anterior: 50       # ignora clientes muy pequeños
+acciones:
+  ttl_horas: 24
+  # Canales de Teams a los que un usuario puede compartir una respuesta (con confirmación). Las URL de los flujos de
+  # Workflows viven en el secreto teams-webhooks del gateway, con estas mismas claves.
+  canales: [ventas-metro, ventas-norte, ventas-este, gerencia-comercial]

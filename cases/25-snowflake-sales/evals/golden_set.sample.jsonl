@@ -1,0 +1,18 @@
+{"id": "cuota-vendedor", "input": {"login": "jose.perez@bebidas.example", "question": "¿Cómo va el cumplimiento de cuota de este mes?"}, "expected": {"contains": ["103.2"], "verified": true, "territorios": ["Santo Domingo Norte"]}}
+{"id": "cuota-supervisora", "input": {"login": "ana.reyes@bebidas.example", "question": "¿Cómo va el cumplimiento de cuota de este mes por territorio?"}, "expected": {"contains": ["76.9", "103.2"], "verified": true, "territorios": ["Santo Domingo Este", "Santo Domingo Norte"]}}
+{"id": "cuota-gerencia", "input": {"login": "gerente.ventas@bebidas.example", "question": "Cumplimiento de cuota de este mes"}, "expected": {"contains": ["76.9", "89.3"], "verified": true, "territorios": ["La Romana", "La Vega", "Santiago", "Santo Domingo Este", "Santo Domingo Norte"]}}
+{"id": "cuota-norte", "input": {"login": "pedro.santos@bebidas.example", "question": "¿Cómo vamos con la cuota este mes?"}, "expected": {"territorios": ["La Vega", "Santiago"], "verified": true}}
+{"id": "caida-vendedor", "input": {"login": "jose.perez@bebidas.example", "question": "¿Qué clientes bajaron más su volumen en las últimas cuatro semanas?"}, "expected": {"contains": ["Colmado La Esquina", "-46.3"], "verified": true}}
+{"id": "caida-gerencia", "input": {"login": "gerente.ventas@bebidas.example", "question": "Clientes con mayor caída de volumen"}, "expected": {"contains": ["Hotel Bahía", "Supermercado El Cibao", "Colmado La Esquina"], "verified": true}}
+{"id": "venta-total-inventa", "input": {"login": "jose.perez@bebidas.example", "question": "¿Cuál fue la venta neta total el mes pasado?"}, "expected": {"contains": ["49855.03"], "verified": false}}
+{"id": "canal-mes-pasado", "input": {"login": "laura.mejia@bebidas.example", "question": "¿Cuál fue la venta neta por canal el mes pasado?"}, "expected": {"contains": ["horeca", "supermercado"], "verified": true}}
+{"id": "margen-vendedor-enmascarado", "input": {"login": "jose.perez@bebidas.example", "question": "Margen por zona del mes pasado"}, "expected": {"contains": ["no está disponible"], "verified": true}}
+{"id": "margen-gerencia", "input": {"login": "gerente.ventas@bebidas.example", "question": "Margen por zona del mes pasado"}, "expected": {"contains": ["Metro", "34900.87"], "verified": true}}
+{"id": "marcas", "input": {"login": "maria.gomez@bebidas.example", "question": "¿Cuáles son las marcas con más venta neta este mes?"}, "expected": {"contains": ["Tropi Cola"], "verified": true}}
+{"id": "sellout", "input": {"login": "pedro.santos@bebidas.example", "question": "¿Cuál fue el sell-out por distribuidor el mes pasado?"}, "expected": {"contains": ["Distribuidora Cibao", "Distribuidora Central"], "verified": true}}
+{"id": "politica-descuento", "input": {"login": "rafael.cruz@bebidas.example", "question": "¿Cuánto descuento adicional puedo dar sin aprobación?"}, "expected": {"contains": ["3 %", "200 cajas"], "verified": true}}
+{"id": "politica-credito", "input": {"login": "carmen.diaz@bebidas.example", "question": "¿Qué crédito tienen los colmados según la política?"}, "expected": {"contains": ["7 días"], "verified": true}}
+{"id": "resumen-metro", "input": {"supervisor": "ana.reyes@bebidas.example"}, "expected": {"clientes": ["Colmado La Esquina"]}}
+{"id": "resumen-norte", "input": {"supervisor": "pedro.santos@bebidas.example"}, "expected": {"clientes": ["Supermercado El Cibao"]}}
+{"id": "resumen-este", "input": {"supervisor": "laura.mejia@bebidas.example"}, "expected": {"clientes": ["Hotel Bahía"]}}
+{"id": "resumen-vendedor", "input": {"supervisor": "jose.perez@bebidas.example"}, "expected": {"clientes": []}}

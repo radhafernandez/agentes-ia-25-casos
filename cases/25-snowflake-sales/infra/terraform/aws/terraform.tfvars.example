@@ -1,0 +1,29 @@
+region = "us-east-1"
+env    = "dev"
+
+# Copie los valores vigentes desde la consola de Bedrock > Inference profiles, o:
+#   aws bedrock list-inference-profiles --region us-east-1 --query "inferenceProfileSummaries[].inferenceProfileId"
+model_id      = "<perfil-de-inferencia-modelo-principal>"
+fast_model_id = "<perfil-de-inferencia-modelo-rapido>"
+
+# Incluya el ARN del perfil de inferencia y los ARNs de los modelos fundacionales que enruta.
+model_resource_arns = [
+  "arn:aws:bedrock:us-east-1:<cuenta>:inference-profile/<perfil-principal>",
+  "arn:aws:bedrock:us-east-1:<cuenta>:inference-profile/<perfil-rapido>",
+  "arn:aws:bedrock:*::foundation-model/*",
+]
+
+# Acceso de usuarios (docs/identidad.md).
+# Ruta A, IAM Identity Center: asigne el conjunto de permisos que referencia la salida invoke_policy_name.
+# invoker_read_prefixes = ["snow/weekly/", "snow/reports/"]
+# Ruta B (autorizador JWT) no aplica: las tareas programadas invocan el runtime con SigV4 (access.tf lo impide).
+
+
+# ---------- Caso 25: Snowflake y Entra ID ----------
+snowflake_account    = "<org>-<cuenta>"
+entra_tenant_id      = "<id-del-inquilino>"
+snowflake_app_id_uri = "api://<recurso-snowflake>"   # Application ID URI del recurso de Snowflake (snowflake/README.md, sección 2)
+# snowflake_scope    = "session:role-any"
+# snowflake_warehouse = "WH_ASISTENTE_VENTAS"
+# allowed_origins    = ""   # vacío: Teams y Copilot Studio llaman servidor a servidor
+# schedule_timezone  = "America/Santo_Domingo"

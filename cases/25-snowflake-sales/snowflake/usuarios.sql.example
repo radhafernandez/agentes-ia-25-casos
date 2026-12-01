@@ -1,0 +1,14 @@
+-- Caso 25. Personas del piloto (copie a usuarios.sql, no lo suba al repositorio). LOGIN_NAME debe ser el UPN de Entra ID
+-- (claim upn del token). Sin contraseña: solo entran con el token de Entra ID (o SSO con SAML si ya lo usan).
+USE ROLE ACCOUNTADMIN;
+CREATE USER IF NOT EXISTS JOSEPEREZ LOGIN_NAME = 'jose.perez@empresa.com' DEFAULT_ROLE = VENTAS_VENDEDOR
+  DEFAULT_WAREHOUSE = WH_ASISTENTE_VENTAS DEFAULT_SECONDARY_ROLES = ();
+GRANT ROLE VENTAS_VENDEDOR TO USER JOSEPEREZ;
+CREATE USER IF NOT EXISTS ANAREYES LOGIN_NAME = 'ana.reyes@empresa.com' DEFAULT_ROLE = VENTAS_SUPERVISOR
+  DEFAULT_WAREHOUSE = WH_ASISTENTE_VENTAS DEFAULT_SECONDARY_ROLES = ();
+GRANT ROLE VENTAS_SUPERVISOR TO USER ANAREYES;
+
+USE ROLE VENTAS_IA_OWNER;
+INSERT INTO VENTAS_IA.SEGURIDAD.ACCESO_TERRITORIO (user_name, territorio_id) VALUES ('JOSEPEREZ', 'T01'), ('ANAREYES', 'T01'), ('ANAREYES', 'T02');
+-- Gerencia nacional y BI: INSERT INTO VENTAS_IA.SEGURIDAD.ACCESO_TOTAL (user_name, motivo) VALUES ('<USUARIO>', '<motivo>');
+-- En producción, provisione usuarios con SCIM desde Entra ID y mantenga ACCESO_TERRITORIO desde su sistema de territorios.

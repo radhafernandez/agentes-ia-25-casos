@@ -43,6 +43,12 @@ En Google Cloud, la región de los modelos va en `AGENT_MODEL_LOCATION` (variabl
 
 Credenciales de integraciones (CRM, proveedores de datos): solo en Secrets Manager, Secret Manager o Key Vault, leídas por el agente con su identidad mediante `agentkit.secrets`; nunca como valores en Terraform ni en variables de entorno.
 
+Cuando un SaaS acepta identidades de nube o tokens de Entra ID, no hay credencial que guardar:
+- el caso 25 entra a Snowflake con la identidad del runtime (federación de identidades de la carga de trabajo) y reenvía el token de Entra ID de cada persona (External OAuth);
+- el caso 24 guarda refresh tokens de Salesforce por persona, cifrados con una llave que solo el gateway puede usar.
+
+En Azure, los nombres globales (Key Vault, Storage, Foundry, Container Registry) llevan un sufijo determinista por grupo de recursos (`docs/seguridad-iac.md`).
+
 ## Inicio rápido (sin credenciales)
 
 ```bash

@@ -10,6 +10,8 @@ param location string = resourceGroup().location
 param readerGroupObjectIds array = []
 @description('Quienes cargan y rotan los secretos')
 param secretOfficerObjectIds array = []
+@description('Identidades administradas que leen los secretos (p. ej. el gateway del caso 25)')
+param readerServicePrincipalIds array = []
 @description('Rangos públicos permitidos; vacío: sin restricción de red (solo Entra ID)')
 param allowedIpRanges array = []
 
@@ -41,6 +43,16 @@ resource reader 'Microsoft.Authorization/roleAssignments@2022-04-01' = [for g in
   properties: {
     principalId: g
     principalType: 'Group'
+    roleDefinitionId: subscriptionResourceId('Microsoft.Authorization/roleDefinitions', readerRoleId)
+  }
+}]
+
+resource spReader 'Microsoft.Authorization/roleAssignments@2022-04-01' = [for sp in readerServicePrincipalIds: {
+  scope: kv
+  name: guid(kv.id, sp, readerRoleId)
+  properties: {
+    principalId: sp
+    principalType: 'ServicePrincipal'
     roleDefinitionId: subscriptionResourceId('Microsoft.Authorization/roleDefinitions', readerRoleId)
   }
 }]

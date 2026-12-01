@@ -127,7 +127,7 @@ Las personas entran con su cuenta de Microsoft Entra ID en las tres nubes y se a
 | Google Cloud | `invoker_members = ["principalSet://iam.googleapis.com/locations/global/workforcePools/<pool>/group/<id-grupo-entra>"]` e `invoker_read_prefixes = ["<prefijo-de-salidas>/"]`. |
 | Azure | `invoker_group_object_ids = ["<id-grupo-entra>"]` e `invoker_read_prefixes = ["<prefijo-de-salidas>/"]` (Bicep: `invokerGroupObjectIds`, `invokerReadPrefixes`). |
 
-En AWS también puede usar la ruta B (autorizador JWT de AgentCore con `oidc_discovery_url` y `oidc_allowed_audience`) si un front propio trae el token del usuario.
+En AWS use la ruta A: el escaneo periódico invoca el runtime con SigV4, y el autorizador JWT de AgentCore (ruta B) lo desactivaría. `access.tf` lo impide con una precondición.
 
 ## Runbook
 

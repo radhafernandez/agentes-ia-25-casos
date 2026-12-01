@@ -181,6 +181,16 @@ El caso 24 no usa una cuenta técnica para leer y escribir en Salesforce. Cada p
 
 Al deshabilitar a una persona en Entra ID, pierde el acceso al gateway. Al desactivarla en Salesforce, su refresh token deja de servir.
 
+### Token de la persona reenviado a un SaaS con External OAuth (caso 25)
+
+Snowflake acepta tokens de Entra ID directamente (External OAuth), así que el caso 25 no guarda ningún token:
+- El cliente (Teams, Copilot Studio o web) pide a Entra ID un token para el recurso de Snowflake, con el ámbito `session:role-any`. El recurso exige asignación al grupo del piloto.
+- El gateway valida firma, emisor, audiencia, inquilino, alcance y `upn`, y reenvía el mismo token a Cortex Agents. No lo escribe en registros ni auditoría.
+- Snowflake busca al usuario por `LOGIN_NAME` = UPN y abre la sesión con su rol predeterminado. La política de acceso por fila (territorio) y el enmascaramiento deciden qué ve. Los roles administrativos están bloqueados para estos tokens.
+- Lo programado (resumen semanal y uso) usa el usuario de servicio `SVC_ASISTENTE_VENTAS`, sin secretos: federación de identidades de la carga de trabajo (WIF) con el rol del runtime (AWS), la cuenta de servicio del agente (Google Cloud) o la identidad administrada (Azure).
+
+Al deshabilitar a una persona en Entra ID, deja de obtener tokens para Snowflake; al desactivarla en Snowflake (o por SCIM), Snowflake los rechaza.
+
 ## Acceso condicional y controles recomendados en Entra ID
 
 - MFA resistente a phishing para los grupos `GRP-AgentesIA-*` y dispositivos administrados para datos sensibles (casos de salud y legales).

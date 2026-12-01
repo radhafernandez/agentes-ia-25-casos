@@ -1,0 +1,165 @@
+# Vista semántica de ventas (caso 25). deploy_snowflake.py la crea con SYSTEM$CREATE_SEMANTIC_VIEW_FROM_YAML en
+# {{DB}}.SEMANTICA, reemplazando {{DB}}. Las métricas oficiales se acuerdan con finanzas (fase 0) y cada pregunta mal
+# respondida que BI corrige se agrega a verified_queries (scripts/feedback_to_verified.py).
+name: VENTAS
+description: >-
+  Ventas semanales de bebidas por cliente, producto y territorio; cuotas mensuales por territorio y sell-out de
+  distribuidores. Moneda USD; volumen en cajas; la semana empieza el lunes.
+tables:
+  - name: ventas
+    description: Ventas semanales por cliente y producto. fecha es el lunes de la semana.
+    synonyms: [facturación, ventas semanales, pedidos]
+    base_table: {database: "{{DB}}", schema: DATOS, table: VENTAS}
+    primary_key: {columns: [venta_id]}
+    dimensions:
+      - {name: venta_id, expr: venta_id, data_type: VARCHAR}
+      - {name: cliente_id, expr: cliente_id, data_type: VARCHAR}
+      - {name: producto_id, expr: producto_id, data_type: VARCHAR}
+      - {name: territorio_id, expr: territorio_id, data_type: VARCHAR}
+    time_dimensions:
+      - name: fecha
+        synonyms: [semana, fecha de venta]
+        description: Lunes de la semana de venta
+        expr: fecha
+        data_type: DATE
+    facts:
+      - {name: cajas, synonyms: [volumen, unidades], description: Cajas vendidas, expr: cajas, data_type: NUMBER}
+      - {name: venta_neta, synonyms: [ventas, ingresos, facturación neta], description: USD después de descuentos, expr: venta_neta, data_type: NUMBER}
+      - {name: costo, description: Costo en USD (solo supervisores y BI), expr: costo, data_type: NUMBER}
+    metrics:
+      - {name: venta_neta_total, synonyms: [venta neta, total vendido], description: Venta neta en USD, expr: SUM(venta_neta)}
+      - {name: cajas_total, synonyms: [volumen total, cajas vendidas], description: Cajas vendidas, expr: SUM(cajas)}
+      - {name: margen_bruto, synonyms: [margen], description: Venta neta menos costo en USD (nulo para vendedores), expr: SUM(venta_neta) - SUM(costo)}
+      - {name: margen_pct, description: Margen bruto entre venta neta, expr: (SUM(venta_neta) - SUM(costo)) / NULLIF(SUM(venta_neta), 0)}
+      - {name: clientes_con_compra, synonyms: [clientes activos, cobertura], description: Clientes distintos con compra en el periodo, expr: COUNT(DISTINCT cliente_id)}
+  - name: clientes
+    description: Clientes (puntos de venta y distribuidores)
+    synonyms: [puntos de venta, cuentas]
+    base_table: {database: "{{DB}}", schema: DATOS, table: CLIENTES}
+    primary_key: {columns: [cliente_id]}
+    dimensions:
+      - {name: cliente_id, expr: cliente_id, data_type: VARCHAR}
+      - {name: cliente, synonyms: [nombre del cliente, cuenta], expr: nombre, data_type: VARCHAR}
+      - name: canal
+        synonyms: [tipo de cliente, segmento]
+        description: colmado, supermercado, horeca o distribuidor
+        expr: canal
+        data_type: VARCHAR
+        is_enum: true
+        sample_values: [colmado, supermercado, horeca, distribuidor]
+      - {name: vendedor, synonyms: [ejecutivo, vendedor de ruta], expr: vendedor_login, data_type: VARCHAR}
+  - name: productos
+    description: Catálogo de productos
+    base_table: {database: "{{DB}}", schema: DATOS, table: PRODUCTOS}
+    primary_key: {columns: [producto_id]}
+    dimensions:
+      - {name: producto_id, expr: producto_id, data_type: VARCHAR}
+      - {name: sku, expr: sku, data_type: VARCHAR}
+      - {name: marca, synonyms: [producto, nombre del producto], expr: marca, data_type: VARCHAR}
+      - name: categoria
+        synonyms: [línea, familia]
+        expr: categoria
+        data_type: VARCHAR
+        is_enum: true
+        sample_values: [Refrescos, Agua, Jugos, Maltas, Energizantes]
+  - name: territorios
+    description: Territorios de venta agrupados en zonas y regiones
+    base_table: {database: "{{DB}}", schema: DATOS, table: TERRITORIOS}
+    primary_key: {columns: [territorio_id]}
+    dimensions:
+      - {name: territorio_id, expr: territorio_id, data_type: VARCHAR}
+      - {name: territorio, synonyms: [ruta, plaza], expr: nombre, data_type: VARCHAR}
+      - {name: zona, expr: zona, data_type: VARCHAR, is_enum: true, sample_values: [Metro, Norte, Este]}
+      - {name: region, expr: region, data_type: VARCHAR}
+      - {name: supervisor, synonyms: [supervisor de zona], expr: supervisor_login, data_type: VARCHAR}
+  - name: cuotas
+    description: Cuota mensual en cajas por territorio
+    synonyms: [metas, objetivos]
+    base_table: {database: "{{DB}}", schema: DATOS, table: CUOTAS}
+    primary_key: {columns: [mes, territorio_id]}
+    dimensions:
+      - {name: territorio_id, expr: territorio_id, data_type: VARCHAR}
+    time_dimensions:
+      - {name: mes, description: Primer día del mes de la cuota, expr: mes, data_type: DATE}
+    facts:
+      - {name: cuota_cajas, synonyms: [meta en cajas], expr: cuota_cajas, data_type: NUMBER}
+    metrics:
+      - {name: cuota_cajas_total, synonyms: [cuota, meta], expr: SUM(cuota_cajas)}
+  - name: sell_out
+    description: Venta de los distribuidores a sus puntos de venta, por semana
+    synonyms: [sell out, salida de distribuidor]
+    base_table: {database: "{{DB}}", schema: DATOS, table: SELL_OUT}
+    primary_key: {columns: [semana, distribuidor_id, producto_id]}
+    dimensions:
+      - {name: distribuidor_id, expr: distribuidor_id, data_type: VARCHAR}
+      - {name: producto_id, expr: producto_id, data_type: VARCHAR}
+      - {name: territorio_id, expr: territorio_id, data_type: VARCHAR}
+    time_dimensions:
+      - {name: semana, expr: semana, data_type: DATE}
+    facts:
+      - {name: cajas_sell_out, expr: cajas_sell_out, data_type: NUMBER}
+      - {name: puntos_venta_activos, expr: puntos_venta_activos, data_type: NUMBER}
+    metrics:
+      - {name: sell_out_cajas, synonyms: [sell out total], expr: SUM(cajas_sell_out)}
+relationships:
+  - {name: ventas_clientes, left_table: ventas, right_table: clientes, relationship_columns: [{left_column: cliente_id, right_column: cliente_id}], join_type: left_outer, relationship_type: many_to_one}
+  - {name: ventas_productos, left_table: ventas, right_table: productos, relationship_columns: [{left_column: producto_id, right_column: producto_id}], join_type: left_outer, relationship_type: many_to_one}
+  - {name: ventas_territorios, left_table: ventas, right_table: territorios, relationship_columns: [{left_column: territorio_id, right_column: territorio_id}], join_type: left_outer, relationship_type: many_to_one}
+  - {name: cuotas_territorios, left_table: cuotas, right_table: territorios, relationship_columns: [{left_column: territorio_id, right_column: territorio_id}], join_type: left_outer, relationship_type: many_to_one}
+  - {name: sell_out_productos, left_table: sell_out, right_table: productos, relationship_columns: [{left_column: producto_id, right_column: producto_id}], join_type: left_outer, relationship_type: many_to_one}
+  - {name: sell_out_distribuidores, left_table: sell_out, right_table: clientes, relationship_columns: [{left_column: distribuidor_id, right_column: cliente_id}], join_type: left_outer, relationship_type: many_to_one}
+  - {name: sell_out_territorios, left_table: sell_out, right_table: territorios, relationship_columns: [{left_column: territorio_id, right_column: territorio_id}], join_type: left_outer, relationship_type: many_to_one}
+custom_instructions: >-
+  "Mes pasado" es el mes calendario anterior al actual. "Este mes" va del día 1 a la última semana completa.
+  Cumplimiento de cuota = cajas vendidas en el mes / cuota en cajas del mismo mes y territorio. Redondea porcentajes a
+  un decimal y montos a dos decimales. No uses costo ni margen si el resultado viene nulo: indica que el usuario no
+  tiene acceso a esa información.
+verified_queries:
+  - name: venta_neta_por_canal_mes_pasado
+    question: ¿Cuál fue la venta neta por canal el mes pasado?
+    use_as_onboarding_question: true
+    sql: >-
+      SELECT c.canal, SUM(v.venta_neta) AS venta_neta_total FROM __ventas v JOIN __clientes c ON v.cliente_id = c.cliente_id
+      WHERE v.fecha >= DATE_TRUNC('month', DATEADD(month, -1, CURRENT_DATE())) AND v.fecha < DATE_TRUNC('month', CURRENT_DATE())
+      GROUP BY c.canal ORDER BY venta_neta_total DESC
+  - name: cumplimiento_cuota_mes_actual
+    question: ¿Cómo va el cumplimiento de cuota de este mes por territorio?
+    use_as_onboarding_question: true
+    sql: >-
+      WITH v AS (SELECT territorio_id, SUM(cajas) AS cajas FROM __ventas WHERE fecha >= DATE_TRUNC('month', CURRENT_DATE()) GROUP BY territorio_id),
+      q AS (SELECT territorio_id, SUM(cuota_cajas) AS cuota FROM __cuotas WHERE mes = DATE_TRUNC('month', CURRENT_DATE()) GROUP BY territorio_id)
+      SELECT t.territorio, q.cuota AS cuota_cajas, COALESCE(v.cajas, 0) AS cajas_vendidas,
+      ROUND(100 * COALESCE(v.cajas, 0) / NULLIF(q.cuota, 0), 1) AS cumplimiento_pct
+      FROM q JOIN __territorios t ON q.territorio_id = t.territorio_id LEFT JOIN v ON v.territorio_id = q.territorio_id
+      ORDER BY cumplimiento_pct
+  - name: clientes_con_caida_4_semanas
+    question: ¿Qué clientes bajaron más su volumen en las últimas cuatro semanas?
+    use_as_onboarding_question: true
+    sql: >-
+      WITH s AS (SELECT DATEADD(week, -1, DATE_TRUNC('week', CURRENT_DATE())) AS ultima),
+      a AS (SELECT v.cliente_id,
+      SUM(IFF(v.fecha > DATEADD(week, -4, s.ultima), v.cajas, 0)) AS actual,
+      SUM(IFF(v.fecha <= DATEADD(week, -4, s.ultima), v.cajas, 0)) AS anterior
+      FROM __ventas v, s WHERE v.fecha > DATEADD(week, -8, s.ultima) AND v.fecha <= s.ultima GROUP BY v.cliente_id)
+      SELECT c.cliente, c.canal, a.anterior AS cajas_4_semanas_previas, a.actual AS cajas_ultimas_4_semanas,
+      ROUND(100 * (a.actual - a.anterior) / NULLIF(a.anterior, 0), 1) AS variacion_pct
+      FROM a JOIN __clientes c ON a.cliente_id = c.cliente_id WHERE a.anterior > 0 ORDER BY variacion_pct LIMIT 10
+  - name: top_marcas_venta_neta_mes
+    question: ¿Cuáles son las marcas con más venta neta este mes?
+    sql: >-
+      SELECT p.marca, SUM(v.venta_neta) AS venta_neta_total, SUM(v.cajas) AS cajas_total FROM __ventas v
+      JOIN __productos p ON v.producto_id = p.producto_id WHERE v.fecha >= DATE_TRUNC('month', CURRENT_DATE())
+      GROUP BY p.marca ORDER BY venta_neta_total DESC
+  - name: sell_out_por_distribuidor_mes_pasado
+    question: ¿Cuál fue el sell-out por distribuidor el mes pasado?
+    sql: >-
+      SELECT c.cliente AS distribuidor, SUM(s.cajas_sell_out) AS sell_out_cajas FROM __sell_out s
+      JOIN __clientes c ON s.distribuidor_id = c.cliente_id
+      WHERE s.semana >= DATE_TRUNC('month', DATEADD(month, -1, CURRENT_DATE())) AND s.semana < DATE_TRUNC('month', CURRENT_DATE())
+      GROUP BY c.cliente ORDER BY sell_out_cajas DESC
+  - name: venta_neta_por_zona_semanal
+    question: Venta neta por zona en las últimas 8 semanas
+    sql: >-
+      SELECT t.zona, v.fecha AS semana, SUM(v.venta_neta) AS venta_neta_total FROM __ventas v
+      JOIN __territorios t ON v.territorio_id = t.territorio_id
+      WHERE v.fecha >= DATEADD(week, -8, DATE_TRUNC('week', CURRENT_DATE())) GROUP BY t.zona, v.fecha ORDER BY t.zona, semana

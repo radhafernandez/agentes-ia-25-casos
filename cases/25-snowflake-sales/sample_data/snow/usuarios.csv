@@ -1,0 +1,11 @@
+user_name,login_name,default_role
+GVENTAS,gerente.ventas@bebidas.example,VENTAS_SUPERVISOR
+BIANALISTA,bi.analista@bebidas.example,VENTAS_BI
+JOSEPEREZ,jose.perez@bebidas.example,VENTAS_VENDEDOR
+MARIAGOMEZ,maria.gomez@bebidas.example,VENTAS_VENDEDOR
+LUISTAVAREZ,luis.tavarez@bebidas.example,VENTAS_VENDEDOR
+CARMENDIAZ,carmen.diaz@bebidas.example,VENTAS_VENDEDOR
+RAFAELCRUZ,rafael.cruz@bebidas.example,VENTAS_VENDEDOR
+ANAREYES,ana.reyes@bebidas.example,VENTAS_SUPERVISOR
+LAURAMEJIA,laura.mejia@bebidas.example,VENTAS_SUPERVISOR
+PEDROSANTOS,pedro.santos@bebidas.example,VENTAS_SUPERVISOR

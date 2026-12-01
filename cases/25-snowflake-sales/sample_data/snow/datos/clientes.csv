@@ -1,0 +1,41 @@
+cliente_id,nombre,canal,territorio_id,vendedor_login,telefono
+C001,Colmado La Esquina,colmado,T01,jose.perez@bebidas.example,809-555-1001
+C002,Supermercado Villa Mella,supermercado,T01,jose.perez@bebidas.example,809-555-1002
+C003,Colmado Don Pepe,colmado,T01,jose.perez@bebidas.example,809-555-1003
+C004,Cafetería Los Prados,horeca,T01,jose.perez@bebidas.example,809-555-1004
+C005,Colmado El Progreso,colmado,T01,jose.perez@bebidas.example,809-555-1005
+C006,Supermercado Norte Plaza,supermercado,T01,jose.perez@bebidas.example,809-555-1006
+C007,Restaurante El Fogón,horeca,T01,jose.perez@bebidas.example,809-555-1007
+C008,Distribuidora Norte,distribuidor,T01,jose.perez@bebidas.example,809-555-1008
+C009,Colmado Los Mina,colmado,T02,maria.gomez@bebidas.example,809-555-1009
+C010,Supermercado Megacentro,supermercado,T02,maria.gomez@bebidas.example,809-555-1010
+C011,Colmado La Fe,colmado,T02,maria.gomez@bebidas.example,809-555-1011
+C012,Bar El Malecón,horeca,T02,maria.gomez@bebidas.example,809-555-1012
+C013,Colmado San Isidro,colmado,T02,maria.gomez@bebidas.example,809-555-1013
+C014,Supermercado Las Américas,supermercado,T02,maria.gomez@bebidas.example,809-555-1014
+C015,Pica Pollo Don Luis,horeca,T02,maria.gomez@bebidas.example,809-555-1015
+C016,Distribuidora Oriental,distribuidor,T02,maria.gomez@bebidas.example,809-555-1016
+C017,Supermercado El Cibao,supermercado,T03,luis.tavarez@bebidas.example,809-555-1017
+C018,Colmado Gurabo,colmado,T03,luis.tavarez@bebidas.example,809-555-1018
+C019,Colmado Los Jardines,colmado,T03,luis.tavarez@bebidas.example,809-555-1019
+C020,Restaurante La Terraza,horeca,T03,luis.tavarez@bebidas.example,809-555-1020
+C021,Colmado Pekín,colmado,T03,luis.tavarez@bebidas.example,809-555-1021
+C022,Supermercado Bella Vista,supermercado,T03,luis.tavarez@bebidas.example,809-555-1022
+C023,Cafetería Monumento,horeca,T03,luis.tavarez@bebidas.example,809-555-1023
+C024,Distribuidora Cibao,distribuidor,T03,luis.tavarez@bebidas.example,809-555-1024
+C025,Colmado Río Verde,colmado,T04,carmen.diaz@bebidas.example,809-555-1025
+C026,Supermercado La Vega Real,supermercado,T04,carmen.diaz@bebidas.example,809-555-1026
+C027,Colmado Pontón,colmado,T04,carmen.diaz@bebidas.example,809-555-1027
+C028,Restaurante Santo Cerro,horeca,T04,carmen.diaz@bebidas.example,809-555-1028
+C029,Colmado Villa Rosa,colmado,T04,carmen.diaz@bebidas.example,809-555-1029
+C030,Supermercado Jarabacoa,supermercado,T04,carmen.diaz@bebidas.example,809-555-1030
+C031,Bar La Esquina Vegana,horeca,T04,carmen.diaz@bebidas.example,809-555-1031
+C032,Distribuidora Central,distribuidor,T04,carmen.diaz@bebidas.example,809-555-1032
+C033,Hotel Bahía,horeca,T05,rafael.cruz@bebidas.example,809-555-1033
+C034,Colmado Villa Verde,colmado,T05,rafael.cruz@bebidas.example,809-555-1034
+C035,Supermercado La Romana,supermercado,T05,rafael.cruz@bebidas.example,809-555-1035
+C036,Restaurante Casa de Campo,horeca,T05,rafael.cruz@bebidas.example,809-555-1036
+C037,Colmado Piedra Linda,colmado,T05,rafael.cruz@bebidas.example,809-555-1037
+C038,Supermercado Bayahíbe,supermercado,T05,rafael.cruz@bebidas.example,809-555-1038
+C039,Bar El Muelle,horeca,T05,rafael.cruz@bebidas.example,809-555-1039
+C040,Distribuidora del Este,distribuidor,T05,rafael.cruz@bebidas.example,809-555-1040

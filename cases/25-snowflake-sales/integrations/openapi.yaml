@@ -1,0 +1,154 @@
+openapi: 3.0.3
+# Gateway del caso 25 para el conector personalizado de Copilot Studio o Power Platform (Teams) y para clientes web.
+# Cada llamada lleva un token de Microsoft Entra ID emitido para el recurso de Snowflake (snowflake/README.md, sección 2).
+# El gateway lo valida y lo reenvía a Cortex Agents; Snowflake aplica el usuario, el rol y el acceso por territorio.
+# Reemplace <host-del-gateway>, <tenant> y api://snowflake-ventas antes de importar.
+info:
+  title: Asistente de ventas sobre Snowflake
+  version: "1.0"
+servers:
+  - url: https://<host-del-gateway>
+security:
+  - entra: [session_role_any]
+components:
+  securitySchemes:
+    entra:
+      type: oauth2
+      flows:
+        authorizationCode:
+          authorizationUrl: https://login.microsoftonline.com/<tenant>/oauth2/v2.0/authorize
+          tokenUrl: https://login.microsoftonline.com/<tenant>/oauth2/v2.0/token
+          scopes:
+            session_role_any: "api://snowflake-ventas/session:role-any"
+  schemas:
+    Table:
+      type: object
+      properties:
+        title: {type: string}
+        sql: {type: string}
+        columns: {type: array, items: {type: string}}
+        rows: {type: array, items: {type: array, items: {}}}
+        row_count: {type: integer}
+        truncated: {type: boolean}
+    Answer:
+      type: object
+      properties:
+        request_id: {type: string}
+        answer: {type: string}
+        verified: {type: boolean, description: "false si alguna cifra del texto no está en los resultados ni en las citas"}
+        unverified_numbers: {type: array, items: {type: string}}
+        sql: {type: array, items: {type: string}}
+        tables: {type: array, items: {$ref: "#/components/schemas/Table"}}
+        citations: {type: array, items: {type: object}}
+        chart_spec: {type: string, nullable: true, description: "Vega-Lite"}
+        card: {type: object, description: "Tarjeta adaptativa con SQL, comentarios y compartir"}
+    Error:
+      type: object
+      properties:
+        error: {type: string}
+paths:
+  /api/ask:
+    post:
+      operationId: AskSales
+      summary: Pregunta sobre ventas, cuotas, sell-out o políticas comerciales (solo los datos que la persona puede ver)
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [question]
+              properties:
+                question: {type: string, maxLength: 1000}
+      responses:
+        "200":
+          description: Respuesta con la consulta usada, tablas, citas y verificación
+          content:
+            application/json:
+              schema: {$ref: "#/components/schemas/Answer"}
+        "401": {description: "Token inválido o usuario sin mapeo en Snowflake (LOGIN_NAME = UPN)"}
+        "403": {description: "El rol no puede usar el agente"}
+        "503": {description: "Snowflake ocupado o warehouse suspendido por el monitor de créditos"}
+  /api/feedback:
+    post:
+      operationId: AnswerFeedback
+      summary: Marca una respuesta como correcta o incorrecta (las incorrectas van a BI para consultas verificadas)
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [request_id, correct]
+              properties:
+                request_id: {type: string}
+                correct: {type: boolean}
+                comment: {type: string, maxLength: 1000}
+                expected: {type: string, maxLength: 1000}
+      responses:
+        "200": {description: Registrado}
+        "403": {description: La pregunta es de otra persona}
+  /api/share:
+    post:
+      operationId: ProposeShare
+      summary: Prepara la publicación de una respuesta verificada en un canal de Teams permitido (no publica)
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [request_id, channel]
+              properties:
+                request_id: {type: string}
+                channel: {type: string}
+      responses:
+        "200": {description: Propuesta pendiente y tarjeta para confirmar}
+        "403": {description: Respuesta con cifras sin respaldo o de otra persona}
+  /api/share/confirm:
+    post:
+      operationId: ConfirmShare
+      summary: Publica en el canal la propuesta que la misma persona preparó (vence en 24 horas)
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [proposal_id]
+              properties:
+                proposal_id: {type: string}
+      responses:
+        "200": {description: Publicada}
+  /api/share/cancel:
+    post:
+      operationId: CancelShare
+      summary: Descarta la propuesta
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [proposal_id]
+              properties:
+                proposal_id: {type: string}
+      responses:
+        "200": {description: Descartada}
+  /api/card-action:
+    post:
+      operationId: CardAction
+      summary: "Action.Execute de las tarjetas (verbos feedback, share, share_confirm y share_cancel)"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: {type: object}
+      responses:
+        "200": {description: Resultado de la acción}
+  /api/weekly:
+    get:
+      operationId: MyWeeklySummary
+      summary: Último resumen semanal de clientes con caída de volumen del supervisor que llama
+      responses:
+        "200": {description: Resumen y tarjeta}

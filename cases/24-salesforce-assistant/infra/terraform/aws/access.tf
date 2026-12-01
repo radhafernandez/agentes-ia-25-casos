@@ -68,6 +68,10 @@ resource "terraform_data" "auth_mode" {
       condition     = var.oidc_discovery_url == "" || length(var.oidc_allowed_audience) + length(var.oidc_allowed_clients) > 0
       error_message = "Con oidc_discovery_url indique oidc_allowed_audience (Entra ID) u oidc_allowed_clients."
     }
+    precondition {
+      condition     = var.oidc_discovery_url == ""
+      error_message = "Este caso tiene tareas programadas que invocan el runtime con SigV4: use la ruta A (IAM Identity Center), no el autorizador JWT."
+    }
   }
 }
 

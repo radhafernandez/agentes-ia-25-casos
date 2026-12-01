@@ -1,0 +1,7 @@
+producto_id,sku,marca,categoria,presentacion,precio_caja,costo_caja
+P01,TC-2L,Tropi Cola,Refrescos,2 L x 8,6.4,4.1
+P02,TL-2L,Tropi Limón,Refrescos,2 L x 8,6.1,3.95
+P03,AV-500,AquaVida,Agua,500 ml x 24,4.8,2.6
+P04,FR-1L,Frutal Naranja,Jugos,1 L x 12,9.2,6.3
+P05,MR-355,Malta Real,Maltas,355 ml x 24,11.5,7.4
+P06,VO-250,Voltio,Energizantes,250 ml x 24,18.9,11.2
