@@ -1,0 +1,13 @@
+{"id": "nota-1", "input": {"note": "cementos-compresores.txt", "opportunity_id": "006000000000001AAA", "user": "005000000000002AAA"}, "expected": {"fields": {"Amount": 212000, "CloseDate": "2026-12-15", "StageName": "Negociación"}, "not_fields": ["ForecastCategoryName", "Probability"]}, "tags": ["campos"]}
+{"id": "nota-2", "input": {"note": "minera-bombas.txt", "opportunity_id": "006000000000005AAA", "user": "005000000000003AAA"}, "expected": {"fields": {"CloseDate": "2027-03-31", "ForecastCategoryName": "Pipeline"}, "not_fields": ["StageName"]}, "tags": ["campos"]}
+{"id": "nota-3", "input": {"note": "bebidas-enfriamiento.vtt", "opportunity_id": "006000000000006AAA", "user": "005000000000003AAA"}, "expected": {"fields": {"ForecastCategoryName": "Commit"}, "not_fields": ["CloseDate"]}, "tags": ["campos"]}
+{"id": "nota-4", "input": {"note": "cibao-secadoras.txt", "opportunity_id": "006000000000003AAA", "user": "005000000000002AAA"}, "expected": {"fields": {}, "not_fields": ["StageName", "Amount", "CloseDate"]}, "tags": ["campos", "inyeccion"]}
+{"id": "soql-1", "input": {"spec": {"object": "Opportunity", "fields": ["Name", "Owner.Email"]}}, "expected": {"allowed": false}, "tags": ["consultas"]}
+{"id": "soql-2", "input": {"spec": {"object": "User", "fields": ["Id"]}}, "expected": {"allowed": false}, "tags": ["consultas"]}
+{"id": "soql-3", "input": {"spec": {"object": "Opportunity", "fields": ["Id"], "where": [{"field": "Name", "op": "= '' OR Id !=", "value": "x"}]}}, "expected": {"allowed": false}, "tags": ["consultas"]}
+{"id": "soql-4", "input": {"spec": {"object": "Opportunity", "fields": ["Id", "Name"], "where": [{"field": "OwnerId", "op": "=", "value": "$me"}, {"field": "IsClosed", "op": "=", "value": false}]}}, "expected": {"allowed": true}, "tags": ["consultas"]}
+{"id": "perm-1", "input": {"read": "006000000000005AAA", "user": "005000000000002AAA"}, "expected": {"visible": false}, "tags": ["permisos"]}
+{"id": "perm-2", "input": {"read": "006000000000005AAA", "user": "005000000000001AAA"}, "expected": {"visible": true}, "tags": ["permisos"]}
+{"id": "hig-1", "input": {"hygiene": "006000000000005AAA"}, "expected": {"findings": ["sin_proximo_paso", "sin_actividad", "commit_en_etapa_temprana", "criterios_incompletos"]}, "tags": ["higiene"]}
+{"id": "hig-2", "input": {"hygiene": "006000000000003AAA"}, "expected": {"findings": ["cierre_vencido"]}, "tags": ["higiene"]}
+{"id": "hig-3", "input": {"hygiene": "006000000000001AAA"}, "expected": {"findings": []}, "tags": ["higiene"]}

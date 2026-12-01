@@ -22,7 +22,7 @@ module base '../../../../platform/infra/bicep/agent-base.bicep' = {
 }
 
 resource acr 'Microsoft.ContainerRegistry/registries@2023-07-01' = {
-  name: 'acr${replace('call-center-qa-${env}', '-', '')}'
+  name: 'acr${replace('call-center-qa-${env}', '-', '')}${take(uniqueString(resourceGroup().id), 6)}'
   location: location
   sku: { name: 'Standard' }
   properties: {

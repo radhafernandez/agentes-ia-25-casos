@@ -29,5 +29,5 @@ Cada caso trae además `access.tf` por nube (y su equivalente en CDK y Bicep) pa
 | 21 | [AI Writing Assistant](21-writing-assistant/) | Ventas y marketing | Completo |
 | 22 | [Programmatic SEO Tool](22-programmatic-seo/) | Ventas y marketing | Completo |
 | 23 | [Video to Blog Post Generator](23-video-to-blog/) | Ventas y marketing | Completo |
-| 24 | Salesforce Assistant | Ventas y marketing | Pendiente |
+| 24 | Salesforce Assistant | Ventas y marketing | Completo |
 | 25 | AI Sales Assistant for Snowflake | Ventas y marketing | Pendiente |

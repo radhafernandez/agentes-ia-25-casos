@@ -1,0 +1,23 @@
+[project]
+name = "salesforce-assistant"
+version = "1.0.0"
+description = "Caso 24: Salesforce Assistant"
+requires-python = ">=3.11"
+dependencies = ["agentkit", "pyyaml>=6", "httpx>=0.27", "flask>=3.0", "cryptography>=43"]
+
+[project.optional-dependencies]
+aws = ["agentkit[aws]"]
+gcp = ["agentkit[gcp]", "google-cloud-kms>=3.0", "gunicorn>=23"]
+azure = ["agentkit[azure]", "azure-keyvault-keys>=4.9", "gunicorn>=23"]
+dev = ["agentkit[dev]"]
+
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src", "."]

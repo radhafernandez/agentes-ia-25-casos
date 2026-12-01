@@ -21,7 +21,10 @@ param publicNetworkAccess bool = true
 param logRetentionDays int = 90
 
 var prefix = '${name}-${env}'
-var compact = take(replace(prefix, '-', ''), 18)
+// Key Vault, Storage, el subdominio de Foundry y el ACR de cada caso tienen nombres globales: el sufijo (determinista
+// por grupo de recursos) evita choques entre lectores de la guía y entre dev, staging y prod.
+var suffix = take(uniqueString(resourceGroup().id), 6)
+var compact = '${take(replace(name, '-', ''), 14)}${take(env, 1)}${suffix}'
 var tags = {
   project: name
   env: env
@@ -118,7 +121,7 @@ resource foundry 'Microsoft.CognitiveServices/accounts@2025-06-01' = {
   sku: { name: 'S0' }
   identity: { type: 'SystemAssigned' }
   properties: {
-    customSubDomainName: 'aif-${prefix}'
+    customSubDomainName: 'aif-${prefix}-${suffix}'
     allowProjectManagement: true
     disableLocalAuth: true
     publicNetworkAccess: publicNetworkAccess ? 'Enabled' : 'Disabled'
@@ -209,3 +212,4 @@ output agentIdentityPrincipalId string = identity.properties.principalId
 output keyVaultUri string = kv.properties.vaultUri
 output appInsightsConnectionString string = appi.properties.ConnectionString
 output logAnalyticsWorkspaceId string = logs.id
+output nameSuffix string = suffix

@@ -1,0 +1,544 @@
+{
+ "today": "2026-11-30",
+ "User": [
+  {
+   "Id": "005000000000001AAA",
+   "Name": "Marta Gil",
+   "Email": "marta.gil@industrial.example",
+   "ManagerId": null,
+   "Title": "Gerente regional Caribe"
+  },
+  {
+   "Id": "005000000000002AAA",
+   "Name": "Jorge Peña",
+   "Email": "jorge.pena@industrial.example",
+   "ManagerId": "005000000000001AAA",
+   "Title": "Ejecutivo de cuentas"
+  },
+  {
+   "Id": "005000000000003AAA",
+   "Name": "Lucía Báez",
+   "Email": "lucia.baez@industrial.example",
+   "ManagerId": "005000000000001AAA",
+   "Title": "Ejecutiva de cuentas"
+  },
+  {
+   "Id": "005000000000004AAA",
+   "Name": "Raúl Ortiz",
+   "Email": "raul.ortiz@industrial.example",
+   "ManagerId": null,
+   "Title": "Gerente regional Centroamérica"
+  },
+  {
+   "Id": "005000000000005AAA",
+   "Name": "Sofía Lara",
+   "Email": "sofia.lara@industrial.example",
+   "ManagerId": "005000000000004AAA",
+   "Title": "Ejecutiva de cuentas"
+  }
+ ],
+ "Account": [
+  {
+   "Id": "001000000000001AAA",
+   "Name": "Cementos del Este",
+   "BillingCity": "Santo Domingo",
+   "BillingCountry": "República Dominicana",
+   "Industry": "Construcción",
+   "OwnerId": "005000000000002AAA",
+   "LastModifiedDate": "2026-11-01T12:00:00.000+0000"
+  },
+  {
+   "Id": "001000000000002AAA",
+   "Name": "Agroindustrias Cibao",
+   "BillingCity": "Santiago",
+   "BillingCountry": "República Dominicana",
+   "Industry": "Agroindustria",
+   "OwnerId": "005000000000002AAA",
+   "LastModifiedDate": "2026-11-01T12:00:00.000+0000"
+  },
+  {
+   "Id": "001000000000003AAA",
+   "Name": "Puerto Caucedo Servicios",
+   "BillingCity": "Boca Chica",
+   "BillingCountry": "República Dominicana",
+   "Industry": "Logística",
+   "OwnerId": "005000000000003AAA",
+   "LastModifiedDate": "2026-11-01T12:00:00.000+0000"
+  },
+  {
+   "Id": "001000000000004AAA",
+   "Name": "Minera del Norte",
+   "BillingCity": "Monte Plata",
+   "BillingCountry": "República Dominicana",
+   "Industry": "Minería",
+   "OwnerId": "005000000000003AAA",
+   "LastModifiedDate": "2026-11-01T12:00:00.000+0000"
+  },
+  {
+   "Id": "001000000000005AAA",
+   "Name": "Bebidas Tropicales",
+   "BillingCity": "San Juan",
+   "BillingCountry": "Puerto Rico",
+   "Industry": "Alimentos y bebidas",
+   "OwnerId": "005000000000003AAA",
+   "LastModifiedDate": "2026-11-01T12:00:00.000+0000"
+  },
+  {
+   "Id": "001000000000006AAA",
+   "Name": "Ingenio Azucarero Central",
+   "BillingCity": "La Romana",
+   "BillingCountry": "República Dominicana",
+   "Industry": "Agroindustria",
+   "OwnerId": "005000000000002AAA",
+   "LastModifiedDate": "2026-11-01T12:00:00.000+0000"
+  },
+  {
+   "Id": "001000000000007AAA",
+   "Name": "Textiles Centroamericanos",
+   "BillingCity": "San Pedro Sula",
+   "BillingCountry": "Honduras",
+   "Industry": "Manufactura",
+   "OwnerId": "005000000000005AAA",
+   "LastModifiedDate": "2026-11-01T12:00:00.000+0000"
+  },
+  {
+   "Id": "001000000000008AAA",
+   "Name": "Plásticos del Pacífico",
+   "BillingCity": "Ciudad de Panamá",
+   "BillingCountry": "Panamá",
+   "Industry": "Manufactura",
+   "OwnerId": "005000000000005AAA",
+   "LastModifiedDate": "2026-11-01T12:00:00.000+0000"
+  }
+ ],
+ "Opportunity": [
+  {
+   "Id": "006000000000001AAA",
+   "Name": "Cementos del Este - Compresores planta 2",
+   "AccountId": "001000000000001AAA",
+   "OwnerId": "005000000000002AAA",
+   "StageName": "Propuesta",
+   "Amount": 185000,
+   "CloseDate": "2026-12-20",
+   "NextStep": "Presentar propuesta revisada al comité",
+   "LastActivityDate": "2026-11-25",
+   "ForecastCategoryName": "Best Case",
+   "IsClosed": false,
+   "Metrics__c": "Reducir paradas no planificadas 20 %",
+   "Economic_Buyer__c": "Gerente de planta",
+   "Decision_Criteria__c": "Comité de compras mensual",
+   "Decision_Process__c": "Licitación con tres oferentes",
+   "Identified_Pain__c": "Paradas cuestan USD 12,000 por día",
+   "Champion__c": "Ing. Pedro Valdez",
+   "LastModifiedDate": "2026-11-28T15:30:00.000+0000"
+  },
+  {
+   "Id": "006000000000002AAA",
+   "Name": "Cementos del Este - Contrato de mantenimiento",
+   "AccountId": "001000000000001AAA",
+   "OwnerId": "005000000000002AAA",
+   "StageName": "Calificación",
+   "Amount": null,
+   "CloseDate": "2027-02-15",
+   "NextStep": "",
+   "LastActivityDate": "2026-10-02",
+   "ForecastCategoryName": "Pipeline",
+   "IsClosed": false,
+   "Metrics__c": "",
+   "Economic_Buyer__c": "",
+   "Decision_Criteria__c": "",
+   "Decision_Process__c": "",
+   "Identified_Pain__c": "",
+   "Champion__c": "",
+   "LastModifiedDate": "2026-11-28T15:30:00.000+0000"
+  },
+  {
+   "Id": "006000000000003AAA",
+   "Name": "Agroindustrias Cibao - Secadoras",
+   "AccountId": "001000000000002AAA",
+   "OwnerId": "005000000000002AAA",
+   "StageName": "Negociación",
+   "Amount": 240000,
+   "CloseDate": "2026-11-15",
+   "NextStep": "Esperar firma del contrato",
+   "LastActivityDate": "2026-11-10",
+   "ForecastCategoryName": "Commit",
+   "IsClosed": false,
+   "Metrics__c": "Capacidad de secado +30 %",
+   "Economic_Buyer__c": "Director general",
+   "Decision_Criteria__c": "Aprobación del consejo",
+   "Decision_Process__c": "Revisión legal",
+   "Identified_Pain__c": "Pérdida de cosecha por humedad",
+   "Champion__c": "Ana Rosario",
+   "LastModifiedDate": "2026-11-28T15:30:00.000+0000"
+  },
+  {
+   "Id": "006000000000004AAA",
+   "Name": "Puerto Caucedo - Montacargas eléctricos",
+   "AccountId": "001000000000003AAA",
+   "OwnerId": "005000000000003AAA",
+   "StageName": "Descubrimiento",
+   "Amount": 96000,
+   "CloseDate": "2027-01-30",
+   "NextStep": "Visita técnica al patio",
+   "LastActivityDate": "2026-11-27",
+   "ForecastCategoryName": "Pipeline",
+   "IsClosed": false,
+   "Metrics__c": "",
+   "Economic_Buyer__c": "",
+   "Decision_Criteria__c": "",
+   "Decision_Process__c": "",
+   "Identified_Pain__c": "Emisiones en patio cerrado",
+   "Champion__c": "",
+   "LastModifiedDate": "2026-11-28T15:30:00.000+0000"
+  },
+  {
+   "Id": "006000000000005AAA",
+   "Name": "Minera del Norte - Bombas de lodo",
+   "AccountId": "001000000000004AAA",
+   "OwnerId": "005000000000003AAA",
+   "StageName": "Propuesta",
+   "Amount": 410000,
+   "CloseDate": "2026-12-31",
+   "NextStep": "",
+   "LastActivityDate": "2026-09-30",
+   "ForecastCategoryName": "Commit",
+   "IsClosed": false,
+   "Metrics__c": "Disponibilidad de bombas 95 %",
+   "Economic_Buyer__c": "",
+   "Decision_Criteria__c": "",
+   "Decision_Process__c": "",
+   "Identified_Pain__c": "",
+   "Champion__c": "Luis Fermín",
+   "LastModifiedDate": "2026-11-28T15:30:00.000+0000"
+  },
+  {
+   "Id": "006000000000006AAA",
+   "Name": "Bebidas Tropicales - Línea de enfriamiento",
+   "AccountId": "001000000000005AAA",
+   "OwnerId": "005000000000003AAA",
+   "StageName": "Negociación",
+   "Amount": 155000,
+   "CloseDate": "2027-01-15",
+   "NextStep": "Enviar condiciones de pago",
+   "LastActivityDate": "2026-11-20",
+   "ForecastCategoryName": "Best Case",
+   "IsClosed": false,
+   "Metrics__c": "Consumo eléctrico -15 %",
+   "Economic_Buyer__c": "VP de operaciones",
+   "Decision_Criteria__c": "Comité ejecutivo",
+   "Decision_Process__c": "Orden de compra corporativa",
+   "Identified_Pain__c": "Multas ambientales",
+   "Champion__c": "Carla Ríos",
+   "LastModifiedDate": "2026-11-28T15:30:00.000+0000"
+  },
+  {
+   "Id": "006000000000007AAA",
+   "Name": "Ingenio Central - Calderas zafra 2027",
+   "AccountId": "001000000000006AAA",
+   "OwnerId": "005000000000002AAA",
+   "StageName": "Descubrimiento",
+   "Amount": 520000,
+   "CloseDate": "2027-03-31",
+   "NextStep": "Levantar requerimientos con mantenimiento",
+   "LastActivityDate": "2026-11-18",
+   "ForecastCategoryName": "Pipeline",
+   "IsClosed": false,
+   "Metrics__c": "",
+   "Economic_Buyer__c": "",
+   "Decision_Criteria__c": "",
+   "Decision_Process__c": "",
+   "Identified_Pain__c": "Calderas con 22 años de uso",
+   "Champion__c": "",
+   "LastModifiedDate": "2026-11-28T15:30:00.000+0000"
+  },
+  {
+   "Id": "006000000000008AAA",
+   "Name": "Textiles Centroamericanos - Compresores",
+   "AccountId": "001000000000007AAA",
+   "OwnerId": "005000000000005AAA",
+   "StageName": "Propuesta",
+   "Amount": 132000,
+   "CloseDate": "2026-12-15",
+   "NextStep": "Llamada con finanzas",
+   "LastActivityDate": "2026-11-26",
+   "ForecastCategoryName": "Best Case",
+   "IsClosed": false,
+   "Metrics__c": "Ahorro energético",
+   "Economic_Buyer__c": "Gerente financiero",
+   "Decision_Criteria__c": "Aprobación regional",
+   "Decision_Process__c": "",
+   "Identified_Pain__c": "Tarifa eléctrica +18 %",
+   "Champion__c": "Mario Cruz",
+   "LastModifiedDate": "2026-11-28T15:30:00.000+0000"
+  },
+  {
+   "Id": "006000000000009AAA",
+   "Name": "Plásticos del Pacífico - Chillers",
+   "AccountId": "001000000000008AAA",
+   "OwnerId": "005000000000005AAA",
+   "StageName": "Calificación",
+   "Amount": 88000,
+   "CloseDate": "2026-11-28",
+   "NextStep": "Reunión de descubrimiento",
+   "LastActivityDate": "2026-11-01",
+   "ForecastCategoryName": "Pipeline",
+   "IsClosed": false,
+   "Metrics__c": "",
+   "Economic_Buyer__c": "",
+   "Decision_Criteria__c": "",
+   "Decision_Process__c": "",
+   "Identified_Pain__c": "",
+   "Champion__c": "",
+   "LastModifiedDate": "2026-11-28T15:30:00.000+0000"
+  }
+ ],
+ "Contact": [
+  {
+   "Id": "003000000000001AAA",
+   "AccountId": "001000000000001AAA",
+   "FirstName": "Pedro",
+   "LastName": "Valdez",
+   "Name": "Pedro Valdez",
+   "Title": "Ingeniero de mantenimiento",
+   "OwnerId": "005000000000002AAA"
+  },
+  {
+   "Id": "003000000000002AAA",
+   "AccountId": "001000000000001AAA",
+   "FirstName": "Rosa",
+   "LastName": "Méndez",
+   "Name": "Rosa Méndez",
+   "Title": "Gerente de planta",
+   "OwnerId": "005000000000002AAA"
+  },
+  {
+   "Id": "003000000000003AAA",
+   "AccountId": "001000000000002AAA",
+   "FirstName": "Ana",
+   "LastName": "Rosario",
+   "Name": "Ana Rosario",
+   "Title": "Gerente de producción",
+   "OwnerId": "005000000000002AAA"
+  },
+  {
+   "Id": "003000000000004AAA",
+   "AccountId": "001000000000002AAA",
+   "FirstName": "Ernesto",
+   "LastName": "Gómez",
+   "Name": "Ernesto Gómez",
+   "Title": "Director general",
+   "OwnerId": "005000000000002AAA"
+  },
+  {
+   "Id": "003000000000005AAA",
+   "AccountId": "001000000000003AAA",
+   "FirstName": "Iván",
+   "LastName": "Castillo",
+   "Name": "Iván Castillo",
+   "Title": "Jefe de patio",
+   "OwnerId": "005000000000003AAA"
+  },
+  {
+   "Id": "003000000000006AAA",
+   "AccountId": "001000000000004AAA",
+   "FirstName": "Luis",
+   "LastName": "Fermín",
+   "Name": "Luis Fermín",
+   "Title": "Superintendente de mina",
+   "OwnerId": "005000000000003AAA"
+  },
+  {
+   "Id": "003000000000007AAA",
+   "AccountId": "001000000000005AAA",
+   "FirstName": "Carla",
+   "LastName": "Ríos",
+   "Name": "Carla Ríos",
+   "Title": "Jefa de ingeniería",
+   "OwnerId": "005000000000003AAA"
+  },
+  {
+   "Id": "003000000000008AAA",
+   "AccountId": "001000000000005AAA",
+   "FirstName": "Tomás",
+   "LastName": "Vega",
+   "Name": "Tomás Vega",
+   "Title": "VP de operaciones",
+   "OwnerId": "005000000000003AAA"
+  },
+  {
+   "Id": "003000000000009AAA",
+   "AccountId": "001000000000006AAA",
+   "FirstName": "Hilda",
+   "LastName": "Santos",
+   "Name": "Hilda Santos",
+   "Title": "Jefa de mantenimiento",
+   "OwnerId": "005000000000002AAA"
+  },
+  {
+   "Id": "003000000000010AAA",
+   "AccountId": "001000000000007AAA",
+   "FirstName": "Mario",
+   "LastName": "Cruz",
+   "Name": "Mario Cruz",
+   "Title": "Jefe de planta",
+   "OwnerId": "005000000000005AAA"
+  },
+  {
+   "Id": "003000000000011AAA",
+   "AccountId": "001000000000007AAA",
+   "FirstName": "Elena",
+   "LastName": "Paz",
+   "Name": "Elena Paz",
+   "Title": "Gerente financiera",
+   "OwnerId": "005000000000005AAA"
+  },
+  {
+   "Id": "003000000000012AAA",
+   "AccountId": "001000000000008AAA",
+   "FirstName": "Óscar",
+   "LastName": "Ruiz",
+   "Name": "Óscar Ruiz",
+   "Title": "Gerente de operaciones",
+   "OwnerId": "005000000000005AAA"
+  }
+ ],
+ "OpportunityContactRole": [
+  {
+   "Id": "00K000000000001AAA",
+   "OpportunityId": "006000000000001AAA",
+   "ContactId": "003000000000001AAA",
+   "Role": "Champion"
+  },
+  {
+   "Id": "00K000000000002AAA",
+   "OpportunityId": "006000000000001AAA",
+   "ContactId": "003000000000002AAA",
+   "Role": "Economic Buyer"
+  },
+  {
+   "Id": "00K000000000003AAA",
+   "OpportunityId": "006000000000003AAA",
+   "ContactId": "003000000000003AAA",
+   "Role": "Champion"
+  },
+  {
+   "Id": "00K000000000004AAA",
+   "OpportunityId": "006000000000003AAA",
+   "ContactId": "003000000000004AAA",
+   "Role": "Decision Maker"
+  },
+  {
+   "Id": "00K000000000005AAA",
+   "OpportunityId": "006000000000005AAA",
+   "ContactId": "003000000000006AAA",
+   "Role": "Champion"
+  },
+  {
+   "Id": "00K000000000006AAA",
+   "OpportunityId": "006000000000006AAA",
+   "ContactId": "003000000000007AAA",
+   "Role": "Champion"
+  },
+  {
+   "Id": "00K000000000007AAA",
+   "OpportunityId": "006000000000006AAA",
+   "ContactId": "003000000000008AAA",
+   "Role": "Decision Maker"
+  },
+  {
+   "Id": "00K000000000008AAA",
+   "OpportunityId": "006000000000008AAA",
+   "ContactId": "003000000000010AAA",
+   "Role": "Champion"
+  },
+  {
+   "Id": "00K000000000009AAA",
+   "OpportunityId": "006000000000008AAA",
+   "ContactId": "003000000000011AAA",
+   "Role": "Economic Buyer"
+  }
+ ],
+ "Task": [
+  {
+   "Id": "00T000000000001AAA",
+   "WhatId": "006000000000001AAA",
+   "AccountId": "001000000000001AAA",
+   "OwnerId": "005000000000002AAA",
+   "Subject": "Llamada de seguimiento técnico",
+   "ActivityDate": "2026-11-25",
+   "Status": "Completed",
+   "Description": "Revisamos consumo de aire comprimido; piden opción con variador de velocidad."
+  },
+  {
+   "Id": "00T000000000002AAA",
+   "WhatId": "006000000000001AAA",
+   "AccountId": "001000000000001AAA",
+   "OwnerId": "005000000000002AAA",
+   "Subject": "Enviar ficha técnica",
+   "ActivityDate": "2026-11-18",
+   "Status": "Completed",
+   "Description": "Ficha enviada por correo."
+  },
+  {
+   "Id": "00T000000000003AAA",
+   "WhatId": "006000000000003AAA",
+   "AccountId": "001000000000002AAA",
+   "OwnerId": "005000000000002AAA",
+   "Subject": "Revisión de contrato con legal del cliente",
+   "ActivityDate": "2026-11-10",
+   "Status": "Completed",
+   "Description": "Legal pidió cambiar la cláusula de garantía a 24 meses."
+  },
+  {
+   "Id": "00T000000000004AAA",
+   "WhatId": "006000000000005AAA",
+   "AccountId": "001000000000004AAA",
+   "OwnerId": "005000000000003AAA",
+   "Subject": "Visita a mina",
+   "ActivityDate": "2026-09-30",
+   "Status": "Completed",
+   "Description": "Visita con superintendente; problemas de abrasión en bombas actuales."
+  },
+  {
+   "Id": "00T000000000005AAA",
+   "WhatId": "006000000000006AAA",
+   "AccountId": "001000000000005AAA",
+   "OwnerId": "005000000000003AAA",
+   "Subject": "Llamada sobre condiciones de pago",
+   "ActivityDate": "2026-11-20",
+   "Status": "Completed",
+   "Description": "Piden pago a 60 días."
+  },
+  {
+   "Id": "00T000000000006AAA",
+   "WhatId": "006000000000008AAA",
+   "AccountId": "001000000000007AAA",
+   "OwnerId": "005000000000005AAA",
+   "Subject": "Demo virtual",
+   "ActivityDate": "2026-11-26",
+   "Status": "Completed",
+   "Description": "Demo con jefe de planta; finanzas pide análisis de retorno."
+  }
+ ],
+ "Case": [
+  {
+   "Id": "500000000000001AAA",
+   "AccountId": "001000000000001AAA",
+   "OwnerId": "005000000000002AAA",
+   "Subject": "Fuga en compresor instalado en 2023",
+   "Status": "Abierto",
+   "Priority": "Alta",
+   "CreatedDate": "2026-11-12T10:00:00.000+0000"
+  },
+  {
+   "Id": "500000000000002AAA",
+   "AccountId": "001000000000005AAA",
+   "OwnerId": "005000000000003AAA",
+   "Subject": "Repuesto de sello mecánico demorado",
+   "Status": "Abierto",
+   "Priority": "Media",
+   "CreatedDate": "2026-11-12T10:00:00.000+0000"
+  }
+ ]
+}

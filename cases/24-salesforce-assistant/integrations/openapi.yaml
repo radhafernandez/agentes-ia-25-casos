@@ -1,0 +1,191 @@
+openapi: 3.0.3
+# Gateway del caso 24. Sirve para el conector personalizado de Copilot Studio o Power Platform (Teams) y para cualquier
+# cliente web. Cada llamada a /api/* lleva un token de Microsoft Entra ID emitido para la aplicación del gateway; las
+# llamadas a Salesforce usan la cuenta de Salesforce que cada persona conectó (POST /api/salesforce/connect).
+# Reemplace <host-del-gateway>, <tenant> y <client-id> antes de importar.
+info:
+  title: Asistente de ventas para Salesforce
+  version: "1.0"
+servers:
+  - url: https://<host-del-gateway>
+security:
+  - entra: [access_as_user]
+components:
+  securitySchemes:
+    entra:
+      type: oauth2
+      flows:
+        authorizationCode:
+          authorizationUrl: https://login.microsoftonline.com/<tenant>/oauth2/v2.0/authorize
+          tokenUrl: https://login.microsoftonline.com/<tenant>/oauth2/v2.0/token
+          scopes:
+            access_as_user: "api://<host-del-gateway>/<client-id>/access_as_user"
+  schemas:
+    Error:
+      type: object
+      properties:
+        error: {type: string}
+        connect: {type: string, description: "Presente cuando falta conectar Salesforce (409)"}
+    Change:
+      type: object
+      properties:
+        field: {type: string}
+        current: {}
+        new: {}
+        evidence: {type: string}
+        critical: {type: boolean}
+    Proposal:
+      type: object
+      properties:
+        id: {type: string}
+        opportunity: {type: string}
+        status: {type: string, enum: [pendiente, confirmada, rechazada, conflicto, vencida]}
+        expires_at: {type: string, format: date-time}
+        summary: {type: string}
+        changes: {type: array, items: {$ref: "#/components/schemas/Change"}}
+        rejected: {type: array, items: {type: object}}
+        tasks: {type: array, items: {type: object}}
+        follow_up: {type: object}
+        injection_signals: {type: array, items: {type: string}}
+  responses:
+    NotConnected:
+      description: La persona no conectó Salesforce o la conexión venció
+      content:
+        application/json:
+          schema: {$ref: "#/components/schemas/Error"}
+paths:
+  /api/salesforce/connect:
+    post:
+      operationId: ConnectSalesforce
+      summary: Devuelve la URL para autorizar el acceso a Salesforce con la cuenta de la persona (OAuth con PKCE)
+      responses:
+        "200":
+          description: URL de autorización, válida por 10 minutos
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  authorize_url: {type: string}
+  /api/salesforce/disconnect:
+    post:
+      operationId: DisconnectSalesforce
+      summary: Revoca el refresh token en Salesforce y lo borra de la bóveda
+      responses:
+        "200": {description: Desconectado}
+  /api/me:
+    get:
+      operationId: Me
+      summary: Usuario de Salesforce conectado
+      responses:
+        "200": {description: Usuario conectado}
+        "409": {$ref: "#/components/responses/NotConnected"}
+  /api/brief:
+    post:
+      operationId: AccountBrief
+      summary: Brief de una cuenta antes de una reunión (solo lo que la persona puede ver en Salesforce)
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [account_id]
+              properties:
+                account_id: {type: string, pattern: "^[a-zA-Z0-9]{15,18}$"}
+      responses:
+        "200": {description: Brief con registros de respaldo por punto}
+        "409": {$ref: "#/components/responses/NotConnected"}
+  /api/post-call:
+    post:
+      operationId: PostCallUpdate
+      summary: Propone cambios a una oportunidad a partir de notas o transcripción (no escribe nada)
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [opportunity_id, notes]
+              properties:
+                opportunity_id: {type: string, pattern: "^[a-zA-Z0-9]{15,18}$"}
+                notes: {type: string, maxLength: 30000, description: "Texto o WebVTT"}
+      responses:
+        "200":
+          description: Propuesta y tarjeta adaptativa para confirmar
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  proposal: {$ref: "#/components/schemas/Proposal"}
+                  card: {type: object}
+        "409": {$ref: "#/components/responses/NotConnected"}
+  /api/proposals/confirm:
+    post:
+      operationId: ConfirmProposal
+      summary: Aplica en Salesforce, con el usuario de la persona, solo los campos y tareas que eligió
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [proposal_id]
+              properties:
+                proposal_id: {type: string}
+                fields: {type: array, items: {type: string}}
+                tasks: {type: array, items: {type: integer}}
+      responses:
+        "200": {description: Cambios aplicados, rechazados y tareas creadas}
+        "409": {description: "El registro cambió en Salesforce después de la propuesta (conflicto) o falta conectar"}
+  /api/proposals/reject:
+    post:
+      operationId: RejectProposal
+      summary: Descarta una propuesta
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [proposal_id]
+              properties:
+                proposal_id: {type: string}
+                reason: {type: string}
+      responses:
+        "200": {description: Rechazada}
+  /api/card-action:
+    post:
+      operationId: CardAction
+      summary: "Action.Execute de la tarjeta adaptativa (verb confirm o reject; entradas f_<campo> y t_<n>)"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: {type: object}
+      responses:
+        "200": {description: Resultado de confirmar o descartar}
+  /api/ask:
+    post:
+      operationId: AskPipeline
+      summary: Pregunta sobre el pipeline; la consulta SOQL se valida contra la lista permitida y corre con el usuario de la persona
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [question]
+              properties:
+                question: {type: string, maxLength: 1000}
+      responses:
+        "200": {description: Respuesta, SOQL ejecutada y filas}
+        "409": {$ref: "#/components/responses/NotConnected"}
+  /api/hygiene:
+    get:
+      operationId: MyHygieneReport
+      summary: Último informe de higiene del pipeline del equipo del gerente conectado
+      responses:
+        "200": {description: Informe y tarjeta}
+        "409": {$ref: "#/components/responses/NotConnected"}

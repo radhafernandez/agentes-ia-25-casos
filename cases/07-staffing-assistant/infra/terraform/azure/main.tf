@@ -32,7 +32,7 @@ module "base" {
 }
 
 resource "azurerm_container_registry" "acr" {
-  name                          = "acr${replace("staffing-assistant-${var.env}", "-", "")}"
+  name                          = "acr${replace("staffing-assistant-${var.env}", "-", "")}${module.base.name_suffix}"
   resource_group_name           = module.base.resource_group_name
   location                      = var.location
   sku                           = "Standard"

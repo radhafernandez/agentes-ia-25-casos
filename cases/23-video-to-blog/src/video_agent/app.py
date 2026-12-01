@@ -31,7 +31,7 @@ import json
 import os
 import re
 import tempfile
-from datetime import UTC, datetime
+from datetime import UTC, datetime, timedelta
 from pathlib import Path
 
 import yaml
@@ -325,7 +325,8 @@ def run_status(payload: dict, store: BlobStore | None = None, llm=None) -> dict:
 def run_report(payload: dict, store: BlobStore | None = None, llm=None) -> dict:
     """KPIs: videos, minutos, artículos aprobados, horas hasta la aprobación, exactitud de citas y costo por minuto."""
     store = store or get_store()
-    month = payload.get("month") or f"{_now():%Y-%m}"
+    # Sin mes, el que acaba de cerrar: la tarea programada corre el día 1
+    month = payload.get("month") or f"{_now().replace(day=1) - timedelta(days=1):%Y-%m}"
     rows = [s for k in store.list("video/state/") if (s := _get(store, k)) and str(s.get("drafted_at", "")).startswith(month)]
     approved = [s for s in rows if s.get("approved_at")]
     hours = [(datetime.fromisoformat(s["approved_at"]) - datetime.fromisoformat(s["drafted_at"])).total_seconds() / 3600 for s in approved]
@@ -512,10 +513,12 @@ def search_archive(query: str) -> str:
 
 
 def monthly_report(month: str = "") -> str:
-    """KPIs del mes (AAAA-MM; vacío: el actual): videos, minutos, aprobados, horas hasta aprobar y costo por minuto."""
+    """KPIs del mes (AAAA-MM; "anterior": el que acaba de cerrar; vacío: el actual): videos, minutos, aprobados, horas hasta aprobar y costo por minuto."""
+    if month == "anterior":
+        return json.dumps(run_report({}), ensure_ascii=False)
     if month and not re.match(r"^\d{4}-\d{2}$", month):
-        return "mes inválido: AAAA-MM"
-    return json.dumps(run_report({"month": month}), ensure_ascii=False)
+        return "mes inválido: AAAA-MM o anterior"
+    return json.dumps(run_report({"month": month or f"{_now():%Y-%m}"}), ensure_ascii=False)
 
 
 TOOLS = [process_pending, video_status, list_videos, search_archive, monthly_report]

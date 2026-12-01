@@ -1,0 +1,45 @@
+# Caso 24: metodología comercial y política de escritura. La aprueba la gerencia comercial con el administrador de Salesforce.
+api_version: "v62.0"
+stages:                                # orden del embudo y criterios de salida (campos que deben tener valor para ENTRAR a la etapa)
+  - {name: Calificación, probability: 10}
+  - {name: Descubrimiento, probability: 25, requires: [Identified_Pain__c]}
+  - {name: Propuesta, probability: 50, requires: [Identified_Pain__c, Metrics__c, Economic_Buyer__c, Champion__c], requires_amount: true}
+  - {name: Negociación, probability: 75, requires: [Identified_Pain__c, Metrics__c, Economic_Buyer__c, Decision_Criteria__c, Decision_Process__c, Champion__c],
+     requires_amount: true, requires_contact_role: [Economic Buyer, Decision Maker]}
+  - {name: Cerrada ganada, probability: 100, closed: true, won: true}
+  - {name: Cerrada perdida, probability: 0, closed: true, won: false}
+forecast_categories: [Pipeline, Best Case, Commit, Omitted, Closed]
+methodology: MEDDICC
+meddicc_fields:                        # elemento -> campo personalizado
+  Metrics: Metrics__c
+  Economic Buyer: Economic_Buyer__c
+  Decision Criteria: Decision_Criteria__c
+  Decision Process: Decision_Process__c
+  Identified Pain: Identified_Pain__c
+  Champion: Champion__c
+editable:                              # campos de Opportunity que el agente puede proponer (tipo y límites)
+  StageName: {type: picklist}
+  Amount: {type: currency, max_change_pct: 50}
+  CloseDate: {type: date}
+  NextStep: {type: text, max_length: 255}
+  ForecastCategoryName: {type: picklist}
+  Metrics__c: {type: text, max_length: 255}
+  Economic_Buyer__c: {type: text, max_length: 255}
+  Decision_Criteria__c: {type: text, max_length: 255}
+  Decision_Process__c: {type: text, max_length: 255}
+  Identified_Pain__c: {type: text, max_length: 255}
+  Champion__c: {type: text, max_length: 255}
+critical: [StageName, Amount, CloseDate, ForecastCategoryName]   # siempre con confirmación y con evidencia
+auto_apply: []                         # campos no críticos que se aplican sin confirmar (vacío: todo se confirma)
+proposal_ttl_hours: 72
+hygiene:
+  inactivity_days: 30
+  amount_required_from: Propuesta
+  commit_requires_stage: Negociación
+queries:                               # lo que el asistente puede consultar al responder preguntas del pipeline
+  Opportunity: [Id, Name, StageName, Amount, CloseDate, NextStep, ForecastCategoryName, OwnerId, Owner.Name, AccountId, Account.Name,
+                LastActivityDate, IsClosed]
+  Account: [Id, Name, BillingCity, BillingCountry, Industry, OwnerId]
+  Task: [Id, Subject, ActivityDate, Status, WhatId, AccountId, OwnerId]
+  Case: [Id, Subject, Status, Priority, AccountId, CreatedDate]
+max_rows: 200

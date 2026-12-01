@@ -188,7 +188,7 @@ python ../../../scripts/register_hosted_agent.py --endpoint $(terraform output -
 
 1. Procese los episodios nuevos de cada semana y 20 del archivo, priorizados por demanda de búsqueda.
 2. **Fotogramas y derivados:** el editor elige fotogramas en cada aprobación y publica los derivados en sus canales.
-3. **Indicadores:** el reporte mensual (`report`, el día 1) da:
+3. **Indicadores:** el reporte mensual (`report`, el día 1, del mes que acaba de cerrar; `monthly_report` con un mes `AAAA-MM` para otro) da:
    - videos y minutos procesados;
    - artículos aprobados y publicados;
    - mediana de horas desde el borrador hasta la aprobación;

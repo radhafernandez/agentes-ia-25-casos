@@ -1,5 +1,6 @@
 import json
 import sys
+from datetime import UTC, datetime
 from pathlib import Path
 
 import httpx
@@ -314,5 +315,5 @@ def test_archive_search_and_report(store, monkeypatch):
     assert "ep48 minuto 02:33 (Carlos Rivas)" in res and res.startswith("<untrusted")
     _ed("guest", "--video", "ep48", "--speaker", "Ana Lucía Pérez", "--reject", "q2")
     _ed("approve", "--video", "ep48")
-    rep = app.run_report({}, store)
+    rep = app.run_report({"month": f"{datetime.now(UTC):%Y-%m}"}, store)
     assert rep["videos"] == 1 and rep["approved"] == 1 and rep["quotes_rejected_by_guests"] == 1 and rep["usd_per_minute"] > 0

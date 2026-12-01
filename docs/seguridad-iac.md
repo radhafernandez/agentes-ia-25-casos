@@ -16,11 +16,20 @@ El análisis estático corre con checkov (`.checkov.yaml`). Las omisiones listad
 | Sitios públicos (caso 22): certificado propio y TLS 1.2 | Dominio del CDN | Dominio propio | `site_domain` y `acm_certificate_arn` (AWS); certificado administrado en Google Cloud y Azure |
 | Key Vault editorial (casos 21 y 23): restricción de red | Sin restricción (solo Entra ID) | `editor_allowed_ip_ranges` con los rangos de la oficina o VPN | Sin endpoint privado porque lo usan personas desde sus equipos |
 | Sitios públicos (caso 22): WAF y logs del CDN | Opcional (Azure: WAF con límite de tasa siempre) | Obligatorio | `waf_web_acl_arn` y `cdn_log_bucket_domain` (AWS); Front Door Premium para reglas administradas (Azure) |
+| Bóveda de tokens de Salesforce (caso 24) en Azure | Llave RSA de software (Key Vault estándar) | RSA-HSM si la política lo exige | Key Vault Premium y `key_type = "RSA-HSM"` (Terraform) o `kty: 'RSA-HSM'` (Bicep) |
+| Gateways con URL pública (casos 19 y 24) | JWT de Entra ID en la aplicación | WAF delante con límite de tasa | CloudFront + AWS WAF, balanceador externo con Cloud Armor, Front Door con WAF |
 
-Las omisiones de checkov por recurso llevan su justificación en el mismo bloque (`# checkov:skip=<id>:<motivo>`). Las de los sitios públicos del caso 22 responden a que el contenido es público por diseño: lectura anónima del bucket del sitio en Google Cloud (el backend bucket de Cloud CDN lo exige), cifrado SSE-S3 en el bucket del sitio en AWS (no se da a CloudFront acceso a la llave de los datos) y sin restricción geográfica.
+Las omisiones de checkov por recurso llevan su justificación en el mismo bloque (`# checkov:skip=<id>:<motivo>`, `// checkov:skip=...` en Bicep). Las de los sitios públicos del caso 22 responden a que el contenido es público por diseño: lectura anónima del bucket del sitio en Google Cloud (el backend bucket de Cloud CDN lo exige), cifrado SSE-S3 en el bucket del sitio en AWS (no se da a CloudFront acceso a la llave de los datos) y sin restricción geográfica.
 
 Ejecución local:
 ```bash
 pip install checkov
 checkov --config-file .checkov.yaml -d platform/infra -d cases
 ```
+
+## Nombres globales en Azure
+
+Key Vault, Storage, el subdominio de Foundry y el Container Registry de cada caso tienen nombres únicos en todo Azure. Los módulos agregan un sufijo determinista de 6 caracteres, para que dos lectores de la guía (o dev y prod del mismo caso) no choquen al desplegar:
+- Terraform: `sha1` del id del grupo de recursos (salida `name_suffix` de `azure-agent-base`).
+- Bicep: `uniqueString(resourceGroup().id)` (salida `nameSuffix`).
+Los nombres que no son globales (grupo de recursos, identidades, Container Apps, Log Analytics) se mantienen legibles: `<tipo>-<caso>-<env>`.

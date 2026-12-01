@@ -90,7 +90,7 @@ module "report" {
   region              = var.region
   reasoning_engine_id = google_vertex_ai_reasoning_engine.agent.id
   service_account     = module.base.agent_service_account
-  message             = "Ejecuta monthly_report y devuelve el resultado sin comentarios."
+  message             = "Ejecuta monthly_report con month=anterior y devuelve el resultado sin comentarios."
   schedule            = "0 7 1 * *"
   time_zone           = var.schedule_timezone
 }

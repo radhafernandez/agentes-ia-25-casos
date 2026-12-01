@@ -12,8 +12,11 @@ terraform {
 data "azurerm_client_config" "current" {}
 
 locals {
-  prefix  = "${var.name}-${var.env}"
-  compact = substr(replace(local.prefix, "-", ""), 0, 18)
+  prefix = "${var.name}-${var.env}"
+  # Key Vault, Storage, el subdominio de Foundry y el ACR de cada caso tienen nombres globales: el sufijo (determinista
+  # por suscripción y grupo de recursos) evita choques entre lectores de la guía y entre dev, staging y prod.
+  suffix  = substr(sha1("/subscriptions/${data.azurerm_client_config.current.subscription_id}/resourceGroups/rg-${local.prefix}"), 0, 6)
+  compact = "${substr(replace(var.name, "-", ""), 0, 14)}${substr(var.env, 0, 1)}${local.suffix}"
   tags    = merge({ project = var.name, env = var.env, managed_by = "terraform" }, var.tags)
 }
 
@@ -109,7 +112,7 @@ resource "azurerm_cognitive_account" "foundry" {
   resource_group_name           = azurerm_resource_group.this.name
   kind                          = "AIServices"
   sku_name                      = "S0"
-  custom_subdomain_name         = "aif-${local.prefix}"
+  custom_subdomain_name         = "aif-${local.prefix}-${local.suffix}"
   project_management_enabled    = true
   local_auth_enabled            = false
   public_network_access_enabled = var.public_network_access

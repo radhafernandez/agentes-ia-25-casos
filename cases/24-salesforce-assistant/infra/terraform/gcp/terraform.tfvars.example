@@ -1,0 +1,22 @@
+project_id    = "<proyecto>"
+region        = "us-central1"
+env           = "dev"
+# IDs vigentes en Agent Platform > Model Garden
+model_id      = "<modelo-principal>"
+fast_model_id = "<modelo-rapido>"
+
+# Acceso de usuarios (docs/identidad.md): grupos de Entra ID por Workforce Identity Federation
+# invoker_members       = ["principalSet://iam.googleapis.com/locations/global/workforcePools/<pool>/group/<id-grupo-entra>"]
+# invoker_read_prefixes = ["sf/hygiene/"]
+# model_location = "global"   # solo si el modelo elegido se ofrece en el endpoint global
+
+# ---------- Caso 24: Salesforce y Entra ID ----------
+sf_login_url = "https://<dominio>.my.salesforce.com"
+sf_client_id = "<consumer-key-de-la-external-client-app>"
+# Segunda fase: "<gateway_url>/api/salesforce/callback" (salida del primer apply); registre la misma URI en Salesforce
+sf_redirect_uri = ""
+# sf_app_requires_secret = true   # solo si la External Client App exige secreto además de PKCE
+entra_tenant_id = "<id-del-inquilino>"
+entra_audience  = "api://<host-del-gateway>/<client-id-de-la-app>,<client-id-de-la-app>"
+# allowed_origins = ""   # vacío: Teams y Copilot Studio llaman servidor a servidor
+# schedule_timezone = "America/Santo_Domingo"

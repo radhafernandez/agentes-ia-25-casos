@@ -166,6 +166,21 @@ Los casos con un front propio (complemento de Word, widget web) validan el token
 - `teams_from_roles` y `pick_team`: el equipo sale de roles de aplicación `Equipo.<equipo>` asignados a grupos en la aplicación empresarial; el cuerpo de la solicitud nunca decide el usuario ni el equipo.
 - `oidc_config` para otros IdP OIDC y `verify_hs256` solo para sesiones de clientes externos firmadas por un sitio propio (caso 11). Ambos exigen `exp`.
 
+### Gateway que actúa con la cuenta de la persona en un SaaS (caso 24)
+
+El caso 24 no usa una cuenta técnica para leer y escribir en Salesforce. Cada persona entra al gateway con su token de Entra ID y conecta su propia cuenta de Salesforce una vez (OAuth con PKCE). Después:
+- El gateway corre con una identidad propia, distinta de la del agente: rol de Lambda, cuenta de servicio de Cloud Run o identidad administrada de Container Apps. Solo esa identidad puede usar la llave de la bóveda de tokens.
+- El refresh token de Salesforce se guarda cifrado en `sf/tokens/<sha256(oid)>.bin` y ligado al `oid` de Entra ID:
+  - AWS: contexto de cifrado de KMS. La política de la llave deja a la cuenta administrarla sin usarla.
+  - Google Cloud: AAD de Cloud KMS.
+  - Azure: sobre AES-GCM con AAD y llave RSA de Key Vault con Crypto User solo para el gateway.
+  Copiar el archivo de un usuario a la ruta de otro no sirve para descifrarlo.
+- En cada solicitud, el gateway obtiene un access token de esa persona y Salesforce aplica sus permisos y su compartición.
+- Las escrituras requieren confirmación explícita de la persona en la tarjeta. Quedan con su usuario en el historial de Salesforce y en `sf/audit/`.
+- Lo programado (higiene semanal y reporte) usa un usuario de integración de Salesforce de solo lectura (client credentials). Su secreto lo lee el runtime del agente, nunca el gateway.
+
+Al deshabilitar a una persona en Entra ID, pierde el acceso al gateway. Al desactivarla en Salesforce, su refresh token deja de servir.
+
 ## Acceso condicional y controles recomendados en Entra ID
 
 - MFA resistente a phishing para los grupos `GRP-AgentesIA-*` y dispositivos administrados para datos sensibles (casos de salud y legales).
