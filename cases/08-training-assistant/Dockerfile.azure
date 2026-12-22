@@ -1,7 +1,7 @@
 # Imagen para hosted agents de Microsoft Foundry Agent Service (Responses API en :8088).
 # Construir desde la raíz del repositorio:
 #   docker build --platform linux/amd64 -f cases/08-training-assistant/Dockerfile.azure -t <acr>.azurecr.io/training-assistant:<tag> .
-FROM mcr.microsoft.com/devcontainers/python:3.12
+FROM mcr.microsoft.com/devcontainers/python:3.15
 
 ENV PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1 PIP_NO_CACHE_DIR=1
 WORKDIR /app

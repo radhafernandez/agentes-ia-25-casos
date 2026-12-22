@@ -1,6 +1,6 @@
 # Gateway web del chatbot en AWS Lambda (imagen de contenedor ARM64). Construir desde la raíz del repositorio:
 #   docker buildx build --platform linux/arm64 --provenance=false -f cases/11-support-chatbot/Dockerfile.gateway-lambda -t <ecr>:gateway-<tag> .
-FROM --platform=linux/arm64 public.ecr.aws/lambda/python:3.12
+FROM --platform=linux/arm64 public.ecr.aws/lambda/python:3.15
 
 ENV PIP_NO_CACHE_DIR=1
 COPY cases/11-support-chatbot/requirements-aws.txt /tmp/requirements.txt
