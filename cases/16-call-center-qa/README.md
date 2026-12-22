@@ -103,6 +103,7 @@ Azure AI Speech recibe URL SAS de delegación de usuario que firma el agente con
 
 ## Fase 3. Producción (4 semanas)
 
+- [ ] Datos personales y de salud: si las interacciones incluyen información de salud (aseguradoras, clínicas, farmacias), confirme con cumplimiento la base legal, la residencia de los datos y los acuerdos con el proveedor de la nube (por ejemplo, BAA en Estados Unidos) antes de procesar grabaciones reales.
 - [ ] Política de uso publicada: la evaluación automática orienta el coaching; decisiones disciplinarias requieren revisión humana de la evidencia y derecho de réplica del agente (`critical_needs_human` marca las fallas críticas decididas por el modelo).
 - [ ] Alertas casi en tiempo real: suscriba `qa/alerts/` a una notificación (S3 Event Notifications, Pub/Sub para GCS, Event Grid) hacia el supervisor de turno.
 - [ ] Retención y acceso: grabaciones y `qa/transcripts/` (sin redactar) solo para QA; analítica sobre evaluaciones redactadas.
@@ -135,3 +136,25 @@ Este caso tiene tareas programadas que invocan el runtime con SigV4, así que en
 | Transcripción no aparece en `ingest` | Nombre de salida distinto | Revise `qa/raw/<proveedor>/`; el ID se toma del nombre (`qa-<id>`, `<id>_transcript_...`) |
 | `AccessDenied` al iniciar Transcribe | Rol de datos o PassRole | Revise `transcribe.tf` y que la grabación esté en `qa/inbox/voice/` |
 | 403 en Azure Speech | Rol o SAS | La identidad necesita Cognitive Services Speech User y Storage Blob Delegator |
+
+## Costos
+
+El agente cobra por uso: tokens del modelo, tiempo de ejecución del runtime y almacenamiento. Estos recursos del caso cobran aunque nadie use el agente:
+
+| Nube | Recursos con costo aunque no haya uso |
+| --- | --- |
+| AWS | Llave de KMS del caso (cobro mensual por llave); Repositorio de ECR (almacenamiento de imágenes) |
+| Google Cloud | Llave de Cloud KMS del caso (cobro mensual por versión de llave); Repositorio de Artifact Registry (almacenamiento) |
+| Azure | Container Registry Standard (cobro diario mientras exista); Log Analytics y Application Insights (cobro por datos ingeridos) |
+
+Antes de desplegar, calcule el costo en su región con la calculadora oficial de cada nube ([AWS](https://calculator.aws/), [Google Cloud](https://cloud.google.com/products/calculator), [Azure](https://azure.microsoft.com/pricing/calculator/)). Al terminar una prueba, elimine lo desplegado (sección Limpieza).
+
+## Limpieza
+
+Fuera de prod, los buckets, el repositorio de imágenes y las llaves se eliminan con el despliegue. En prod están protegidos a propósito: vacíe los buckets y quite la protección antes de eliminar.
+
+- **Terraform:** desde `infra/terraform/<nube>`, `terraform destroy` con el mismo `terraform.tfvars` que usó para desplegar.
+- **CDK:** desde `infra/cdk`, `cdk destroy` con los mismos parámetros `-c` que usó en `cdk deploy`.
+- **Bicep:** `az group delete -n <grupo>` (por ejemplo `rg-call-center-qa-dev`). El Key Vault y la cuenta de Foundry quedan en eliminación temporal; si va a desplegar de nuevo en el mismo grupo, púrguelos con `az keyvault purge --name <kv>` y `az cognitiveservices account purge -g <grupo> -l <región> -n <cuenta>`.
+
+Requisitos de las herramientas (Terraform, CDK, Docker con ARM64): ver «Requisitos previos» en el [README raíz](../../README.md#requisitos-previos).

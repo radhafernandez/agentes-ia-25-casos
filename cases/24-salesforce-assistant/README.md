@@ -296,3 +296,26 @@ Este caso tiene tareas programadas: en AWS use la ruta A (IAM Identity Center); 
 | 403 al usar la bóveda en Azure | La identidad del gateway no tiene Crypto User o la llave rotó a una versión sin rol | El rol está sobre la llave sin versión; si la asignación se borró, vuelva a aplicar Terraform o Bicep. Las versiones anteriores se conservan para descifrar tokens viejos. |
 | `REQUEST_LIMIT_EXCEEDED` | Límite diario de la API de la org | Reduzca la frecuencia de la higiene o suba el límite; las llamadas de personas cuentan contra el mismo límite. |
 | El reporte mensual viene vacío el día 1 | Esperado si no hubo propuestas en el mes anterior | La tarea reporta el mes cerrado. Para otro mes: `monthly_report` con `AAAA-MM`. |
+
+## Costos
+
+El agente cobra por uso: tokens del modelo, tiempo de ejecución del runtime y almacenamiento. Estos recursos del caso cobran aunque nadie use el agente:
+
+| Nube | Recursos con costo aunque no haya uso |
+| --- | --- |
+| AWS | Llave de KMS del caso (cobro mensual por llave); Repositorio de ECR (almacenamiento de imágenes); Secretos de Secrets Manager (cobro mensual por secreto) |
+| Google Cloud | Llave de Cloud KMS del caso (cobro mensual por versión de llave); Repositorio de Artifact Registry (almacenamiento); Secretos de Secret Manager (cobro mensual por versión activa); Gateway de Cloud Run (una instancia siempre activa solo en prod) |
+| Azure | Container Registry Standard (cobro diario mientras exista); Log Analytics y Application Insights (cobro por datos ingeridos); Gateway de Container Apps (una réplica siempre activa solo en prod) |
+
+Antes de desplegar, calcule el costo en su región con la calculadora oficial de cada nube ([AWS](https://calculator.aws/), [Google Cloud](https://cloud.google.com/products/calculator), [Azure](https://azure.microsoft.com/pricing/calculator/)). Al terminar una prueba, elimine lo desplegado (sección Limpieza).
+
+## Limpieza
+
+Fuera de prod, los buckets, el repositorio de imágenes y las llaves se eliminan con el despliegue. En prod están protegidos a propósito: vacíe los buckets y quite la protección antes de eliminar.
+
+- **Terraform:** desde `infra/terraform/<nube>`, `terraform destroy` con el mismo `terraform.tfvars` que usó para desplegar.
+- **CDK:** desde `infra/cdk`, `cdk destroy` con los mismos parámetros `-c` que usó en `cdk deploy`.
+- **Bicep:** `az group delete -n <grupo>` (por ejemplo `rg-salesforce-assistant-dev`). El Key Vault y la cuenta de Foundry quedan en eliminación temporal; si va a desplegar de nuevo en el mismo grupo, púrguelos con `az keyvault purge --name <kv>` y `az cognitiveservices account purge -g <grupo> -l <región> -n <cuenta>`.
+- **Secretos de AWS:** quedan 7 días en recuperación. Para desplegar de nuevo con el mismo nombre antes de ese plazo, restáurelos o bórrelos con `aws secretsmanager delete-secret --force-delete-without-recovery --secret-id <arn>`.
+
+Requisitos de las herramientas (Terraform, CDK, Docker con ARM64): ver «Requisitos previos» en el [README raíz](../../README.md#requisitos-previos).

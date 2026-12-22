@@ -6,12 +6,12 @@ El análisis estático corre con checkov (`.checkov.yaml`). Las omisiones listad
 
 | Control | dev | prod | Cómo activarlo |
 | --- | --- | --- | --- |
-| Acceso de red público a Foundry, Key Vault, Storage, ACR | Permitido | Bloqueado | `public_network_access = false` y Private Endpoints |
+| Acceso de red público a Foundry, Key Vault, Storage, ACR | Permitido | Bloqueado | `public_network_access = false` en Terraform o `publicNetworkAccess=false` en Bicep, y Private Endpoints. El registro pasa solo a SKU Premium, que admite Private Link |
 | Logs de acceso a buckets | Opcional | Obligatorio | `access_log_bucket = "<bucket central>"` |
 | Protección contra purga en Key Vault | No | Sí | Automático con `env = "prod"` |
 | Replicación de almacenamiento | LRS | ZRS | Automático con `env = "prod"` |
 | Red privada del runtime de AgentCore | Pública | VPC | `network_mode = "VPC"` con subredes y grupos de seguridad |
-| Funciones avanzadas de ACR (firma, retención, georreplicación) | Standard | Premium | Cambiar `sku` a `Premium` |
+| Funciones avanzadas de ACR (firma, retención, georreplicación) | Standard | Premium | Automático al cerrar el acceso público; configure las funciones en el registro Premium |
 | Llaves del cliente en Foundry y Storage | No | Según política | Configurar CMK en Key Vault |
 | Sitios públicos (caso 22): certificado propio y TLS 1.2 | Dominio del CDN | Dominio propio | `site_domain` y `acm_certificate_arn` (AWS); certificado administrado en Google Cloud y Azure |
 | Key Vault editorial (casos 21 y 23): restricción de red | Sin restricción (solo Entra ID) | `editor_allowed_ip_ranges` con los rangos de la oficina o VPN | Sin endpoint privado porque lo usan personas desde sus equipos |

@@ -155,3 +155,25 @@ Rol clínico (firmar o rechazar con `scripts/clinician.py`): AWS `clinician_poli
 | `solo el profesional de la consulta puede firmar` | La identidad mapeada no es el profesional de la consulta | Reasigne la consulta en la HCE |
 | `la identidad ... no está en config/profesionales.json` | Médico sin mapa | El administrador agrega la salida de `clinician.py whoami` con su Practitioner |
 | `FHIR_SOURCE es obligatorio en la nube` | Runtime sin `FHIR_SOURCE` | Configure `FHIR_SOURCE` y `FHIR_BASE_URL` (en Azure, con `--extra-env`) |
+
+## Costos
+
+El agente cobra por uso: tokens del modelo, tiempo de ejecución del runtime y almacenamiento. Estos recursos del caso cobran aunque nadie use el agente:
+
+| Nube | Recursos con costo aunque no haya uso |
+| --- | --- |
+| AWS | Llave de KMS del caso (cobro mensual por llave); Repositorio de ECR (almacenamiento de imágenes); Almacén FHIR de HealthLake (cobro por hora mientras exista) |
+| Google Cloud | Llave de Cloud KMS del caso (cobro mensual por versión de llave); Repositorio de Artifact Registry (almacenamiento); Almacén FHIR de Cloud Healthcare (cobra por almacenamiento) |
+| Azure | Container Registry Standard (cobro diario mientras exista); Log Analytics y Application Insights (cobro por datos ingeridos); Servicio FHIR de Azure Health Data Services (cobra por almacenamiento y solicitudes) |
+
+Antes de desplegar, calcule el costo en su región con la calculadora oficial de cada nube ([AWS](https://calculator.aws/), [Google Cloud](https://cloud.google.com/products/calculator), [Azure](https://azure.microsoft.com/pricing/calculator/)). Al terminar una prueba, elimine lo desplegado (sección Limpieza).
+
+## Limpieza
+
+Fuera de prod, los buckets, el repositorio de imágenes y las llaves se eliminan con el despliegue. En prod están protegidos a propósito: vacíe los buckets y quite la protección antes de eliminar.
+
+- **Terraform:** desde `infra/terraform/<nube>`, `terraform destroy` con el mismo `terraform.tfvars` que usó para desplegar.
+- **CDK:** desde `infra/cdk`, `cdk destroy` con los mismos parámetros `-c` que usó en `cdk deploy`.
+- **Bicep:** `az group delete -n <grupo>` (por ejemplo `rg-soap-notes-dev`). El Key Vault y la cuenta de Foundry quedan en eliminación temporal; si va a desplegar de nuevo en el mismo grupo, púrguelos con `az keyvault purge --name <kv>` y `az cognitiveservices account purge -g <grupo> -l <región> -n <cuenta>`.
+
+Requisitos de las herramientas (Terraform, CDK, Docker con ARM64): ver «Requisitos previos» en el [README raíz](../../README.md#requisitos-previos).

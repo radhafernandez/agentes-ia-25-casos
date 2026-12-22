@@ -1,6 +1,16 @@
 # Agentes de IA: 25 casos de uso de cero a producción
 
+[![CI](https://github.com/radhafernandez/agentes-ia-25-casos/actions/workflows/ci.yml/badge.svg)](https://github.com/radhafernandez/agentes-ia-25-casos/actions/workflows/ci.yml)
+
 Repositorio de implementación que acompaña la *Guía técnica de implementación: 25 casos de uso de agentes de IA* de Radha Fernández. Cada caso incluye código, prompts listos, esquemas de datos, pruebas, golden set de evaluación, infraestructura como código para **AWS, Google Cloud y Microsoft Azure** y los pasos de consola desde el MVP hasta producción.
+
+## Elija su caso
+
+1. **Elija el caso** en [`cases/README.md`](cases/README.md): sector, problema y lo que conviene saber antes (servicios externos, costos fijos, datos sensibles). Para empezar recomendamos el 13 (análisis de licitaciones), el 12 (respuesta a RFP) y el 06 (hojas de cálculo): solo usan almacenamiento, OCR y el runtime del agente.
+2. **Pruébelo sin nube** con `make test` y `make eval` (proveedor de modelo simulado y datos sintéticos; ver «Inicio rápido»).
+3. **Elija su nube y su herramienta de IaC**: AWS con Terraform o CDK, Google Cloud con Terraform, Azure con Terraform o Bicep. Cada README de caso tiene una sección por nube.
+4. **Despliegue el MVP**, pruebe con los datos de ejemplo y elimínelo con la sección «Limpieza» del caso.
+5. **Pase a piloto y producción** con las fases 2 y 3 del README del caso.
 
 ## Estructura
 
@@ -32,7 +42,7 @@ AGENTS.md                   Reglas del repositorio para cualquier asistente de d
 3. **Todo es verificable.** Las salidas llevan citas a documento y página, y un verificador determinista marca lo que no tiene respaldo.
 4. **Evaluación como compuerta.** Ningún cambio de prompt, modelo o código se despliega si el golden set baja de umbral.
 5. **Mínimo privilegio y cifrado por defecto.** KMS o CMEK, almacenamiento privado, identidad propia del agente, guardrails gestionados.
-6. **Una sola identidad para las personas.** Microsoft Entra ID en las tres nubes (IAM Identity Center, Workforce Identity Federation y Entra nativo), autorización por grupo en cada caso. Ver `docs/identidad.md`.
+6. **Una sola identidad para las personas.** Microsoft Entra ID en las tres nubes (IAM Identity Center, Workforce Identity Federation y Entra nativo), autorización por grupo en cada caso. Ver `docs/identidad.md`. El MVP no lo requiere en AWS ni en Google Cloud: la federación entra en el piloto, al dar acceso a personas. En Google Cloud, use un proyecto por caso y ambiente, porque el permiso para invocar agentes se da a nivel de proyecto.
 
 ## Runtimes por nube
 
@@ -51,6 +61,19 @@ Cuando un SaaS acepta identidades de nube o tokens de Entra ID, no hay credencia
 - el caso 24 guarda refresh tokens de Salesforce por persona, cifrados con una llave que solo el gateway puede usar.
 
 En Azure, los nombres globales (Key Vault, Storage, Foundry, Container Registry) llevan un sufijo determinista por grupo de recursos (`docs/seguridad-iac.md`).
+
+## Requisitos previos
+
+| Herramienta | Versión | Para qué |
+| --- | --- | --- |
+| Python | 3.11 o superior | Pruebas, evaluación y empaquetado |
+| Terraform | 1.7 o superior | Infraestructura en las tres nubes |
+| Docker con buildx | Reciente | Imágenes de AWS (`linux/arm64`) y Azure (`linux/amd64`). En un equipo x86, active la emulación ARM64 una vez: `docker run --privileged --rm tonistiigi/binfmt --install arm64` |
+| AWS CLI v2, Google Cloud CLI, Azure CLI | Recientes | Autenticación y comandos de cada README |
+| Node.js y AWS CDK (solo para la alternativa CDK) | Node 22; `npm install -g aws-cdk` | El comando `cdk` no se instala con pip. Antes del primer despliegue, ejecute `cdk bootstrap aws://<cuenta>/<región>` una vez por cuenta y región |
+| Bicep (solo para la alternativa Bicep) | `az bicep install` | Plantillas nativas de Azure |
+
+Además necesita acceso a los modelos en su región (Bedrock, Model Garden o el catálogo de Foundry) y cuota suficiente. Microsoft Entra ID solo hace falta al dar acceso a personas (ver principio 6).
 
 ## Inicio rápido (sin credenciales)
 
@@ -85,3 +108,11 @@ Los identificadores de modelo no están fijados en el código porque cambian con
 ## Estado
 
 Ver `cases/README.md` para el avance por caso.
+
+## Aviso
+
+Este repositorio es material de referencia. Quien despliega un caso asume los costos de su cuenta en la nube y el cumplimiento de su organización (protección de datos, retención, regulación del sector). Los casos de salud, legales y financieros generan borradores que revisa y firma una persona; no sustituyen el criterio profesional. Pruebe con los datos sintéticos incluidos antes de usar datos reales, y elimine lo desplegado al terminar.
+
+## Licencia
+
+El código de este repositorio está bajo la [licencia MIT](LICENSE). La *Guía técnica de implementación* tiene su propia licencia y no forma parte del repositorio.

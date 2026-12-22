@@ -112,9 +112,10 @@ terraform init && terraform apply
 ```bash
 BUCKET=$(terraform output -raw bucket_name)
 gcloud storage cp -r ../../../sample_data/deals/demo-dca/dataroom gs://$BUCKET/deals/demo-dca/
+export PROJECT_ID=$(gcloud config get-value project) REGION=<region>   # la variable region de terraform.tfvars
 python - <<'PY'
 import vertexai, os
-client = vertexai.Client(project=os.environ["GOOGLE_CLOUD_PROJECT"], location="us-central1")
+client = vertexai.Client(project=os.environ["PROJECT_ID"], location=os.environ["REGION"])
 agent = client.agent_engines.get(name="<salida reasoning_engine>")
 for event in agent.stream_query(user_id="analista-1", message="Abre el deal demo-dca y genera el memo para Distribuidora Caribe Alimentos con tesis de consolidación regional"):
     print(event)
@@ -207,3 +208,27 @@ En AWS también puede usar la ruta B (autorizador JWT de AgentCore con `oidc_dis
 | 403 en Foundry | Falta rol Azure AI User en la identidad | Verifique las asignaciones del módulo base |
 | Memo con muchas afirmaciones no verificadas | Documentos escaneados sin OCR | Procesar con el extractor OCR de la nube |
 | `configure MARKET_MCP_TOKEN_SECRET_ID` o 401 del proveedor de mercado | Secreto sin versión o sin permiso | Cargue el token (Fase 2, paso 3); en Azure, `KEY_VAULT_URI` y `MARKET_MCP_TOKEN_SECRET_ID` al registrar |
+
+## Costos
+
+El agente cobra por uso: tokens del modelo, tiempo de ejecución del runtime y almacenamiento. Estos recursos del caso cobran aunque nadie use el agente:
+
+| Nube | Recursos con costo aunque no haya uso |
+| --- | --- |
+| AWS | Llave de KMS del caso (cobro mensual por llave); Repositorio de ECR (almacenamiento de imágenes); Secretos de Secrets Manager (cobro mensual por secreto) |
+| Google Cloud | Llave de Cloud KMS del caso (cobro mensual por versión de llave); Repositorio de Artifact Registry (almacenamiento); Secretos de Secret Manager (cobro mensual por versión activa) |
+| Azure | Container Registry Standard (cobro diario mientras exista); Log Analytics y Application Insights (cobro por datos ingeridos) |
+
+Antes de desplegar, calcule el costo en su región con la calculadora oficial de cada nube ([AWS](https://calculator.aws/), [Google Cloud](https://cloud.google.com/products/calculator), [Azure](https://azure.microsoft.com/pricing/calculator/)). Al terminar una prueba, elimine lo desplegado (sección Limpieza).
+
+## Limpieza
+
+Fuera de prod, los buckets, el repositorio de imágenes y las llaves se eliminan con el despliegue. En prod están protegidos a propósito: vacíe los buckets y quite la protección antes de eliminar.
+
+- **Terraform:** desde `infra/terraform/<nube>`, `terraform destroy` con el mismo `terraform.tfvars` que usó para desplegar.
+- **CDK:** desde `infra/cdk`, `cdk destroy` con los mismos parámetros `-c` que usó en `cdk deploy`.
+- **Bicep:** `az group delete -n <grupo>` (por ejemplo `rg-investment-memo-dev`). El Key Vault y la cuenta de Foundry quedan en eliminación temporal; si va a desplegar de nuevo en el mismo grupo, púrguelos con `az keyvault purge --name <kv>` y `az cognitiveservices account purge -g <grupo> -l <región> -n <cuenta>`.
+- **Secretos de AWS:** quedan 7 días en recuperación. Para desplegar de nuevo con el mismo nombre antes de ese plazo, restáurelos o bórrelos con `aws secretsmanager delete-secret --force-delete-without-recovery --secret-id <arn>`.
+- Si desplegó en Google Cloud con la alternativa del SDK (`python -m memo_agent.runtimes.gcp_agent_engine deploy`), ese agente no está en el estado de Terraform: elimínelo en Agent Platform > Agent Engine.
+
+Requisitos de las herramientas (Terraform, CDK, Docker con ARM64): ver «Requisitos previos» en el [README raíz](../../README.md#requisitos-previos).

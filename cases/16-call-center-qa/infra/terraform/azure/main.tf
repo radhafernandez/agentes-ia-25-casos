@@ -6,7 +6,7 @@
 terraform {
   required_version = ">= 1.7"
   required_providers {
-    azurerm = { source = "hashicorp/azurerm", version = ">= 4.40" }
+    azurerm = { source = "hashicorp/azurerm", version = ">= 4.40, < 6.0" }
   }
   # backend "azurerm" {
   #   resource_group_name  = "<rg-estado>"
@@ -24,20 +24,21 @@ provider "azurerm" {
 }
 
 module "base" {
-  source            = "../../../../../platform/infra/terraform/modules/azure-agent-base"
-  name              = "call-center-qa"
-  env               = var.env
-  location          = var.location
-  model_deployments = var.model_deployments
+  source                = "../../../../../platform/infra/terraform/modules/azure-agent-base"
+  name                  = "call-center-qa"
+  env                   = var.env
+  location              = var.location
+  model_deployments     = var.model_deployments
+  public_network_access = var.public_network_access
 }
 
 resource "azurerm_container_registry" "acr" {
   name                          = "acr${replace("call-center-qa-${var.env}", "-", "")}${module.base.name_suffix}"
   resource_group_name           = module.base.resource_group_name
   location                      = var.location
-  sku                           = "Standard"
+  sku                           = var.public_network_access ? "Standard" : "Premium"
   admin_enabled                 = false
-  public_network_access_enabled = true
+  public_network_access_enabled = var.public_network_access
 }
 
 # El proyecto de Foundry descarga la imagen con su identidad administrada

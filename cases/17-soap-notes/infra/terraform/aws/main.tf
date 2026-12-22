@@ -4,8 +4,8 @@
 terraform {
   required_version = ">= 1.7"
   required_providers {
-    aws   = { source = "hashicorp/aws", version = ">= 6.18" }
-    awscc = { source = "hashicorp/awscc", version = ">= 1.50" }
+    aws   = { source = "hashicorp/aws", version = ">= 6.18, < 7.0" }
+    awscc = { source = "hashicorp/awscc", version = ">= 1.50, < 2.0" }
   }
   # Estado remoto: cree el bucket una vez y descomente.
   # backend "s3" {

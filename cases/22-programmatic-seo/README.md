@@ -250,3 +250,27 @@ Este caso tiene tareas programadas: en AWS use la ruta A (IAM Identity Center); 
 | Front Door 404 | Sitio web estático sin activar (Bicep) | Ejecute el comando de `enableStaticWebsite`. |
 | Search Console 403 | La cuenta no es usuario de la propiedad o `GSC_SITE_URL` no coincide | Agregue la cuenta en Search Console y use el identificador exacto (`sc-domain:` o la URL con barra final). |
 | `no se pudo determinar la identidad del dueño editorial` | Sin sesión de la nube | `aws sso login`, `gcloud auth login --login-config=...` o `az login`. |
+
+## Costos
+
+El agente cobra por uso: tokens del modelo, tiempo de ejecución del runtime y almacenamiento. Estos recursos del caso cobran aunque nadie use el agente:
+
+| Nube | Recursos con costo aunque no haya uso |
+| --- | --- |
+| AWS | Llave de KMS del caso (cobro mensual por llave); Repositorio de ECR (almacenamiento de imágenes); Secretos de Secrets Manager (cobro mensual por secreto); CloudFront y, si lo agrega, AWS WAF (cuota mensual por regla) |
+| Google Cloud | Llave de Cloud KMS del caso (cobro mensual por versión de llave); Repositorio de Artifact Registry (almacenamiento); Regla de reenvío del balanceador HTTPS global (cobro por hora) |
+| Azure | Container Registry Standard (cobro diario mientras exista); Log Analytics y Application Insights (cobro por datos ingeridos); Front Door Standard y su directiva WAF (cuota mensual base) |
+
+Antes de desplegar, calcule el costo en su región con la calculadora oficial de cada nube ([AWS](https://calculator.aws/), [Google Cloud](https://cloud.google.com/products/calculator), [Azure](https://azure.microsoft.com/pricing/calculator/)). Al terminar una prueba, elimine lo desplegado (sección Limpieza).
+
+## Limpieza
+
+Fuera de prod, los buckets, el repositorio de imágenes y las llaves se eliminan con el despliegue. En prod están protegidos a propósito: vacíe los buckets y quite la protección antes de eliminar.
+
+- **Terraform:** desde `infra/terraform/<nube>`, `terraform destroy` con el mismo `terraform.tfvars` que usó para desplegar.
+- **CDK:** desde `infra/cdk`, `cdk destroy` con los mismos parámetros `-c` que usó en `cdk deploy`.
+- **Bicep:** `az group delete -n <grupo>` (por ejemplo `rg-programmatic-seo-dev`). El Key Vault y la cuenta de Foundry quedan en eliminación temporal; si va a desplegar de nuevo en el mismo grupo, púrguelos con `az keyvault purge --name <kv>` y `az cognitiveservices account purge -g <grupo> -l <región> -n <cuenta>`.
+- **Secretos de AWS:** quedan 7 días en recuperación. Para desplegar de nuevo con el mismo nombre antes de ese plazo, restáurelos o bórrelos con `aws secretsmanager delete-secret --force-delete-without-recovery --secret-id <arn>`.
+- Los buckets del sitio público no se vacían solos en AWS ni en Google Cloud. Vacíelos antes de `terraform destroy` (`aws s3 rm s3://<bucket> --recursive`, `gcloud storage rm "gs://<bucket>/**"`).
+
+Requisitos de las herramientas (Terraform, CDK, Docker con ARM64): ver «Requisitos previos» en el [README raíz](../../README.md#requisitos-previos).

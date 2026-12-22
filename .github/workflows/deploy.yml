@@ -1,5 +1,10 @@
 name: Deploy
 
+# Despliegue manual por caso, nube y ambiente. Requisitos (docs/despliegue-ci.md):
+# - Variables del ambiente en GitHub: las de la nube, TF_STATE_BUCKET (AWS y Google Cloud) o el backend azurerm,
+#   y TFVARS con el contenido de terraform.tfvars del caso para ese ambiente.
+# - El golden set en vivo corre ANTES de tocar la infraestructura: si no supera los umbrales, no se despliega nada.
+
 on:
   workflow_dispatch:
     inputs:
@@ -12,80 +17,74 @@ permissions:
   id-token: write
 
 jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - name: Validar el nombre del caso
+        env:
+          CASE: ${{ inputs.case }}
+        run: |
+          if [[ ! "$CASE" =~ ^[0-9]{2}-[a-z0-9-]+$ ]] || [ ! -d "cases/$CASE" ]; then
+            echo "Caso no válido: use el nombre de una carpeta de cases/ (por ejemplo 01-investment-memo)" >&2
+            exit 1
+          fi
+
   deploy:
+    needs: validate
     runs-on: ubuntu-latest
     environment: ${{ inputs.environment }}
     defaults:
       run:
         working-directory: cases/${{ inputs.case }}
     env:
+      CASE: ${{ inputs.case }}
+      CLOUD: ${{ inputs.cloud }}
       ENV: ${{ inputs.environment }}
       TAG: ${{ github.sha }}
+      TFVARS: ${{ vars.TFVARS }}
     steps:
       - uses: actions/checkout@v5
       - uses: actions/setup-python@v6
         with: { python-version: "3.12" }
       - uses: hashicorp/setup-terraform@v3
         with: { terraform_wrapper: false }
-      - run: pip install -e "../../platform/agentkit[dev,${{ inputs.cloud }}]" -e .
+      - run: pip install -e "../../platform/agentkit[dev,${CLOUD}]" -e .
 
-      # ---------- AWS ----------
+      - name: Variables de Terraform y backend remoto
+        run: |
+          if [ -z "$TFVARS" ]; then
+            echo "Defina la variable TFVARS en el ambiente $ENV con el contenido de terraform.tfvars del caso" >&2
+            exit 1
+          fi
+          cd "infra/terraform/$CLOUD"
+          printf '%s\n' "$TFVARS" > ci.auto.tfvars
+          # El backend va comentado en main.tf para el uso local; este archivo lo activa solo en CI.
+          case "$CLOUD" in
+            aws)   echo 'terraform { backend "s3" {} }' > backend_override.tf ;;
+            gcp)   echo 'terraform { backend "gcs" {} }' > backend_override.tf ;;
+            azure) echo 'terraform { backend "azurerm" {} }' > backend_override.tf ;;
+          esac
+
+      # ---------- Credenciales de la nube ----------
       - if: inputs.cloud == 'aws'
         uses: aws-actions/configure-aws-credentials@v4
         with:
           role-to-assume: ${{ vars.AWS_DEPLOY_ROLE_ARN }}
           aws-region: ${{ vars.AWS_REGION }}
-      - if: inputs.cloud == 'aws'
-        uses: docker/setup-buildx-action@v3
-      - if: inputs.cloud == 'aws'
-        name: Infra base, imagen y runtime
-        run: |
-          cd infra/terraform/aws
-          terraform init -backend-config="bucket=${{ vars.TF_STATE_BUCKET }}" -backend-config="key=agentes/${{ inputs.case }}/${ENV}.tfstate"
-          terraform apply -auto-approve -var-file=${ENV}.tfvars -target=module.base
-          export ECR_URL=$(terraform output -raw ecr_repository_url)
-          cd ../../.. && make build-aws push-aws TAG=$TAG ECR_URL=$ECR_URL
-          cd infra/terraform/aws && terraform apply -auto-approve -var-file=${ENV}.tfvars -var image_tag=$TAG
-
-      # ---------- Google Cloud ----------
       - if: inputs.cloud == 'gcp'
         uses: google-github-actions/auth@v2
         with:
           workload_identity_provider: ${{ vars.GCP_WIF_PROVIDER }}
           service_account: ${{ vars.GCP_DEPLOY_SA }}
-      - if: inputs.cloud == 'gcp'
-        name: Empaquetar y desplegar en Agent Engine
-        run: |
-          make package-gcp
-          cd infra/terraform/gcp
-          terraform init -backend-config="bucket=${{ vars.TF_STATE_BUCKET }}" -backend-config="prefix=agentes/${{ inputs.case }}/${ENV}"
-          terraform apply -auto-approve -var-file=${ENV}.tfvars
-
-      # ---------- Azure ----------
       - if: inputs.cloud == 'azure'
         uses: azure/login@v2
         with:
           client-id: ${{ vars.AZURE_CLIENT_ID }}
           tenant-id: ${{ vars.AZURE_TENANT_ID }}
           subscription-id: ${{ vars.AZURE_SUBSCRIPTION_ID }}
-      - if: inputs.cloud == 'azure'
-        name: Infra, imagen y hosted agent
-        env:
-          ARM_USE_OIDC: "true"
-          ARM_CLIENT_ID: ${{ vars.AZURE_CLIENT_ID }}
-          ARM_TENANT_ID: ${{ vars.AZURE_TENANT_ID }}
-          ARM_SUBSCRIPTION_ID: ${{ vars.AZURE_SUBSCRIPTION_ID }}
-        run: |
-          cd infra/terraform/azure
-          terraform init -backend-config="key=agentes/${{ inputs.case }}/${ENV}.tfstate"
-          terraform apply -auto-approve -var-file=${ENV}.tfvars
-          ACR=$(terraform output -raw acr_login_server); EP=$(terraform output -raw foundry_project_endpoint); ST=$(terraform output -raw storage_account_url)
-          cd ../../..
-          az acr build --registry ${ACR%%.*} --image ${{ inputs.case }}:$TAG --file Dockerfile.azure ../..
-          python scripts/register_hosted_agent.py --endpoint $EP --image $ACR/${{ inputs.case }}:$TAG \
-            --model ${{ vars.AZURE_MODEL_DEPLOYMENT }} --fast-model ${{ vars.AZURE_FAST_MODEL_DEPLOYMENT }} --storage-url $ST --env $ENV
 
-      # ---------- Compuerta de calidad con el modelo real ----------
+      # ---------- Compuerta de calidad con el modelo real, antes de desplegar ----------
       - name: Golden set en vivo
         env:
           AGENT_CLOUD: ${{ inputs.cloud }}
@@ -95,4 +94,56 @@ jobs:
           GOOGLE_CLOUD_PROJECT: ${{ vars.GCP_PROJECT_ID }}
           GOOGLE_CLOUD_LOCATION: ${{ vars.GCP_REGION }}
           FOUNDRY_PROJECT_ENDPOINT: ${{ vars.FOUNDRY_PROJECT_ENDPOINT }}
-        run: python evals/run_eval.py --mode live --golden ${{ vars.GOLDEN_SET_PATH || 'evals/golden_set.sample.jsonl' }}
+          GOLDEN_SET_PATH: ${{ vars.GOLDEN_SET_PATH || 'evals/golden_set.sample.jsonl' }}
+        run: python evals/run_eval.py --mode live --golden "$GOLDEN_SET_PATH"
+
+      # ---------- AWS ----------
+      - if: inputs.cloud == 'aws'
+        uses: docker/setup-buildx-action@v3
+      - if: inputs.cloud == 'aws'
+        name: Infra base, imagen y runtime
+        env:
+          TF_STATE_BUCKET: ${{ vars.TF_STATE_BUCKET }}
+        run: |
+          cd infra/terraform/aws
+          terraform init -backend-config="bucket=${TF_STATE_BUCKET}" -backend-config="key=agentes/${CASE}/${ENV}.tfstate"
+          terraform apply -auto-approve -target=module.base
+          export ECR_URL=$(terraform output -raw ecr_repository_url)
+          cd ../../.. && make build-aws push-aws TAG=$TAG ECR_URL=$ECR_URL
+          cd infra/terraform/aws && terraform apply -auto-approve -var image_tag=$TAG
+
+      # ---------- Google Cloud ----------
+      - if: inputs.cloud == 'gcp'
+        name: Empaquetar y desplegar en Agent Engine
+        env:
+          TF_STATE_BUCKET: ${{ vars.TF_STATE_BUCKET }}
+        run: |
+          make package-gcp
+          cd infra/terraform/gcp
+          terraform init -backend-config="bucket=${TF_STATE_BUCKET}" -backend-config="prefix=agentes/${CASE}/${ENV}"
+          terraform apply -auto-approve
+
+      # ---------- Azure ----------
+      - if: inputs.cloud == 'azure'
+        name: Infra, imagen y hosted agent
+        env:
+          ARM_USE_OIDC: "true"
+          ARM_CLIENT_ID: ${{ vars.AZURE_CLIENT_ID }}
+          ARM_TENANT_ID: ${{ vars.AZURE_TENANT_ID }}
+          ARM_SUBSCRIPTION_ID: ${{ vars.AZURE_SUBSCRIPTION_ID }}
+          TF_STATE_RESOURCE_GROUP: ${{ vars.TF_STATE_RESOURCE_GROUP }}
+          TF_STATE_STORAGE_ACCOUNT: ${{ vars.TF_STATE_STORAGE_ACCOUNT }}
+          MODEL: ${{ vars.AZURE_MODEL_DEPLOYMENT }}
+          FAST_MODEL: ${{ vars.AZURE_FAST_MODEL_DEPLOYMENT }}
+        run: |
+          cd infra/terraform/azure
+          terraform init -backend-config="resource_group_name=${TF_STATE_RESOURCE_GROUP}" \
+            -backend-config="storage_account_name=${TF_STATE_STORAGE_ACCOUNT}" -backend-config="container_name=tfstate" \
+            -backend-config="key=agentes/${CASE}/${ENV}.tfstate" -backend-config="use_azuread_auth=true"
+          terraform apply -auto-approve
+          ACR=$(terraform output -raw acr_login_server); EP=$(terraform output -raw foundry_project_endpoint); ST=$(terraform output -raw storage_account_url)
+          cd ../../..
+          IMAGE=$(sed -n 's/^CASE *:= *//p' Makefile)
+          make build-azure push-azure TAG=$TAG ACR_NAME=${ACR%%.*}
+          python scripts/register_hosted_agent.py --endpoint $EP --image $ACR/${IMAGE}:$TAG \
+            --model "$MODEL" --fast-model "$FAST_MODEL" --storage-url $ST --env $ENV

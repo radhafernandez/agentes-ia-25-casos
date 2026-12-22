@@ -1,0 +1,28 @@
+name: Error al desplegar
+description: Un caso falla al desplegarse o al ejecutarse en su nube
+labels: ["despliegue"]
+body:
+  - type: input
+    id: caso
+    attributes: { label: Caso, placeholder: "13-tender-analysis" }
+    validations: { required: true }
+  - type: dropdown
+    id: nube
+    attributes:
+      label: Nube y herramienta
+      options: ["AWS con Terraform", "AWS con CDK", "Google Cloud con Terraform", "Azure con Terraform", "Azure con Bicep", "Local (make test o make eval)"]
+    validations: { required: true }
+  - type: textarea
+    id: paso
+    attributes: { label: Paso del README donde falla, description: "Fase y comando exacto" }
+    validations: { required: true }
+  - type: textarea
+    id: error
+    attributes:
+      label: Mensaje de error
+      description: "Pegue la salida. Quite identificadores de cuenta, ARN, IDs de suscripción, correos y cualquier secreto."
+      render: text
+    validations: { required: true }
+  - type: input
+    id: versiones
+    attributes: { label: Versiones, placeholder: "Terraform 1.9, Python 3.12, aws-cli 2.x" }

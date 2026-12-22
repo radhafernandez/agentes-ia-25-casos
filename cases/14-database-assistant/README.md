@@ -113,6 +113,7 @@ El servidor solo acepta tokens de Entra. Si el hosted agent se ejecuta con otra 
 
 ## Fase 3. Producción
 
+- [ ] Firewall de Azure: la regla `AllowAzureServices` (0.0.0.0) admite conexiones desde recursos de cualquier inquilino de Azure; la protección real es la autenticación solo con Entra ID. En prod, cambie a red delegada o endpoint privado y elimine esa regla.
 - [ ] Seguridad por fila: si distintos usuarios ven datos distintos (por región o sucursal), use Row Level Security en PostgreSQL y pase el usuario con `SET LOCAL` en la sesión, o un rol por grupo.
 - [ ] Catálogo grande (cientos de tablas): `relevant_tables` limita el contexto; agregue descripciones de negocio a las tablas clave y bloquee las de staging.
 - [ ] Caché de resultados para preguntas repetidas y límites de uso por usuario.
@@ -153,3 +154,26 @@ Este caso tiene tareas programadas que invocan el runtime con SigV4, así que en
 | `Cloud SQL IAM user not found` (GCP) | Usuario IAM no creado | `terraform apply` crea `google_sql_user.agent`; en base existente créelo manualmente |
 | `revisión sin consultas` | Falta `pg_stat_statements` o `pg_read_all_stats` | Ejecute `grants.sql` con el administrador |
 | `AGENT_DB es obligatorio en la nube` | Runtime sin `AGENT_DB` | Configure `AGENT_DB` (`aws`, `gcp`, `azure` o `password`) y `DB_*`; la base de ejemplo solo corre en local |
+
+## Costos
+
+El agente cobra por uso: tokens del modelo, tiempo de ejecución del runtime y almacenamiento. Estos recursos del caso cobran aunque nadie use el agente:
+
+| Nube | Recursos con costo aunque no haya uso |
+| --- | --- |
+| AWS | Llave de KMS del caso (cobro mensual por llave); Repositorio de ECR (almacenamiento de imágenes); Aurora PostgreSQL Serverless v2 (cobra la capacidad mínima `db_min_acu` aunque no haya consultas); Endpoints de interfaz de la VPC (cobro por hora y por zona) |
+| Google Cloud | Llave de Cloud KMS del caso (cobro mensual por versión de llave); Repositorio de Artifact Registry (almacenamiento); Secretos de Secret Manager (cobro mensual por versión activa); Instancia de Cloud SQL (cobro por hora mientras esté encendida) |
+| Azure | Container Registry Standard (cobro diario mientras exista); Log Analytics y Application Insights (cobro por datos ingeridos); PostgreSQL flexible (cobro por hora mientras esté encendido) |
+
+Antes de desplegar, calcule el costo en su región con la calculadora oficial de cada nube ([AWS](https://calculator.aws/), [Google Cloud](https://cloud.google.com/products/calculator), [Azure](https://azure.microsoft.com/pricing/calculator/)). Al terminar una prueba, elimine lo desplegado (sección Limpieza).
+
+## Limpieza
+
+Fuera de prod, los buckets, el repositorio de imágenes y las llaves se eliminan con el despliegue. En prod están protegidos a propósito: vacíe los buckets y quite la protección antes de eliminar.
+
+- **Terraform:** desde `infra/terraform/<nube>`, `terraform destroy` con el mismo `terraform.tfvars` que usó para desplegar.
+- **CDK:** desde `infra/cdk`, `cdk destroy` con los mismos parámetros `-c` que usó en `cdk deploy`.
+- **Bicep:** `az group delete -n <grupo>` (por ejemplo `rg-database-assistant-dev`). El Key Vault y la cuenta de Foundry quedan en eliminación temporal; si va a desplegar de nuevo en el mismo grupo, púrguelos con `az keyvault purge --name <kv>` y `az cognitiveservices account purge -g <grupo> -l <región> -n <cuenta>`.
+- La base de datos tiene protección contra borrado en AWS y Google Cloud (`deletion_protection = true` por defecto). Aplique primero con `-var deletion_protection=false` y luego ejecute `terraform destroy`.
+
+Requisitos de las herramientas (Terraform, CDK, Docker con ARM64): ver «Requisitos previos» en el [README raíz](../../README.md#requisitos-previos).
