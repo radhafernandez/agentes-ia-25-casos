@@ -32,6 +32,7 @@ module base '../../../../platform/infra/bicep/agent-base.bicep' = {
 }
 
 resource acr 'Microsoft.ContainerRegistry/registries@2023-07-01' = {
+  // checkov:skip=CKV_AZURE_163:el SKU es Standard o Premium según publicNetworkAccess (checkov no evalúa la condición); el escaneo de imágenes se activa con Defender for Containers
   name: 'acr${replace('support-chatbot-${env}', '-', '')}${take(uniqueString(resourceGroup().id), 6)}'
   location: location
   sku: { name: publicNetworkAccess ? 'Standard' : 'Premium' }
