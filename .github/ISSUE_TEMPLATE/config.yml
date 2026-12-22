@@ -1,0 +1,5 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Reportar una vulnerabilidad
+    url: https://github.com/radhafernandez/agentes-ia-25-casos/security/advisories/new
+    about: No abra un issue público para problemas de seguridad; use un reporte privado.

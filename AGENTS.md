@@ -23,6 +23,7 @@ Implementación de los 25 casos de la *Guía técnica de implementación: 25 cas
 - Las tareas de Cloud Scheduler piden una herramienta por su nombre ("Ejecuta <herramienta> ..."), así que cada lote programado en Google Cloud es una herramienta de `ADK_TOOLS`.
 - Las imágenes instalan `agentkit` sin extras: cada dependencia que el caso use (por ejemplo `pyjwt[crypto]`, `google-cloud-secret-manager`, `azure-keyvault-secrets`) va en `requirements-<nube>.txt`.
 - Prompts en `prompts/*.md`, nunca dentro del código.
+- El README de cada caso termina con las secciones `## Costos` (recursos que cobran sin uso) y `## Limpieza` (cómo eliminar lo desplegado por herramienta de IaC). Si un cambio agrega un recurso con costo fijo o que no se elimina solo, actualice ambas.
 
 ## Cómo validar un cambio
 

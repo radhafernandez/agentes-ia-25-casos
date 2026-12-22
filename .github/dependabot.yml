@@ -1,0 +1,32 @@
+# Revisión mensual de dependencias. Cada propuesta pasa por el CI completo (pruebas, eval replay, IaC y seguridad).
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule: { interval: monthly }
+    groups:
+      acciones: { patterns: ["*"] }
+  - package-ecosystem: terraform
+    directories:
+      - /platform/infra/terraform/modules/*
+      - /platform/infra/terraform/identity/*
+      - /cases/*/infra/terraform/*
+    schedule: { interval: monthly }
+    open-pull-requests-limit: 5
+    groups:
+      proveedores-terraform: { patterns: ["*"] }
+  - package-ecosystem: pip
+    directories:
+      - /platform/agentkit
+      - /cases/*
+    schedule: { interval: monthly }
+    open-pull-requests-limit: 5
+    groups:
+      python: { patterns: ["*"] }
+  - package-ecosystem: docker
+    directories:
+      - /cases/*
+    schedule: { interval: monthly }
+    open-pull-requests-limit: 3
+    groups:
+      imagenes-base: { patterns: ["*"] }

@@ -37,7 +37,7 @@ Cada caso trae `infra/terraform/<nube>/access.tf` (y el equivalente en CDK y Bic
 | AWS | (siempre) | Política administrada `<caso>-<env>-invoke` con `bedrock-agentcore:InvokeAgentRuntime` sobre ese runtime. Salida `invoke_policy_name`. |
 | AWS | `invoker_read_prefixes` | Agrega lectura de esos prefijos del bucket y `kms:Decrypt` (descargar salidas). |
 | AWS | `oidc_discovery_url`, `oidc_allowed_audience` | Autorizador JWT de AgentCore con Entra ID (ruta B, ver abajo). |
-| Google Cloud | `invoker_members` | `roles/aiplatform.user` y `roles/serviceusage.serviceUsageConsumer` en el proyecto. |
+| Google Cloud | `invoker_members` | `roles/aiplatform.user` y `roles/serviceusage.serviceUsageConsumer` en el proyecto. El rol vale para todos los agentes y modelos del proyecto, así que use un proyecto por caso y ambiente. |
 | Google Cloud | `invoker_read_prefixes` | Una carpeta administrada por prefijo con `roles/storage.objectViewer` (leer y listar dentro). |
 | Azure | `invoker_group_object_ids` | `Azure AI User` en el recurso de Foundry. |
 | Azure | `invoker_read_prefixes` | `Storage Blob Data Reader` en el contenedor con condición ABAC: ruta del blob para leer y prefijo de la solicitud para listar. |

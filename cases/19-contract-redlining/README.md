@@ -257,3 +257,25 @@ En AWS también puede usar la ruta B (autorizador JWT de AgentCore con `oidc_dis
 | "tipo de contrato sin playbook" | No hay playbook para ese tipo | Escalado al abogado; cree el playbook si el volumen lo justifica |
 | Una propuesta aparece solo como comentario | La cita del modelo no está textual en el párrafo | Comportamiento esperado; el abogado redacta el cambio |
 | "texto del contrato dirigido a la IA" | El contrato contiene instrucciones para la IA | El abogado revisa ese texto con la contraparte; nunca se obedece |
+
+## Costos
+
+El agente cobra por uso: tokens del modelo, tiempo de ejecución del runtime y almacenamiento. Estos recursos del caso cobran aunque nadie use el agente:
+
+| Nube | Recursos con costo aunque no haya uso |
+| --- | --- |
+| AWS | Llave de KMS del caso (cobro mensual por llave); Repositorio de ECR (almacenamiento de imágenes) |
+| Google Cloud | Llave de Cloud KMS del caso (cobro mensual por versión de llave); Repositorio de Artifact Registry (almacenamiento); Gateway de Cloud Run (una instancia siempre activa solo en prod) |
+| Azure | Container Registry Standard (cobro diario mientras exista); Log Analytics y Application Insights (cobro por datos ingeridos); Gateway de Container Apps (una réplica siempre activa solo en prod) |
+
+Antes de desplegar, calcule el costo en su región con la calculadora oficial de cada nube ([AWS](https://calculator.aws/), [Google Cloud](https://cloud.google.com/products/calculator), [Azure](https://azure.microsoft.com/pricing/calculator/)). Al terminar una prueba, elimine lo desplegado (sección Limpieza).
+
+## Limpieza
+
+Fuera de prod, los buckets, el repositorio de imágenes y las llaves se eliminan con el despliegue. En prod están protegidos a propósito: vacíe los buckets y quite la protección antes de eliminar.
+
+- **Terraform:** desde `infra/terraform/<nube>`, `terraform destroy` con el mismo `terraform.tfvars` que usó para desplegar.
+- **CDK:** desde `infra/cdk`, `cdk destroy` con los mismos parámetros `-c` que usó en `cdk deploy`.
+- **Bicep:** `az group delete -n <grupo>` (por ejemplo `rg-contract-redlining-dev`). El Key Vault y la cuenta de Foundry quedan en eliminación temporal; si va a desplegar de nuevo en el mismo grupo, púrguelos con `az keyvault purge --name <kv>` y `az cognitiveservices account purge -g <grupo> -l <región> -n <cuenta>`.
+
+Requisitos de las herramientas (Terraform, CDK, Docker con ARM64): ver «Requisitos previos» en el [README raíz](../../README.md#requisitos-previos).

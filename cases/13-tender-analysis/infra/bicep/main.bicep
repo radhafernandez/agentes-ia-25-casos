@@ -6,6 +6,8 @@
 @allowed(['dev', 'staging', 'prod'])
 param env string = 'dev'
 param location string = resourceGroup().location
+@description('Acceso de red público a Foundry, Key Vault, Storage y Container Registry. En prod use false con Private Endpoints (el registro pasa a SKU Premium).')
+param publicNetworkAccess bool = true
 @description('Implementaciones de modelos en Foundry; ver main.bicepparam')
 param modelDeployments array
 
@@ -16,16 +18,18 @@ module base '../../../../platform/infra/bicep/agent-base.bicep' = {
     env: env
     location: location
     modelDeployments: modelDeployments
+    publicNetworkAccess: publicNetworkAccess
   }
 }
 
 resource acr 'Microsoft.ContainerRegistry/registries@2023-07-01' = {
+  // checkov:skip=CKV_AZURE_163:el SKU es Standard o Premium según publicNetworkAccess (checkov no evalúa la condición); el escaneo de imágenes se activa con Defender for Containers
   name: 'acr${replace('tender-analysis-${env}', '-', '')}${take(uniqueString(resourceGroup().id), 6)}'
   location: location
-  sku: { name: 'Standard' }
+  sku: { name: publicNetworkAccess ? 'Standard' : 'Premium' }
   properties: {
     adminUserEnabled: false
-    publicNetworkAccess: 'Enabled'
+    publicNetworkAccess: publicNetworkAccess ? 'Enabled' : 'Disabled'
   }
 }
 
